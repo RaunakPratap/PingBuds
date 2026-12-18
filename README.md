@@ -1,42 +1,30 @@
-# Rohit Talk
+# PingBuds — Bluetooth Walkie-Talkie, Internet Call & Chat App (by Raunak Pratap)
 
-**Rohit Talk** is a proprietary Android app that turns a Bluetooth headset and phone into a two-way walkie-talkie. It also supports one-to-one internet voice calls between Rohit Talk users.
+**PingBuds** (formerly *Rohit Talk*) by **Raunak Pratap** is an Android communication app combining a **two-way Bluetooth Walkie-Talkie**, **No-SIM Internet HD Voice Calling**, and **instant 1-to-1 Chat** in a modern Liquid Glassmorphism UI (available in **English** and **Pure Hindi / शुद्ध हिंदी**).
 
-The app UI is primarily in Hindi. Bluetooth audio routing and some automatic audio features depend on the phone, Android version, and headset.
+> **Download Latest PingBuds APK:** [Download PingBuds Latest Release](https://github.com/RaunakPratap/Rohit-Talk/releases/latest)
+> **Official Web Page:** [https://raunakpratap.github.io/Rohit-Talk/](https://raunakpratap.github.io/Rohit-Talk/)
 
-> **Closed-source project:** This repository contains proprietary source code and is not open source. If the code must remain confidential, set the GitHub repository visibility to **Private**; README wording alone does not restrict access to code in a public repository.
+---
 
-## Features
+## Key Features
 
-### Bluetooth walkie-talkie
+### Bluetooth Walkie-Talkie (Phone ↔ Earbuds)
+- **Two-Way Audio Routing:** Speak from Phone Mic to Bluetooth Earbuds, or listen from Bluetooth Earbuds Mic on Phone Media Speaker / Ear Receiver (Earpiece) without echo or local loopback.
+- **One-Tap Output Switch:** Toggle between **Media Speaker** and **Ear Receiver** directly on the Walkie-Talkie screen.
+- **PTT & Quick Controls:** Volume-down Push-to-Talk, Android Quick Settings Tile, noise suppression, mic gain, and WAV session recording.
 
-- Send phone microphone audio to Bluetooth earbuds, or route earbud microphone audio to the phone speaker/earpiece.
-- Choose from available Bluetooth audio devices and send a short ping to connected earbuds.
-- Use push-to-talk controls, including the phone volume-down button and an Android Quick Settings tile.
-- Keep an active audio session running in a foreground service, including while the screen is off, subject to Android permissions and device restrictions.
-- Use automatic voice detection and mic handoff. Simultaneous phone-and-earbud microphone operation is available only on devices that support it.
-- Adjust mic sensitivity, gain, output level, and ping volume; choose audio profiles and toggle echo protection, noise filtering, and automatic gain control.
-- View live audio meters and signal information when available.
+### No-SIM Internet HD Voice Calling
+- **1-to-1 WebRTC HD Calls:** Call anyone worldwide using their PingBuds ID or QR code — no SIM card or mobile balance required.
+- **Pro Call UI:** Animated voice waveforms, connection quality indicator, Bluetooth Earbuds / Speaker / Mute controls, and echo cancellation.
 
-### Internet voice calls
+### 1-to-1 Real-Time Chat
+- **Rich Messaging:** Text, voice notes, photos, videos, **Reply**, **Copy**, **Edit** (`edited` tag), **Delete for Me**, and **Delete for Everyone**.
+- **Privacy & Controls:** Read receipts, typing indicator, font size controls, and instant Firebase RTDB + WebRTC DataChannel delivery.
 
-- Place and receive one-to-one WebRTC voice calls using a Rohit Talk ID.
-- Find and save contacts by ID, scan a QR code, or share an invite link.
-- See contact presence, use nicknames, and browse recent call history.
-- Receive incoming-call notifications through Firebase Cloud Messaging, subject to Android notification and background-execution settings.
-- Route call audio through Bluetooth earbuds or the phone.
+### Smart Invite & Auto-Connect
+- Share your PingBuds invite link — friends can download the latest APK directly and automatically connect with your PingBuds ID on first launch after sign-up.
 
-### Recordings and app controls
+---
 
-- Record audio as WAV files, manually or automatically; play, share, and delete saved recordings.
-- Choose a light or dark theme.
-- Check for app updates from the app. A GitHub Actions workflow can build and publish an APK release.
-
-## Technology
-
-- Kotlin, Android SDK, and Jetpack Compose / Material 3.
-- Android audio APIs and a custom audio routing/DSP pipeline.
-- WebRTC for peer-to-peer voice media; Firestore for call signaling and presence; FCM for call/update notifications.
-- Room for local contacts and call history.
-- ZXing for QR generation and scanning.
-- Gradle 8.11.1, Android Gradle Plugin 8.7.3, Kotlin 2.1.0.
+**Keywords:** PingBuds, PingBuds Raunak Pratap, PingBuds APK, Bluetooth Walkie Talkie Android, Internet Call App, No-SIM Voice Calling, Walkie Talkie Earbuds, Raunak Pratap Apps.
