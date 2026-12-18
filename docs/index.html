@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PingBuds by Raunak Pratap — Bluetooth Walkie-Talkie, Internet Call &amp; Chat App</title>
+  <meta name="description" content="Download PingBuds APK by Raunak Pratap. Two-way Bluetooth Walkie-Talkie, No-SIM HD Internet Voice Calling, and real-time 1-to-1 Chat for Android." />
+  <meta name="keywords" content="PingBuds, PingBuds Raunak Pratap, PingBuds APK, Bluetooth Walkie Talkie, Internet Call, No SIM Calling App, Android Walkie Talkie, Raunak Pratap" />
+  <meta name="author" content="Raunak Pratap" />
+  <meta property="og:title" content="PingBuds by Raunak Pratap — Walkie-Talkie &amp; Internet HD Call" />
+  <meta property="og:description" content="Turn your phone and Bluetooth earbuds into a two-way walkie-talkie + No-SIM HD Internet Voice Calling &amp; Chat. Direct APK download." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raunakpratap.github.io/Rohit-Talk/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PingBuds",
+    "alternateName": ["PingBuds Walkie Talkie", "PingBuds by Raunak Pratap"],
+    "operatingSystem": "Android",
+    "applicationCategory": "CommunicationApplication",
+    "author": {
+      "@type": "Person",
+      "name": "Raunak Pratap"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "downloadUrl": "https://github.com/RaunakPratap/Rohit-Talk/releases/latest",
+    "url": "https://raunakpratap.github.io/Rohit-Talk/"
+  }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, #070b14 65%);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 26px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
+      background: linear-gradient(90deg, #06b6d4, #a855f7, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: #cbd5e1; font-size: 15px; margin-bottom: 22px; line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      margin: 6px;
+    }
+    .btn-alt {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      margin: 6px;
+    }
+    .features {
+      text-align: left;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>PingBuds</h1>
+    <p class="subtitle">
+      <strong>Bluetooth Walkie-Talkie, No-SIM Internet HD Call &amp; 1-to-1 Chat</strong><br />
+      Developed by <strong>Raunak Pratap</strong>
+    </p>
+    <a id="dlBtn" class="btn" href="https://github.com/RaunakPratap/Rohit-Talk/releases/latest">Download Latest PingBuds APK</a>
+    <a class="btn-alt" href="https://github.com/RaunakPratap/Rohit-Talk">View on GitHub</a>
+    <section class="features">
+      <strong>Highlights:</strong>
+      <ul>
+        <li>Two-way Bluetooth Earbuds ↔ Phone Walkie-Talkie audio routing</li>
+        <li>No-SIM 1-to-1 WebRTC HD Internet Voice Calling</li>
+        <li>Real-time Chat with Reply, Edit, Delete for Everyone &amp; Voice Notes</li>
+        <li>English &amp; Pure Hindi UI with Liquid Glassmorphism</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    fetch("https://api.github.com/repos/RaunakPratap/Rohit-Talk/releases/latest")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var assets = (d && d.assets) || [];
+        for (var i = 0; i < assets.length; i++) {
+          if (assets[i].browser_download_url && assets[i].browser_download_url.toLowerCase().endsWith(".apk")) {
+            document.getElementById("dlBtn").href = assets[i].browser_download_url;
+            document.getElementById("dlBtn").textContent = "Download PingBuds " + (d.tag_name || "Latest") + " APK";
+            break;
+          }
+        }
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
