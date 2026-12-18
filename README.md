@@ -2,8 +2,8 @@
 
 **PingBuds** (formerly *Rohit Talk*) by **Raunak Pratap** is an Android communication app combining a **two-way Bluetooth Walkie-Talkie**, **No-SIM Internet HD Voice Calling**, and **instant 1-to-1 Chat** in a modern Liquid Glassmorphism UI (available in **English** and **Pure Hindi / शुद्ध हिंदी**).
 
-> **Download Latest PingBuds APK:** [Download PingBuds Latest Release](https://github.com/RaunakPratap/Rohit-Talk/releases/latest)
-> **Official Web Page:** [https://raunakpratap.github.io/Rohit-Talk/](https://raunakpratap.github.io/Rohit-Talk/)
+> **Download Latest PingBuds APK:** [Download PingBuds Latest Release](https://github.com/RaunakPratap/PingBuds/releases/latest)
+> **Official Web Page:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
 
 ---
 
