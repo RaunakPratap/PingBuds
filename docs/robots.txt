@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raunakpratap.github.io/Rohit-Talk/sitemap.xml
