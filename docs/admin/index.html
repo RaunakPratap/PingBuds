@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050816" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>PingBuds Admin — Control Center</title>
+  <title>PingBuds Ultra Admin — Control Center</title>
   <style>
     :root {
       --bg: #050816;
-      --surface: rgba(13, 22, 48, 0.68);
-      --border: rgba(103, 232, 249, 0.34);
+      --surface: rgba(13, 22, 48, 0.72);
+      --border: rgba(103, 232, 249, 0.30);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --cyan: #22d3ee;
@@ -19,94 +19,76 @@
       --violet: #a78bfa;
       --red: #fb7185;
       --amber: #fbbf24;
-      --sidebar-w: 256px;
+      --sidebar-w: 268px;
     }
-    body.theme-midnight { --bg: #030712; --surface: rgba(15, 23, 42, 0.76); --border: rgba(96, 165, 250, 0.36); --cyan: #60a5fa; --violet: #818cf8; }
-    body.theme-emerald { --bg: #02120d; --surface: rgba(6, 36, 28, 0.72); --border: rgba(52, 211, 153, 0.36); --cyan: #2dd4bf; --pink: #34d399; }
+    body.theme-midnight { --bg: #030712; --surface: rgba(15, 23, 42, 0.80); --border: rgba(96, 165, 250, 0.36); --cyan: #60a5fa; --violet: #818cf8; }
+    body.theme-emerald { --bg: #02120d; --surface: rgba(6, 36, 28, 0.76); --border: rgba(52, 211, 153, 0.36); --cyan: #2dd4bf; --pink: #34d399; }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
     }
     .aurora {
       position: fixed; inset: -15%; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(circle at 14% 14%, rgba(0, 240, 255, 0.30), transparent 36%),
+        radial-gradient(circle at 12% 14%, rgba(0, 240, 255, 0.28), transparent 36%),
         radial-gradient(circle at 88% 18%, rgba(0, 255, 170, 0.22), transparent 34%),
-        radial-gradient(circle at 20% 88%, rgba(255, 46, 184, 0.26), transparent 38%),
-        radial-gradient(circle at 82% 82%, rgba(139, 92, 246, 0.30), transparent 36%);
-      filter: blur(56px);
+        radial-gradient(circle at 20% 88%, rgba(255, 46, 184, 0.24), transparent 38%),
+        radial-gradient(circle at 82% 82%, rgba(139, 92, 246, 0.28), transparent 36%);
+      filter: blur(58px);
     }
     .glass {
-      background: linear-gradient(135deg, rgba(30, 64, 175, 0.20), var(--surface), rgba(107, 33, 168, 0.20));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, rgba(30, 64, 175, 0.18), var(--surface), rgba(107, 33, 168, 0.18));
+      border: 1px solid var(--border); border-radius: 20px;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
-
-    /* App Shell with Hamburger Drawer */
     .shell { position: relative; z-index: 1; display: flex; min-height: 100vh; }
     .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.64); backdrop-filter: blur(6px);
       z-index: 40; display: none;
     }
     .drawer-backdrop.open { display: block; }
     .sidebar {
       position: fixed; top: 12px; left: 12px; bottom: 12px; width: var(--sidebar-w);
-      z-index: 50; padding: 16px 14px; display: flex; flex-direction: column;
-      transform: translateX(calc(-100% - 24px));
-      transition: transform 0.22s ease;
-      overflow-y: auto;
+      z-index: 50; padding: 14px 12px; display: flex; flex-direction: column;
+      transform: translateX(calc(-100% - 24px)); transition: transform 0.22s ease; overflow-y: auto;
     }
     .sidebar.open { transform: translateX(0); }
-    @media (min-width: 980px) {
+    @media (min-width: 1000px) {
       .sidebar { transform: translateX(0); }
       .main { margin-left: calc(var(--sidebar-w) + 24px); }
       #hamburgerBtn { display: none; }
       .drawer-backdrop { display: none !important; }
     }
-    .main { flex: 1; min-width: 0; padding: 12px 14px 48px; }
-
-    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid rgba(255,255,255,0.10); margin-bottom: 14px; }
+    .main { flex: 1; min-width: 0; padding: 12px 14px 56px; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 4px 4px 14px; border-bottom: 1px solid rgba(255,255,255,0.10); margin-bottom: 10px; }
     .logo-dot {
-      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, var(--cyan), var(--violet), var(--green));
-      display: grid; place-items: center; font-weight: 900; font-size: 16px; color: #050816;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+      display: grid; place-items: center; font-weight: 900; font-size: 17px; color: #050816;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.48);
     }
-    .sb-title {
-      font-size: 16px; font-weight: 900;
-      background: linear-gradient(90deg, #fff, var(--cyan), var(--green));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .cat-label {
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
-      color: var(--muted); padding: 10px 8px 5px;
-    }
+    .sb-title { font-size: 16px; font-weight: 900; background: linear-gradient(90deg, #fff, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .cat-label { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 11px 8px 4px; }
     .nav-item {
-      width: 100%; display: flex; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 13px; border: 1px solid transparent;
-      background: transparent; color: #cbd5e1; font-size: 13.5px; font-weight: 700;
-      cursor: pointer; text-align: left; margin-bottom: 4px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 13px; border: 1px solid transparent;
+      background: transparent; color: #cbd5e1; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: left; margin-bottom: 3px;
     }
-    .nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .nav-item:hover { background: rgba(255,255,255,0.07); color: #fff; }
     .nav-item.active {
-      background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(139, 92, 246, 0.22));
-      border-color: rgba(34, 211, 238, 0.55); color: #fff;
+      background: linear-gradient(90deg, rgba(34,211,238,0.22), rgba(139,92,246,0.22));
+      border-color: rgba(34,211,238,0.52); color: #fff;
     }
-    .sb-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.10); display: grid; gap: 8px; }
+    .nav-badge {
+      font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); color: var(--cyan);
+    }
+    .sb-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.10); display: grid; gap: 7px; }
 
-    /* Top Header */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; margin-bottom: 14px;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; margin-bottom: 14px; }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 12px;
@@ -115,90 +97,104 @@
     }
     .page-title { font-size: 17px; font-weight: 900; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sub { font-size: 11.5px; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
     .btn {
-      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08);
-      color: var(--text); padding: 8px 13px; border-radius: 12px;
-      font-weight: 700; font-size: 12.5px; cursor: pointer; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      color: var(--text); padding: 7px 12px; border-radius: 11px;
+      font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn:hover { background: rgba(255,255,255,0.16); }
     .btn-primary { background: linear-gradient(90deg, #10b981, #06b6d4); border: none; color: #04131c; }
-    .btn-danger { background: rgba(251, 113, 133, 0.18); border-color: rgba(251, 113, 133, 0.45); color: var(--red); }
-    .btn-warn { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.42); color: var(--amber); }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 9px; }
+    .btn-danger { background: rgba(251,113,133,0.18); border-color: rgba(251,113,133,0.45); color: var(--red); }
+    .btn-warn { background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.42); color: var(--amber); }
+    .btn-sm { padding: 5px 9px; font-size: 11.2px; border-radius: 8px; }
 
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .kpi { padding: 14px 16px; }
-    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 25px; font-weight: 900; margin-top: 4px; }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { padding: 13px 15px; }
+    .kpi-label { font-size: 10.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px; }
+    .kpi-val { font-size: 24px; font-weight: 900; margin-top: 4px; }
+    .kpi-sub { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 14px; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
     .panel { padding: 16px; margin-bottom: 14px; }
     .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .panel-title { font-size: 15px; font-weight: 800; margin: 0; }
 
-    input[type="text"], input[type="search"], textarea, select {
-      background: rgba(5, 8, 22, 0.62); border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--text); padding: 8px 11px; border-radius: 12px; font-size: 13px; outline: none;
+    input[type="text"], input[type="search"], input[type="number"], textarea, select {
+      background: rgba(5, 8, 22, 0.65); border: 1px solid rgba(255,255,255,0.22);
+      color: var(--text); padding: 8px 11px; border-radius: 11px; font-size: 13px; outline: none;
     }
-    textarea { width: 100%; min-height: 82px; resize: vertical; font-family: inherit; }
+    textarea { width: 100%; min-height: 76px; resize: vertical; font-family: inherit; }
     input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
     .pill {
-      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px; border-radius: 999px; font-size: 11.2px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
       color: var(--muted); cursor: pointer;
     }
-    .pill.active { background: rgba(34, 211, 238, 0.22); border-color: var(--cyan); color: var(--cyan); }
-
+    .pill.active { background: rgba(34,211,238,0.22); border-color: var(--cyan); color: var(--cyan); }
+    .flag-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 12px; border-radius: 13px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px;
+    }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 7px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: middle; }
-    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { padding: 8px 7px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
+    th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; }
     tr.click-row { cursor: pointer; }
-    tr.click-row:hover { background: rgba(255, 255, 255, 0.04); }
+    tr.click-row:hover { background: rgba(255,255,255,0.05); }
     .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
     .dot-on { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .dot-off { background: #475569; }
-    .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
-    .tag-ban { background: rgba(251, 113, 133, 0.2); color: var(--red); }
-    .tag-fcm { background: rgba(52, 211, 153, 0.16); color: var(--green); }
-    .tag-nofcm { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.2px; font-weight: 700; }
+    .tag-ban { background: rgba(251,113,133,0.2); color: var(--red); }
+    .tag-ok { background: rgba(52,211,153,0.16); color: var(--green); }
+    .tag-warn { background: rgba(251,191,36,0.16); color: var(--amber); }
     .rel-row { margin-bottom: 10px; }
-    .rel-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
-    .bar-bg { height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+    .rel-meta { display: flex; justify-content: space-between; font-size: 12.2px; margin-bottom: 4px; gap: 8px; }
+    .bar-bg { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--green)); }
     .notice {
-      padding: 12px 14px; border-radius: 14px; margin-bottom: 14px;
-      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.42);
-      color: #fde68a; font-size: 12.5px; line-height: 1.55;
+      padding: 11px 13px; border-radius: 14px; margin-bottom: 14px;
+      background: rgba(251,191,36,0.11); border: 1px solid rgba(251,191,36,0.40);
+      color: #fde68a; font-size: 12.2px; line-height: 1.5;
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .info-box {
+      padding: 11px 13px; border-radius: 14px; margin-bottom: 12px;
+      background: rgba(34,211,238,0.09); border: 1px solid rgba(34,211,238,0.34);
+      color: #cffafe; font-size: 12.2px; line-height: 1.5;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.8px; }
     .actions-cell { display: flex; flex-wrap: wrap; gap: 5px; }
     .modal-bg {
-      position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 23, 0.68);
-      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 90; background: rgba(2,6,23,0.72);
+      backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 500px; padding: 20px; }
+    .modal { width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto; padding: 20px; }
     .avatar {
-      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
-      border: 1.5px solid var(--cyan); background: rgba(34, 211, 238, 0.16);
+      width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid var(--cyan); background: rgba(34,211,238,0.16);
       display: grid; place-items: center; font-weight: 900; font-size: 18px; color: var(--cyan);
     }
-    .kv { display: grid; grid-template-columns: 118px 1fr; gap: 6px 10px; font-size: 12.5px; margin: 12px 0; }
+    .kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 10px; font-size: 12.5px; margin: 12px 0; }
     .kv .k { color: var(--muted); }
     .toast {
       position: fixed; right: 16px; bottom: 16px; z-index: 120;
-      padding: 11px 16px; border-radius: 14px; background: rgba(15, 23, 42, 0.96);
+      padding: 11px 16px; border-radius: 14px; background: rgba(15,23,42,0.96);
       border: 1px solid var(--cyan); color: var(--text); font-size: 13px; font-weight: 700; display: none;
     }
     .hidden { display: none !important; }
+    .bulk-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
+      background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.38);
+    }
   </style>
 </head>
 <body>
@@ -206,37 +202,41 @@
   <div class="shell">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-    <!-- HAMBURGER SIDEBAR / DRAWER -->
     <aside class="glass sidebar" id="sidebar">
       <div class="sb-brand">
         <div class="logo-dot">P</div>
         <div>
-          <div class="sb-title">PingBuds Admin</div>
-          <div class="sub">Zero-Server Console</div>
+          <div class="sb-title">PingBuds Ultra</div>
+          <div class="sub">Zero-Server Admin</div>
         </div>
       </div>
 
       <div class="cat-label">Analytics</div>
-      <button class="nav-item active" data-tab="overview" data-label="Overview">📊 Overview</button>
-      <button class="nav-item" data-tab="releases" data-label="Releases & Downloads">📦 Releases &amp; Downloads</button>
+      <button class="nav-item active" data-tab="overview" data-label="Overview & Live Pulse"><span>📊 Overview</span><span class="nav-badge" id="bdgOnline">0</span></button>
+      <button class="nav-item" data-tab="releases" data-label="Releases & Downloads"><span>📦 Releases</span><span class="nav-badge" id="bdgDl">—</span></button>
 
-      <div class="cat-label">Management</div>
-      <button class="nav-item" data-tab="users" data-label="Users Manager">👥 Users Manager</button>
-      <button class="nav-item" data-tab="relay" data-label="Relay & Calls">🧹 Relay &amp; Calls</button>
+      <div class="cat-label">Users &amp; Data</div>
+      <button class="nav-item" data-tab="users" data-label="Users Manager"><span>👥 Users Manager</span><span class="nav-badge" id="bdgUsers">0</span></button>
+      <button class="nav-item" data-tab="chats" data-label="Queued Chats & Signals"><span>💬 Queued Chats</span><span class="nav-badge" id="bdgQueue">0</span></button>
+      <button class="nav-item" data-tab="relay" data-label="Firestore Relay & Calls"><span>🧹 Relay &amp; Calls</span><span class="nav-badge" id="bdgRelay">0</span></button>
 
-      <div class="cat-label">Control &amp; Settings</div>
-      <button class="nav-item" data-tab="notice" data-label="Global Notice">📢 Global Notice</button>
-      <button class="nav-item" data-tab="settings" data-label="Security & Preferences">⚙️ Security &amp; Settings</button>
+      <div class="cat-label">App Controls</div>
+      <button class="nav-item" data-tab="flags" data-label="Feature Flags & Remote"><span>🎛️ App Controls</span></button>
+      <button class="nav-item" data-tab="notice" data-label="Global Notice & Banner"><span>📢 Global Notice</span></button>
+
+      <div class="cat-label">System</div>
+      <button class="nav-item" data-tab="audit" data-label="Admin Audit Log"><span>🧾 Audit Log</span><span class="nav-badge" id="bdgAudit">0</span></button>
+      <button class="nav-item" data-tab="settings" data-label="Security & Settings"><span>⚙️ Security</span></button>
 
       <div class="sb-footer">
-        <select id="themeSelect" title="Theme" style="width:100%;">
+        <select id="themeSelect" style="width:100%;">
           <option value="cyber">Theme: Cyber Glass</option>
           <option value="midnight">Theme: Midnight Blue</option>
           <option value="emerald">Theme: Emerald Matrix</option>
         </select>
-        <select id="autoRefreshSelect" title="Auto Refresh" style="width:100%;">
+        <select id="autoRefreshSelect" style="width:100%;">
           <option value="0">Auto-Refresh: Off</option>
-          <option value="30000">Auto-Refresh: 30s</option>
+          <option value="20000">Auto-Refresh: 20s</option>
           <option value="60000">Auto-Refresh: 60s</option>
         </select>
       </div>
@@ -247,7 +247,7 @@
         <div class="topbar-left">
           <button class="icon-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
           <div style="min-width:0;">
-            <h1 class="page-title" id="pageTitle">Overview</h1>
+            <h1 class="page-title" id="pageTitle">Overview &amp; Live Pulse</h1>
             <div class="sub" id="authStatus">Not signed in • GitHub stats live</div>
           </div>
         </div>
@@ -258,7 +258,6 @@
         </div>
       </header>
 
-      <!-- AUTH ERROR HELPER BANNER (shown automatically on unauthorized-domain or sign-in failure) -->
       <div class="notice hidden" id="authFixBanner">
         <div style="font-weight:800; margin-bottom:6px;" id="authFixTitle">Sign-in requires domain authorization</div>
         <div id="authFixBody" style="margin-bottom:8px;">
@@ -271,44 +270,30 @@
       </div>
 
       <div class="kpis">
-        <div class="glass kpi">
-          <div class="kpi-label">Online Now</div>
-          <div class="kpi-val" id="kpiOnline" style="color:var(--green)">—</div>
-          <div class="kpi-sub">RTDB heartbeat ≤ 2m</div>
-        </div>
-        <div class="glass kpi">
-          <div class="kpi-label">Total Users</div>
-          <div class="kpi-val" id="kpiUsers" style="color:var(--cyan)">—</div>
-          <div class="kpi-sub" id="kpiBannedSub">Banned: — • FCM: —</div>
-        </div>
-        <div class="glass kpi">
-          <div class="kpi-label">APK Downloads</div>
-          <div class="kpi-val" id="kpiDownloads" style="color:var(--pink)">—</div>
-          <div class="kpi-sub" id="kpiLatestVer">Loading...</div>
-        </div>
-        <div class="glass kpi">
-          <div class="kpi-label">Pending Relay</div>
-          <div class="kpi-val" id="kpiPending" style="color:var(--amber)">—</div>
-          <div class="kpi-sub" id="kpiCallsSub">Calls: —</div>
-        </div>
+        <div class="glass kpi"><div class="kpi-label">Online Now</div><div class="kpi-val" id="kpiOnline" style="color:var(--green)">—</div><div class="kpi-sub">RTDB heartbeat ≤ 2m</div></div>
+        <div class="glass kpi"><div class="kpi-label">Total Users</div><div class="kpi-val" id="kpiUsers" style="color:var(--cyan)">—</div><div class="kpi-sub" id="kpiBannedSub">Banned: — • FCM: —</div></div>
+        <div class="glass kpi"><div class="kpi-label">APK Downloads</div><div class="kpi-val" id="kpiDownloads" style="color:var(--pink)">—</div><div class="kpi-sub" id="kpiLatestVer">Loading...</div></div>
+        <div class="glass kpi"><div class="kpi-label">In-Flight Queue</div><div class="kpi-val" id="kpiQueue" style="color:var(--amber)">—</div><div class="kpi-sub" id="kpiQueueSub">RTDB msgs + signals</div></div>
+        <div class="glass kpi"><div class="kpi-label">Firestore Relay</div><div class="kpi-val" id="kpiPending" style="color:var(--violet)">—</div><div class="kpi-sub" id="kpiCallsSub">Calls: —</div></div>
       </div>
 
       <!-- OVERVIEW -->
       <div class="tab-pane active" id="tab-overview">
         <div class="grid-2">
           <section class="glass panel">
-            <div class="panel-head">
-              <h2 class="panel-title">Live Online Devices</h2>
-              <span class="tag tag-fcm">Real-time RTDB</span>
-            </div>
-            <div id="livePresenceList" class="sub">Sign in with your Admin Google Account to stream live online users.</div>
+            <div class="panel-head"><h2 class="panel-title">Live Online Devices (RTDB Presence)</h2><span class="tag tag-ok">Live Stream</span></div>
+            <div id="livePresenceList" class="sub">Sign in with your Admin Google Account to stream live devices.</div>
           </section>
           <section class="glass panel">
-            <div class="panel-head">
-              <h2 class="panel-title">Top Releases</h2>
-              <a class="btn btn-sm" href="https://github.com/RaunakPratap/PingBuds/releases/latest" target="_blank" rel="noopener">Latest APK ↗</a>
+            <div class="panel-head"><h2 class="panel-title">Quick Actions</h2></div>
+            <div class="controls" style="margin-bottom:12px;">
+              <button class="btn btn-warn btn-sm" onclick="window.__goTab('relay')">Clean Stale Relay</button>
+              <button class="btn btn-sm" onclick="window.__goTab('users')">Manage Users</button>
+              <button class="btn btn-sm" onclick="window.__goTab('flags')">App Feature Flags</button>
+              <button class="btn btn-sm" onclick="window.__goTab('chats')">Inspect Queue</button>
             </div>
-            <div id="overviewReleases" class="sub">Loading GitHub Releases...</div>
+            <h3 class="panel-title" style="margin-bottom:8px;">Top Releases</h3>
+            <div id="overviewReleases" class="sub">Loading...</div>
           </section>
         </div>
       </div>
@@ -316,10 +301,7 @@
       <!-- RELEASES -->
       <div class="tab-pane" id="tab-releases">
         <section class="glass panel">
-          <div class="panel-head">
-            <h2 class="panel-title">GitHub APK Releases &amp; Downloads</h2>
-            <a class="btn btn-sm" href="https://github.com/RaunakPratap/PingBuds/releases" target="_blank" rel="noopener">All Releases ↗</a>
-          </div>
+          <div class="panel-head"><h2 class="panel-title">GitHub Releases &amp; Downloads</h2><a class="btn btn-sm" href="https://github.com/RaunakPratap/PingBuds/releases" target="_blank" rel="noopener">All Releases ↗</a></div>
           <div id="releasesList" class="sub">Loading releases...</div>
         </section>
       </div>
@@ -330,54 +312,123 @@
           <div class="panel-head">
             <h2 class="panel-title">Users Manager</h2>
             <div class="controls">
-              <input type="search" id="userSearch" placeholder="Search name, ID, @user, email..." />
-              <span class="pill active" data-filter="all">All</span>
-              <span class="pill" data-filter="online">Online</span>
-              <span class="pill" data-filter="banned">Banned</span>
-              <span class="pill" data-filter="nofcm">No FCM</span>
+              <input type="search" id="userSearch" placeholder="Search (/): name, ID, @user, email" />
+              <select id="userSort">
+                <option value="lastSeen">Sort: Last Seen</option>
+                <option value="name">Sort: Name</option>
+                <option value="id">Sort: ID</option>
+              </select>
               <button class="btn btn-sm" id="exportCsvBtn">⬇ CSV</button>
+              <button class="btn btn-sm" id="exportJsonBtn">⬇ JSON</button>
+            </div>
+          </div>
+          <div class="controls" style="margin-bottom:10px;">
+            <span class="pill active" data-filter="all">All</span>
+            <span class="pill" data-filter="online">Online</span>
+            <span class="pill" data-filter="banned">Banned</span>
+            <span class="pill" data-filter="nofcm">No FCM</span>
+            <span class="pill" data-filter="hidden">Hidden</span>
+          </div>
+          <div class="bulk-bar hidden" id="bulkBar">
+            <strong id="bulkCount">0 selected</strong>
+            <div class="controls">
+              <button class="btn btn-warn btn-sm" id="bulkBanBtn">Ban Selected</button>
+              <button class="btn btn-primary btn-sm" id="bulkUnbanBtn">Unban Selected</button>
+              <button class="btn btn-danger btn-sm" id="bulkDelBtn">Delete Selected</button>
+              <button class="btn btn-sm" id="bulkClearBtn">Clear</button>
             </div>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>User</th><th>PingBuds ID</th><th>FCM</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="usersTbody"><tr><td colspan="5" class="sub">Sign in with Google to manage live users.</td></tr></tbody>
+              <thead><tr><th><input type="checkbox" id="selectAllUsers" /></th><th>User</th><th>PingBuds ID</th><th>FCM</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="usersTbody"><tr><td colspan="6" class="sub">Sign in with Google to manage live users.</td></tr></tbody>
             </table>
           </div>
         </section>
       </div>
 
-      <!-- RELAY & CALLS -->
-      <div class="tab-pane" id="tab-relay">
+      <!-- QUEUED CHATS / SIGNALS (RTDB) -->
+      <div class="tab-pane" id="tab-chats">
+        <div class="info-box">
+          <strong>Privacy Note (Local-First App):</strong> Delivered private chats are stored <strong>only on user phones</strong> and auto-deleted from Firebase immediately after delivery/seen. Below you can inspect &amp; purge <strong>undelivered in-flight RTDB messages, signals &amp; live typing indicators</strong> waiting for offline users.
+        </div>
         <div class="grid-2">
           <section class="glass panel">
             <div class="panel-head">
-              <h2 class="panel-title">Pending Relay Messages</h2>
-              <button class="btn btn-warn btn-sm" id="cleanupBtn">Clean Stale</button>
+              <h2 class="panel-title">RTDB In-Flight Messages (<span class="mono">rtdb_messages</span>)</h2>
+              <button class="btn btn-danger btn-sm" id="wipeRtdbMsgsBtn">Wipe All</button>
             </div>
-            <div id="cleanupLog" class="mono" style="color:var(--green); margin-bottom:8px;"></div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>ID</th><th>Type</th><th>Route</th><th></th></tr></thead>
-                <tbody id="pendingTbody"><tr><td colspan="4" class="sub">Sign in to inspect pending relay docs.</td></tr></tbody>
+                <thead><tr><th>Receiver</th><th>Msg ID</th><th>Type</th><th>From</th><th></th></tr></thead>
+                <tbody id="rtdbMsgsTbody"><tr><td colspan="5" class="sub">Sign in to inspect RTDB queues.</td></tr></tbody>
               </table>
             </div>
           </section>
           <section class="glass panel">
-            <div class="panel-head"><h2 class="panel-title">Active / Leftover Calls</h2></div>
+            <div class="panel-head">
+              <h2 class="panel-title">RTDB Signals &amp; Typing</h2>
+              <button class="btn btn-danger btn-sm" id="wipeRtdbSigsBtn">Wipe Signals</button>
+            </div>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table>
+                <thead><tr><th>Receiver</th><th>Status</th><th>From</th><th></th></tr></thead>
+                <tbody id="rtdbSigsTbody"><tr><td colspan="4" class="sub">No signals queued.</td></tr></tbody>
+              </table>
+            </div>
+            <div class="panel-title" style="font-size:13.5px; margin-bottom:6px;">Live Typing Now</div>
+            <div id="rtdbTypingList" class="sub">No one typing right now.</div>
+          </section>
+        </div>
+      </div>
+
+      <!-- FIRESTORE RELAY & CALLS -->
+      <div class="tab-pane" id="tab-relay">
+        <div class="grid-2">
+          <section class="glass panel">
+            <div class="panel-head"><h2 class="panel-title">Firestore <span class="mono">pending_messages</span></h2><button class="btn btn-warn btn-sm" id="cleanupBtn">Clean Stale</button></div>
+            <div id="cleanupLog" class="mono" style="color:var(--green); margin-bottom:8px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Type</th><th>Route</th><th></th></tr></thead>
+                <tbody id="pendingTbody"><tr><td colspan="4" class="sub">Sign in to inspect pending docs.</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="glass panel">
+            <div class="panel-head"><h2 class="panel-title">Firestore <span class="mono">calls</span></h2><button class="btn btn-danger btn-sm" id="wipeEndedCallsBtn">Purge Ended</button></div>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Call ID</th><th>Status</th><th></th></tr></thead>
-                <tbody id="callsTbody"><tr><td colspan="3" class="sub">Sign in to inspect call docs.</td></tr></tbody>
+                <tbody id="callsTbody"><tr><td colspan="3" class="sub">Sign in to inspect calls.</td></tr></tbody>
               </table>
             </div>
           </section>
         </div>
       </div>
 
+      <!-- APP CONTROLS / FEATURE FLAGS -->
+      <div class="tab-pane" id="tab-flags">
+        <section class="glass panel" style="max-width:680px;">
+          <div class="panel-head"><h2 class="panel-title">Remote App Controls (<span class="mono">app_config/feature_flags</span>)</h2></div>
+          <div class="info-box">Flags are saved live to Firestore. *(Enforcing new flags inside the Android client can be wired into the next APK release.)*</div>
+          <div class="flag-row"><div><strong>Allow New Signups</strong><div class="sub">Enable/pause new account creation</div></div><input type="checkbox" id="flagSignups" checked /></div>
+          <div class="flag-row"><div><strong>Chat Module</strong><div class="sub">Global 1-to-1 chat switch</div></div><input type="checkbox" id="flagChat" checked /></div>
+          <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">Global WebRTC calling switch</div></div><input type="checkbox" id="flagCalls" checked /></div>
+          <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Bluetooth Buds ↔ Phone live switch</div></div><input type="checkbox" id="flagWalkie" checked /></div>
+          <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">Allow small photo/voice/video relay</div></div><input type="checkbox" id="flagMedia" checked /></div>
+          <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Prompt older builds to update</div></div><input type="number" id="flagMinVer" value="29" style="width:90px;" /></div>
+          <div class="controls" style="margin-top:12px;">
+            <button class="btn btn-primary" id="saveFlagsBtn">Save Feature Flags</button>
+            <button class="btn" id="loadFlagsBtn">Load Current</button>
+          </div>
+          <div id="flagsStatus" class="mono" style="color:var(--green); margin-top:8px;"></div>
+        </section>
+      </div>
+
       <!-- GLOBAL NOTICE -->
       <div class="tab-pane" id="tab-notice">
-        <section class="glass panel" style="max-width:640px;">
+        <section class="glass panel" style="max-width:680px;">
           <div class="panel-head"><h2 class="panel-title">Global Notice (<span class="mono">app_config/global_notice</span>)</h2></div>
           <div class="controls" style="margin-bottom:10px;">
             <label style="font-size:13px;"><input type="checkbox" id="noticeEnabled" /> Enabled</label>
@@ -395,14 +446,21 @@
         </section>
       </div>
 
-      <!-- SECURITY & SETTINGS -->
+      <!-- AUDIT LOG -->
+      <div class="tab-pane" id="tab-audit">
+        <section class="glass panel">
+          <div class="panel-head"><h2 class="panel-title">Admin Audit Log (Local Browser)</h2><button class="btn btn-danger btn-sm" id="clearAuditBtn">Clear Log</button></div>
+          <div id="auditList" class="mono sub">No actions recorded yet.</div>
+        </section>
+      </div>
+
+      <!-- SECURITY -->
       <div class="tab-pane" id="tab-settings">
-        <section class="glass panel" style="max-width:640px;">
+        <section class="glass panel" style="max-width:680px;">
           <div class="panel-head"><h2 class="panel-title">Firebase Auth &amp; Admin Lock</h2></div>
           <div class="notice">
-            To enable Google Sign-In on <strong class="mono">raunakpratap.github.io</strong>, add that domain in
-            <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.
-            For server-side protection, restrict Firestore Rules to your Admin Google email/UID.
+            Add <strong class="mono">raunakpratap.github.io</strong> in <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.
+            Restrict Firestore &amp; RTDB Security Rules to your Admin Google Email/UID so no one else can read or delete data.
           </div>
           <div class="controls" style="margin-bottom:12px;">
             <input type="text" id="adminEmailFilter" placeholder="your-admin@gmail.com" style="flex:1;" />
@@ -411,6 +469,7 @@
           <div class="controls">
             <button class="btn btn-sm" onclick="window.__copyText(location.hostname)">Copy Current Domain</button>
             <a class="btn btn-sm" href="https://console.firebase.google.com/project/mychat-fdd41/authentication/settings" target="_blank" rel="noopener">Firebase Auth Settings ↗</a>
+            <a class="btn btn-sm" href="https://console.firebase.google.com/project/mychat-fdd41/firestore/rules" target="_blank" rel="noopener">Firestore Rules ↗</a>
           </div>
           <p class="sub" style="margin-top:12px;">Last refreshed: <span id="lastRefreshed">—</span></p>
         </section>
@@ -418,7 +477,7 @@
     </main>
   </div>
 
-  <!-- USER MODAL -->
+  <!-- ULTRA USER INSPECTOR MODAL -->
   <div class="modal-bg" id="userModalBg">
     <div class="glass modal">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
@@ -432,6 +491,10 @@
         <button class="btn btn-sm" id="mCloseBtn">✕</button>
       </div>
       <div class="kv" id="mDetails"></div>
+      <div style="display:grid; gap:8px; margin-bottom:12px;">
+        <input type="text" id="mEditName" placeholder="Edit display name..." />
+        <input type="text" id="mAdminNote" placeholder="Direct admin alert message (saved to user doc)..." />
+      </div>
       <div class="controls" id="mActions"></div>
     </div>
   </div>
@@ -442,7 +505,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import { getFirestore, collection, getDocs, getDoc, setDoc, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+    import { getDatabase, ref, onValue, remove, set } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBHREQffsq_L7l1VEu8AzxPxcErMaikD8g",
@@ -459,15 +522,36 @@
     const rtdb = getDatabase(app);
     const $ = (id) => document.getElementById(id);
 
-    let allUsers = [], pendingDocs = [], callDocs = [], presenceMap = {};
-    let currentFilter = "all", presenceUnsub = null, autoTimer = null;
+    let allUsers = [], pendingDocs = [], callDocs = [];
+    let presenceMap = {}, rtdbMsgsMap = {}, rtdbSigsMap = {}, rtdbTypingMap = {};
+    let selectedIds = new Set(), currentFilter = "all", autoTimer = null;
+    let unsubs = [];
 
-    // Drawer / Hamburger
+    function logAudit(msg) {
+      const logs = JSON.parse(localStorage.getItem("pb_audit") || "[]");
+      logs.unshift({ t: new Date().toLocaleTimeString(), m: msg });
+      localStorage.setItem("pb_audit", JSON.stringify(logs.slice(0, 80)));
+      renderAudit();
+    }
+    function renderAudit() {
+      const logs = JSON.parse(localStorage.getItem("pb_audit") || "[]");
+      $("bdgAudit").textContent = logs.length;
+      $("auditList").innerHTML = logs.length
+        ? logs.map((l) => `<div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);"><span style="color:var(--cyan)">[${escapeHtml(l.t)}]</span> ${escapeHtml(l.m)}</div>`).join("")
+        : "No actions recorded yet.";
+    }
+    $("clearAuditBtn").addEventListener("click", () => { localStorage.removeItem("pb_audit"); renderAudit(); toast("Audit log cleared"); });
+    renderAudit();
+
     const openDrawer = () => { $("sidebar").classList.add("open"); $("drawerBackdrop").classList.add("open"); };
     const closeDrawer = () => { $("sidebar").classList.remove("open"); $("drawerBackdrop").classList.remove("open"); };
     $("hamburgerBtn").addEventListener("click", openDrawer);
     $("drawerBackdrop").addEventListener("click", closeDrawer);
 
+    window.__goTab = (tab) => {
+      const btn = document.querySelector(`.nav-item[data-tab="${tab}"]`);
+      if (btn) btn.click();
+    };
     document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
@@ -479,7 +563,13 @@
       });
     });
 
-    // Theme & Filters
+    // Keyboard shortcut '/' focuses user search
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault(); window.__goTab("users"); $("userSearch").focus();
+      }
+    });
+
     $("adminEmailFilter").value = localStorage.getItem("pb_admin_email") || "";
     const savedTheme = localStorage.getItem("pb_admin_theme") || "cyber";
     $("themeSelect").value = savedTheme;
@@ -494,7 +584,7 @@
 
     function toast(msg) {
       const el = $("toast"); el.textContent = msg; el.style.display = "block";
-      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 3000);
     }
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -504,28 +594,24 @@
       $("authFixBanner").classList.remove("hidden");
       if (code === "auth/unauthorized-domain") {
         $("authFixTitle").textContent = "Domain not authorized in Firebase (" + location.hostname + ")";
-        $("authFixBody").innerHTML = `Open Firebase Settings below → <strong>Authorized domains → Add domain</strong> → paste <strong class="mono">${escapeHtml(location.hostname)}</strong>, then tap Sign In again.`;
+        $("authFixBody").innerHTML = `Open Firebase Settings → <strong>Authorized domains → Add domain</strong> → paste <strong class="mono">${escapeHtml(location.hostname)}</strong>.`;
       } else {
-        $("authFixTitle").textContent = "Sign-in issue (" + (code || "error") + ")";
-        $("authFixBody").textContent = (err && err.message) || "Please verify Firebase Auth settings and try again.";
+        $("authFixTitle").textContent = "Sign-in error (" + (code || "error") + ")";
+        $("authFixBody").textContent = (err && err.message) || "Verify Firebase Auth settings.";
       }
-      toast("Sign-in error: " + (code || "check banner"));
+      toast("Sign-in error: " + (code || "see banner"));
     }
-
     function isReallyOnline(uid) {
       const p = presenceMap[(uid || "").toUpperCase()];
       if (!p || !p.online) return false;
       const last = Number(p.lastSeen || 0);
-      return last > 0 && (Date.now() - last) <= 2 * 60 * 1000;
+      return last > 0 && (Date.now() - last) <= 120000;
     }
     function formatLastSeen(ms) {
       if (!ms) return "Never";
-      const d = new Date(Number(ms));
-      const m = Math.floor((Date.now() - d.getTime()) / 60000);
-      if (m < 1) return "Just now";
-      if (m < 60) return m + "m ago";
-      const h = Math.floor(m / 60);
-      if (h < 24) return h + "h ago";
+      const d = new Date(Number(ms)), m = Math.floor((Date.now() - d.getTime()) / 60000);
+      if (m < 1) return "Just now"; if (m < 60) return m + "m ago";
+      const h = Math.floor(m / 60); if (h < 24) return h + "h ago";
       return d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
@@ -539,11 +625,10 @@
           const asset = (r.assets || [])[0];
           const dl = (r.assets || []).reduce((a, x) => a + (x.download_count || 0), 0);
           total += dl; if (dl > maxRel) maxRel = dl;
-          const sizeMb = asset ? ((asset.size || 0) / (1024 * 1024)).toFixed(1) + " MB" : "";
-          return { tag: r.tag_name || "?", dl, sizeMb, date: (r.published_at || "").slice(0, 10), url: asset ? asset.browser_download_url : r.html_url };
+          return { tag: r.tag_name || "?", dl, sizeMb: asset ? ((asset.size || 0) / 1048576).toFixed(1) + " MB" : "", date: (r.published_at || "").slice(0, 10), url: asset ? asset.browser_download_url : r.html_url };
         });
-        $("kpiDownloads").textContent = total.toLocaleString();
-        if (rows[0]) $("kpiLatestVer").textContent = "Latest: " + rows[0].tag + (rows[0].sizeMb ? " (" + rows[0].sizeMb + ")" : "");
+        $("kpiDownloads").textContent = total.toLocaleString(); $("bdgDl").textContent = total.toLocaleString();
+        if (rows[0]) $("kpiLatestVer").textContent = "Latest: " + rows[0].tag + " (" + rows[0].sizeMb + ")";
         const html = (list) => list.map((r) => `
           <div class="rel-row">
             <div class="rel-meta">
@@ -557,12 +642,18 @@
       } catch { $("releasesList").textContent = "Unable to load GitHub Releases."; }
     }
 
+    function updateBulkBar() {
+      const n = selectedIds.size;
+      $("bulkBar").classList.toggle("hidden", n === 0);
+      $("bulkCount").textContent = n + " selected";
+    }
+
     function renderUsersAndOverview() {
       const onlineIds = Object.keys(presenceMap).filter((id) => isReallyOnline(id));
       const banned = allUsers.filter((u) => u.isBanned).length;
       const fcm = allUsers.filter((u) => !!u.fcmToken).length;
-      $("kpiOnline").textContent = onlineIds.length;
-      $("kpiUsers").textContent = allUsers.length;
+      $("kpiOnline").textContent = onlineIds.length; $("bdgOnline").textContent = onlineIds.length;
+      $("kpiUsers").textContent = allUsers.length; $("bdgUsers").textContent = allUsers.length;
       $("kpiBannedSub").textContent = "Banned: " + banned + " • FCM: " + fcm;
 
       $("livePresenceList").innerHTML = onlineIds.length
@@ -576,30 +667,66 @@
         : `<div class="sub">No devices online in the last 2 minutes.</div>`;
 
       const q = ($("userSearch").value || "").trim().toLowerCase();
+      const sortBy = $("userSort").value;
       const filtered = allUsers.filter((u) => {
         if (currentFilter === "online" && !isReallyOnline(u.id)) return false;
         if (currentFilter === "banned" && !u.isBanned) return false;
         if (currentFilter === "nofcm" && u.fcmToken) return false;
+        if (currentFilter === "hidden" && u.isDiscoverable !== false) return false;
         return !q || [u.name, u.id, u.username, u.email].some((v) => String(v || "").toLowerCase().includes(q));
+      }).sort((a, b) => {
+        if (sortBy === "name") return String(a.name || "").localeCompare(String(b.name || ""));
+        if (sortBy === "id") return String(a.id).localeCompare(String(b.id));
+        return ((presenceMap[(b.id||"").toUpperCase()]||{}).lastSeen || b.lastSeenMs || 0) - ((presenceMap[(a.id||"").toUpperCase()]||{}).lastSeen || a.lastSeenMs || 0);
       });
+
       $("usersTbody").innerHTML = filtered.length ? filtered.map((u) => {
         const online = isReallyOnline(u.id);
         const lastMs = (presenceMap[(u.id || "").toUpperCase()] || {}).lastSeen || u.lastSeenMs || 0;
+        const chk = selectedIds.has(u.id) ? "checked" : "";
         return `<tr class="click-row" onclick="window.__openUser('${escapeHtml(u.id)}')">
+          <td onclick="event.stopPropagation()"><input type="checkbox" ${chk} onchange="window.__toggleSel('${escapeHtml(u.id)}', this.checked)" /></td>
           <td><strong>${escapeHtml(u.name || "(No name)")}</strong>${u.isBanned ? ' <span class="tag tag-ban">Banned</span>' : ''}<div class="sub">${escapeHtml(u.email || (u.username ? "@" + u.username : ""))}</div></td>
           <td class="mono">${escapeHtml(u.id)}</td>
-          <td>${u.fcmToken ? '<span class="tag tag-fcm">OK</span>' : '<span class="tag tag-nofcm">Miss</span>'}</td>
+          <td>${u.fcmToken ? '<span class="tag tag-ok">OK</span>' : '<span class="tag tag-warn">Miss</span>'}</td>
           <td>${online ? '<span class="dot dot-on"></span><strong style="color:var(--green)">Online</strong>' : '<span class="dot dot-off"></span><span class="sub">' + escapeHtml(formatLastSeen(lastMs)) + '</span>'}</td>
           <td onclick="event.stopPropagation()"><div class="actions-cell">
             <button class="btn btn-sm ${u.isBanned ? "btn-primary" : "btn-warn"}" onclick="window.__toggleBan('${escapeHtml(u.id)}', ${!u.isBanned})">${u.isBanned ? "Unban" : "Ban"}</button>
             <button class="btn btn-sm btn-danger" onclick="window.__deleteUser('${escapeHtml(u.id)}')">Del</button>
           </div></td>
         </tr>`;
-      }).join("") : `<tr><td colspan="5" class="sub">No matching users.</td></tr>`;
+      }).join("") : `<tr><td colspan="6" class="sub">No matching users.</td></tr>`;
+      updateBulkBar();
+    }
+
+    function renderRtdbQueues() {
+      const msgRows = [];
+      Object.entries(rtdbMsgsMap || {}).forEach(([recv, msgs]) => {
+        Object.entries(msgs || {}).forEach(([mid, d]) => msgRows.push({ recv, mid, type: d?.type || "?", from: d?.senderId || "?" }));
+      });
+      const sigRows = [];
+      Object.entries(rtdbSigsMap || {}).forEach(([recv, sigs]) => {
+        Object.entries(sigs || {}).forEach(([sid, d]) => sigRows.push({ recv, sid, status: d?.receiptStatus || "?", from: d?.senderId || "?" }));
+      });
+      const totalQ = msgRows.length + sigRows.length;
+      $("kpiQueue").textContent = totalQ; $("bdgQueue").textContent = totalQ;
+      $("kpiQueueSub").textContent = `Msgs: ${msgRows.length} • Sigs: ${sigRows.length}`;
+      $("rtdbMsgsTbody").innerHTML = msgRows.length ? msgRows.slice(0, 60).map((r) =>
+        `<tr><td class="mono">${escapeHtml(r.recv)}</td><td class="mono">${escapeHtml(r.mid.slice(0, 12))}</td><td>${escapeHtml(r.type)}</td><td class="mono sub">${escapeHtml(r.from)}</td><td><button class="btn btn-danger btn-sm" onclick="window.__rmRtdb('rtdb_messages/${escapeHtml(r.recv)}/${escapeHtml(r.mid)}')">Del</button></td></tr>`
+      ).join("") : `<tr><td colspan="5" class="sub">Clean! Zero queued RTDB messages.</td></tr>`;
+      $("rtdbSigsTbody").innerHTML = sigRows.length ? sigRows.slice(0, 50).map((r) =>
+        `<tr><td class="mono">${escapeHtml(r.recv)}</td><td>${escapeHtml(r.status)}</td><td class="mono sub">${escapeHtml(r.from)}</td><td><button class="btn btn-danger btn-sm" onclick="window.__rmRtdb('chat_signals/${escapeHtml(r.recv)}/${escapeHtml(r.sid)}')">Del</button></td></tr>`
+      ).join("") : `<tr><td colspan="4" class="sub">Clean! Zero queued signals.</td></tr>`;
+      const typingArr = [];
+      Object.entries(rtdbTypingMap || {}).forEach(([to, map]) => {
+        Object.entries(map || {}).forEach(([from, v]) => { if (v) typingArr.push(`${from} → ${to}`); });
+      });
+      $("rtdbTypingList").innerHTML = typingArr.length ? typingArr.map((s) => `<span class="tag tag-ok" style="margin:3px;">⌨️ ${escapeHtml(s)}</span>`).join("") : "No one typing right now.";
     }
 
     function renderRelayTables() {
-      $("kpiPending").textContent = pendingDocs.length;
+      const total = pendingDocs.length + callDocs.length;
+      $("kpiPending").textContent = pendingDocs.length; $("bdgRelay").textContent = total;
       $("kpiCallsSub").textContent = "Calls: " + callDocs.length;
       $("pendingTbody").innerHTML = pendingDocs.length ? pendingDocs.slice(0, 60).map((d) =>
         `<tr><td class="mono">${escapeHtml(d.id.slice(0, 14))}</td><td>${escapeHtml(d.type || "?")}</td><td class="mono sub">${escapeHtml(d.senderId || "")}→${escapeHtml(d.receiverId || "")}</td><td><button class="btn btn-danger btn-sm" onclick="window.__deleteRelay('pending_messages','${escapeHtml(d.id)}')">Del</button></td></tr>`
@@ -617,99 +744,152 @@
           getDocs(collection(db, "pending_messages")),
           getDocs(collection(db, "calls"))
         ]);
-        allUsers = uSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.lastSeenMs || 0) - (a.lastSeenMs || 0));
+        allUsers = uSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
         pendingDocs = pSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
         callDocs = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
         $("lastRefreshed").textContent = new Date().toLocaleTimeString();
         renderUsersAndOverview(); renderRelayTables();
-        if (!presenceUnsub) presenceUnsub = onValue(ref(rtdb, "presence"), (s) => { presenceMap = s.val() || {}; renderUsersAndOverview(); });
+        if (!unsubs.length) {
+          unsubs.push(onValue(ref(rtdb, "presence"), (s) => { presenceMap = s.val() || {}; renderUsersAndOverview(); }));
+          unsubs.push(onValue(ref(rtdb, "rtdb_messages"), (s) => { rtdbMsgsMap = s.val() || {}; renderRtdbQueues(); }));
+          unsubs.push(onValue(ref(rtdb, "chat_signals"), (s) => { rtdbSigsMap = s.val() || {}; renderRtdbQueues(); }));
+          unsubs.push(onValue(ref(rtdb, "typing"), (s) => { rtdbTypingMap = s.val() || {}; renderRtdbQueues(); }));
+        }
       } catch (e) { toast("Firestore blocked: " + (e.code || e.message)); }
     }
 
-    window.__copyText = (txt) => { navigator.clipboard?.writeText(txt); toast("Copied: " + txt.slice(0, 36)); };
+    window.__copyText = (txt) => { navigator.clipboard?.writeText(txt); toast("Copied: " + String(txt).slice(0, 36)); };
+    window.__toggleSel = (id, on) => { if (on) selectedIds.add(id); else selectedIds.delete(id); updateBulkBar(); };
+    $("selectAllUsers").addEventListener("change", (e) => {
+      if (e.target.checked) allUsers.forEach((u) => selectedIds.add(u.id)); else selectedIds.clear();
+      renderUsersAndOverview();
+    });
+    $("bulkClearBtn").addEventListener("click", () => { selectedIds.clear(); $("selectAllUsers").checked = false; renderUsersAndOverview(); });
+    $("bulkBanBtn").addEventListener("click", async () => {
+      for (const id of [...selectedIds]) { await updateDoc(doc(db, "users", id), { isBanned: true }); const u = allUsers.find((x) => x.id === id); if (u) u.isBanned = true; }
+      logAudit(`Bulk banned ${selectedIds.size} users`); selectedIds.clear(); renderUsersAndOverview(); toast("Bulk ban done");
+    });
+    $("bulkUnbanBtn").addEventListener("click", async () => {
+      for (const id of [...selectedIds]) { await updateDoc(doc(db, "users", id), { isBanned: false }); const u = allUsers.find((x) => x.id === id); if (u) u.isBanned = false; }
+      logAudit(`Bulk unbanned ${selectedIds.size} users`); selectedIds.clear(); renderUsersAndOverview(); toast("Bulk unban done");
+    });
+    $("bulkDelBtn").addEventListener("click", async () => {
+      if (!confirm(`Permanently delete ${selectedIds.size} selected users?`)) return;
+      for (const id of [...selectedIds]) { await deleteDoc(doc(db, "users", id)); allUsers = allUsers.filter((x) => x.id !== id); }
+      logAudit(`Bulk deleted ${selectedIds.size} users`); selectedIds.clear(); renderUsersAndOverview(); toast("Bulk delete done");
+    });
+
+    window.__rmRtdb = async (path) => {
+      try { await remove(ref(rtdb, path)); logAudit("Removed RTDB " + path); toast("Removed"); }
+      catch (e) { toast("Failed: " + (e.code || e.message)); }
+    };
+    $("wipeRtdbMsgsBtn").addEventListener("click", async () => {
+      if (!auth.currentUser || !confirm("Wipe ALL undelivered rtdb_messages?")) return;
+      await remove(ref(rtdb, "rtdb_messages")); logAudit("Wiped rtdb_messages"); toast("Wiped rtdb_messages");
+    });
+    $("wipeRtdbSigsBtn").addEventListener("click", async () => {
+      if (!auth.currentUser || !confirm("Wipe ALL queued chat_signals?")) return;
+      await remove(ref(rtdb, "chat_signals")); logAudit("Wiped chat_signals"); toast("Wiped chat_signals");
+    });
+
     window.__openUser = (id) => {
       const u = allUsers.find((x) => x.id === id); if (!u) return;
       const p = presenceMap[id.toUpperCase()] || {};
-      $("mName").textContent = u.name || "(No name)";
-      $("mId").textContent = id;
+      $("mName").textContent = u.name || "(No name)"; $("mId").textContent = id;
       $("mAvatar").innerHTML = u.photoBase64 ? `<img class="avatar" src="data:image/jpeg;base64,${escapeHtml(u.photoBase64)}" />` : escapeHtml((u.name || id).slice(0, 1).toUpperCase());
+      $("mEditName").value = u.name || ""; $("mAdminNote").value = u.adminNotice || "";
       $("mDetails").innerHTML = `
         <div class="k">Status</div><div>${isReallyOnline(id) ? "🟢 Online" : "⚪ " + escapeHtml(formatLastSeen(p.lastSeen || u.lastSeenMs))}</div>
         <div class="k">Username</div><div>${escapeHtml(u.username ? "@" + u.username : "—")}</div>
         <div class="k">Email</div><div>${escapeHtml(u.email || "—")}</div>
+        <div class="k">Discoverable</div><div>${u.isDiscoverable === false ? "Hidden" : "Public"}</div>
         <div class="k">FCM Push</div><div>${u.fcmToken ? "✅ Registered" : "⚠️ Missing"}</div>
         <div class="k">Banned</div><div>${u.isBanned ? "🚫 Yes" : "No"}</div>`;
       $("mActions").innerHTML = `
-        <button class="btn btn-sm" onclick="window.__copyText('${escapeHtml(id)}')">Copy ID</button>
+        <button class="btn btn-primary btn-sm" onclick="window.__saveUserMeta('${escapeHtml(id)}')">Save Name/Alert</button>
+        <button class="btn btn-sm" onclick="window.__forceOffline('${escapeHtml(id)}')">Force Offline</button>
         <button class="btn btn-sm ${u.isBanned ? "btn-primary" : "btn-warn"}" onclick="window.__toggleBan('${escapeHtml(id)}', ${!u.isBanned});document.getElementById('userModalBg').classList.remove('open');">${u.isBanned ? "Unban" : "Ban"}</button>
+        <button class="btn btn-sm" onclick="window.__copyText(JSON.stringify(${JSON.stringify(u).replace(/'/g, "&apos;")}))">Copy JSON</button>
         <button class="btn btn-sm btn-danger" onclick="window.__deleteUser('${escapeHtml(id)}');document.getElementById('userModalBg').classList.remove('open');">Delete</button>`;
       $("userModalBg").classList.add("open");
+    };
+    window.__saveUserMeta = async (id) => {
+      const name = $("mEditName").value.trim(), adminNotice = $("mAdminNote").value.trim();
+      try {
+        await updateDoc(doc(db, "users", id), { name, adminNotice });
+        const u = allUsers.find((x) => x.id === id); if (u) { u.name = name; u.adminNotice = adminNotice; }
+        renderUsersAndOverview(); logAudit(`Updated ${id} name/alert`); toast("Saved user changes");
+      } catch (e) { toast("Failed: " + (e.code || e.message)); }
+    };
+    window.__forceOffline = async (id) => {
+      try { await set(ref(rtdb, "presence/" + id.toUpperCase()), { online: false, lastSeen: Date.now() }); logAudit("Forced offline " + id); toast("Forced offline " + id); }
+      catch (e) { toast("Failed: " + (e.code || e.message)); }
     };
     $("mCloseBtn").addEventListener("click", () => $("userModalBg").classList.remove("open"));
     $("userModalBg").addEventListener("click", (e) => { if (e.target === $("userModalBg")) $("userModalBg").classList.remove("open"); });
 
     window.__toggleBan = async (id, nextBan) => {
-      try {
-        await updateDoc(doc(db, "users", id), { isBanned: nextBan });
-        const t = allUsers.find((u) => u.id === id); if (t) t.isBanned = nextBan;
-        renderUsersAndOverview(); toast(nextBan ? "Banned " + id : "Unbanned " + id);
-      } catch (e) { toast("Failed: " + (e.message || e.code)); }
+      try { await updateDoc(doc(db, "users", id), { isBanned: nextBan }); const u = allUsers.find((x) => x.id === id); if (u) u.isBanned = nextBan; renderUsersAndOverview(); logAudit(`${nextBan ? "Banned" : "Unbanned"} ${id}`); toast(nextBan ? "Banned " + id : "Unbanned " + id); }
+      catch (e) { toast("Failed: " + (e.code || e.message)); }
     };
     window.__deleteUser = async (id) => {
       if (!confirm("Delete user " + id + " permanently?")) return;
-      try { await deleteDoc(doc(db, "users", id)); allUsers = allUsers.filter((u) => u.id !== id); renderUsersAndOverview(); toast("Deleted " + id); }
-      catch (e) { toast("Failed: " + (e.message || e.code)); }
+      try { await deleteDoc(doc(db, "users", id)); allUsers = allUsers.filter((x) => x.id !== id); renderUsersAndOverview(); logAudit("Deleted user " + id); toast("Deleted " + id); }
+      catch (e) { toast("Failed: " + (e.code || e.message)); }
     };
     window.__deleteRelay = async (col, id) => {
-      try {
-        await deleteDoc(doc(db, col, id));
-        if (col === "pending_messages") pendingDocs = pendingDocs.filter((d) => d.id !== id);
-        if (col === "calls") callDocs = callDocs.filter((d) => d.id !== id);
-        renderRelayTables(); toast("Deleted " + id);
-      } catch (e) { toast("Failed: " + (e.message || e.code)); }
+      try { await deleteDoc(doc(db, col, id)); if (col === "pending_messages") pendingDocs = pendingDocs.filter((d) => d.id !== id); else callDocs = callDocs.filter((d) => d.id !== id); renderRelayTables(); logAudit(`Deleted ${col}/${id}`); toast("Deleted"); }
+      catch (e) { toast("Failed: " + (e.code || e.message)); }
     };
-
     $("cleanupBtn").addEventListener("click", async () => {
       if (!auth.currentUser) { toast("Sign in first."); return; }
-      let deleted = 0, cutoff = Date.now() - 86400000;
-      for (const d of [...pendingDocs]) {
-        if (d.type === "RECEIPT" || (Number(d.timestampMs || 0) > 0 && Number(d.timestampMs || 0) < cutoff)) { await deleteDoc(doc(db, "pending_messages", d.id)); deleted++; }
-      }
-      for (const d of [...callDocs]) {
-        const st = String(d.status || "").toLowerCase();
-        if (st === "ended" || st === "rejected" || st === "busy") { await deleteDoc(doc(db, "calls", d.id)); deleted++; }
-      }
-      $("cleanupLog").textContent = "Removed " + deleted + " stale docs.";
-      toast("Removed " + deleted + " stale docs"); loadFirebaseData();
+      let del = 0, cutoff = Date.now() - 86400000;
+      for (const d of [...pendingDocs]) { if (d.type === "RECEIPT" || (Number(d.timestampMs || 0) > 0 && Number(d.timestampMs || 0) < cutoff)) { await deleteDoc(doc(db, "pending_messages", d.id)); del++; } }
+      $("cleanupLog").textContent = "Removed " + del + " stale docs."; logAudit(`Cleaned ${del} stale pending_messages`); toast("Cleaned " + del); loadFirebaseData();
+    });
+    $("wipeEndedCallsBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) { toast("Sign in first."); return; }
+      let del = 0;
+      for (const d of [...callDocs]) { const st = String(d.status || "").toLowerCase(); if (st === "ended" || st === "rejected" || st === "busy") { await deleteDoc(doc(db, "calls", d.id)); del++; } }
+      logAudit(`Purged ${del} ended calls`); toast("Purged " + del + " calls"); loadFirebaseData();
     });
 
     $("exportCsvBtn").addEventListener("click", () => {
-      if (!allUsers.length) { toast("No users loaded."); return; }
-      const rows = ["id,name,username,email,isBanned,hasFcm,online"].concat(allUsers.map((u) =>
-        [u.id, JSON.stringify(u.name || ""), u.username || "", u.email || "", !!u.isBanned, !!u.fcmToken, isReallyOnline(u.id)].join(",")
-      ));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
-      a.download = "pingbuds_users.csv"; a.click(); toast("Exported CSV");
+      if (!allUsers.length) return toast("No users loaded.");
+      const rows = ["id,name,username,email,isBanned,hasFcm,online"].concat(allUsers.map((u) => [u.id, JSON.stringify(u.name || ""), u.username || "", u.email || "", !!u.isBanned, !!u.fcmToken, isReallyOnline(u.id)].join(",")));
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" })); a.download = "pingbuds_users.csv"; a.click(); toast("Exported CSV");
+    });
+    $("exportJsonBtn").addEventListener("click", () => {
+      if (!allUsers.length) return toast("No users loaded.");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(allUsers, null, 2)], { type: "application/json" })); a.download = "pingbuds_users.json"; a.click(); toast("Exported JSON");
+    });
+
+    $("loadFlagsBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return toast("Sign in first.");
+      const s = await getDoc(doc(db, "app_config", "feature_flags"));
+      if (s.exists()) { const d = s.data() || {}; $("flagSignups").checked = d.allowNewSignups !== false; $("flagChat").checked = d.allowChat !== false; $("flagCalls").checked = d.allowCalls !== false; $("flagWalkie").checked = d.allowWalkieTalkie !== false; $("flagMedia").checked = d.allowMediaRelay !== false; $("flagMinVer").value = d.minVersionCode || 29; $("flagsStatus").textContent = "Loaded feature flags."; }
+      else $("flagsStatus").textContent = "No flags saved yet (defaults shown).";
+    });
+    $("saveFlagsBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return toast("Sign in first.");
+      await setDoc(doc(db, "app_config", "feature_flags"), { allowNewSignups: $("flagSignups").checked, allowChat: $("flagChat").checked, allowCalls: $("flagCalls").checked, allowWalkieTalkie: $("flagWalkie").checked, allowMediaRelay: $("flagMedia").checked, minVersionCode: Number($("flagMinVer").value || 29), updatedAtMs: Date.now() }, { merge: true });
+      $("flagsStatus").textContent = "Saved feature flags to Firestore!"; logAudit("Updated feature_flags"); toast("Flags saved");
     });
 
     $("loadNoticeBtn").addEventListener("click", async () => {
-      if (!auth.currentUser) { toast("Sign in first."); return; }
-      try {
-        const s = await getDoc(doc(db, "app_config", "global_notice"));
-        if (s.exists()) { const d = s.data() || {}; $("noticeEnabled").checked = !!d.enabled; $("noticeMaintenance").checked = !!d.maintenance; $("noticeTitle").value = d.title || ""; $("noticeBody").value = d.body || ""; $("noticeStatus").textContent = "Loaded."; }
-        else $("noticeStatus").textContent = "No notice saved yet.";
-      } catch (e) { $("noticeStatus").textContent = "Error: " + (e.code || e.message); }
+      if (!auth.currentUser) return toast("Sign in first.");
+      const s = await getDoc(doc(db, "app_config", "global_notice"));
+      if (s.exists()) { const d = s.data() || {}; $("noticeEnabled").checked = !!d.enabled; $("noticeMaintenance").checked = !!d.maintenance; $("noticeTitle").value = d.title || ""; $("noticeBody").value = d.body || ""; $("noticeStatus").textContent = "Loaded."; }
+      else $("noticeStatus").textContent = "No notice saved yet.";
     });
     $("saveNoticeBtn").addEventListener("click", async () => {
-      if (!auth.currentUser) { toast("Sign in first."); return; }
-      try {
-        await setDoc(doc(db, "app_config", "global_notice"), { enabled: $("noticeEnabled").checked, maintenance: $("noticeMaintenance").checked, title: $("noticeTitle").value.trim(), body: $("noticeBody").value.trim(), updatedAtMs: Date.now() }, { merge: true });
-        $("noticeStatus").textContent = "Saved globally!"; toast("Notice saved");
-      } catch (e) { $("noticeStatus").textContent = "Error: " + (e.code || e.message); }
+      if (!auth.currentUser) return toast("Sign in first.");
+      await setDoc(doc(db, "app_config", "global_notice"), { enabled: $("noticeEnabled").checked, maintenance: $("noticeMaintenance").checked, title: $("noticeTitle").value.trim(), body: $("noticeBody").value.trim(), updatedAtMs: Date.now() }, { merge: true });
+      $("noticeStatus").textContent = "Saved globally!"; logAudit("Updated global_notice"); toast("Notice saved");
     });
 
     $("userSearch").addEventListener("input", renderUsersAndOverview);
+    $("userSort").addEventListener("change", renderUsersAndOverview);
     document.querySelectorAll(".pill").forEach((pill) => pill.addEventListener("click", () => {
       document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active")); pill.classList.add("active");
       currentFilter = pill.dataset.filter; renderUsersAndOverview();
@@ -719,24 +899,17 @@
       if (ms > 0) autoTimer = setInterval(() => { loadGitHubReleases(); loadFirebaseData(); }, ms);
       toast(ms > 0 ? "Auto-refresh: " + (ms / 1000) + "s" : "Auto-refresh off");
     });
-    $("saveAdminEmailBtn").addEventListener("click", () => {
-      localStorage.setItem("pb_admin_email", ($("adminEmailFilter").value || "").trim().toLowerCase());
-      toast("Saved admin email filter");
-    });
+    $("saveAdminEmailBtn").addEventListener("click", () => { localStorage.setItem("pb_admin_email", ($("adminEmailFilter").value || "").trim().toLowerCase()); toast("Saved email filter"); });
     $("refreshBtn").addEventListener("click", () => { loadGitHubReleases(); loadFirebaseData(); toast("Refreshed"); });
 
-    // Resilient Google Sign-In: popup first, automatic redirect fallback if blocked
     $("signInBtn").addEventListener("click", async () => {
       $("authFixBanner").classList.add("hidden");
       const provider = new GoogleAuthProvider();
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
+      try { await signInWithPopup(auth, provider); }
+      catch (e) {
         if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
           try { await signInWithRedirect(auth, provider); } catch (e2) { showAuthError(e2); }
-        } else {
-          showAuthError(e);
-        }
+        } else showAuthError(e);
       }
     });
     getRedirectResult(auth).catch((e) => { if (e) showAuthError(e); });
@@ -749,11 +922,12 @@
         $("authFixBanner").classList.add("hidden");
         $("authStatus").textContent = user.email || user.uid;
         $("signInBtn").classList.add("hidden"); $("signOutBtn").classList.remove("hidden");
+        logAudit("Admin signed in: " + (user.email || user.uid));
         loadFirebaseData();
       } else {
         $("authStatus").textContent = "Not signed in • GitHub stats live";
         $("signInBtn").classList.remove("hidden"); $("signOutBtn").classList.add("hidden");
-        if (presenceUnsub) { presenceUnsub(); presenceUnsub = null; }
+        unsubs.forEach((fn) => fn()); unsubs = [];
       }
     });
 
