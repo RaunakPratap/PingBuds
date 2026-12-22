@@ -643,7 +643,8 @@
       }
     });
 
-    $("adminEmailFilter").value = localStorage.getItem("pb_admin_email") || "";
+    const DEFAULT_ADMIN_EMAIL = "raunakpratap428@gmail.com";
+    $("adminEmailFilter").value = localStorage.getItem("pb_admin_email") || DEFAULT_ADMIN_EMAIL;
     const savedTheme = localStorage.getItem("pb_admin_theme") || "cyber";
     $("themeSelect").value = savedTheme;
     const applyTheme = (t) => {
@@ -1094,7 +1095,7 @@
     $("signOutBtn").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (user) => {
-      const f = (localStorage.getItem("pb_admin_email") || "").trim().toLowerCase();
+      const f = (localStorage.getItem("pb_admin_email") || DEFAULT_ADMIN_EMAIL).trim().toLowerCase();
       if (user) {
         if (f && (user.email || "").toLowerCase() !== f) { signOut(auth); toast("Unauthorized account."); return; }
         $("authFixBanner").classList.add("hidden");
