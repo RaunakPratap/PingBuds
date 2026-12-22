@@ -296,6 +296,36 @@
             <div id="overviewReleases" class="sub">Loading...</div>
           </section>
         </div>
+        <div class="grid-2">
+          <section class="glass panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Firebase Spark Quota &amp; Usage</h2>
+              <span class="tag tag-warn" id="throttleBadge">Media: Normal</span>
+            </div>
+            <div class="rel-row">
+              <div class="rel-meta"><span>Active Connections</span><strong id="qConnTxt" class="mono">0 / 100</strong></div>
+              <div class="bar-bg"><div class="bar-fill" id="qConnBar" style="width:0%"></div></div>
+            </div>
+            <div class="rel-row">
+              <div class="rel-meta"><span>Est. Bandwidth (Month)</span><strong id="qBwTxt" class="mono">0 / 10240 MB</strong></div>
+              <div class="bar-bg"><div class="bar-fill" id="qBwBar" style="width:0%"></div></div>
+            </div>
+            <div class="rel-row" style="margin-bottom:0;">
+              <div class="rel-meta"><span>Daily Messages Relayed</span><strong id="qMsgTxt" class="mono">0</strong></div>
+            </div>
+          </section>
+          <section class="glass panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Call &amp; Bluetooth Health</h2>
+              <span class="tag tag-ok">/admin_metrics/health</span>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+              <div><div class="kpi-label">WebRTC Success</div><div id="hSuccessPct" style="font-size:22px;font-weight:900;color:var(--green)">—</div></div>
+              <div><div class="kpi-label">ICE/STUN Fails</div><div id="hIceFails" style="font-size:22px;font-weight:900;color:var(--red)">—</div></div>
+            </div>
+            <div id="hBtErrors" class="sub">Waiting for RTDB health telemetry...</div>
+          </section>
+        </div>
       </div>
 
       <!-- RELEASES -->
@@ -344,6 +374,16 @@
               <tbody id="usersTbody"><tr><td colspan="6" class="sub">Sign in with Google to manage live users.</td></tr></tbody>
             </table>
           </div>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.10);">
+            <div class="panel-head" style="margin-bottom:8px;">
+              <h3 class="panel-title" style="font-size:13.5px;">Banned Devices (<span class="mono">/admin_config/bannedDevices</span>)</h3>
+              <div class="controls">
+                <input type="text" id="manualBanDeviceId" placeholder="Device ID..." style="width:165px; padding:5px 9px; font-size:12px;" />
+                <button class="btn btn-danger btn-sm" id="manualBanDeviceBtn">Ban Device</button>
+              </div>
+            </div>
+            <div id="bannedDevicesList" class="sub">No banned devices.</div>
+          </div>
         </section>
       </div>
 
@@ -384,6 +424,16 @@
 
       <!-- FIRESTORE RELAY & CALLS -->
       <div class="tab-pane" id="tab-relay">
+        <div class="panel glass" style="margin-bottom:14px;">
+          <div class="panel-head" style="margin-bottom:4px;">
+            <div>
+              <h2 class="panel-title">Batch RTDB Relay Cleanup (<span class="mono">/relays</span> &amp; <span class="mono">/calls</span>)</h2>
+              <div class="sub">Deletes all RTDB relay/call nodes older than 24 hours in one atomic batch update.</div>
+            </div>
+            <button class="btn btn-danger btn-sm" id="purgeExpiredRtdbBtn">Purge Expired Relays (&gt;24h)</button>
+          </div>
+          <div id="rtdbPurgeLog" class="mono" style="color:var(--green);"></div>
+        </div>
         <div class="grid-2">
           <section class="glass panel">
             <div class="panel-head"><h2 class="panel-title">Firestore <span class="mono">pending_messages</span></h2><button class="btn btn-warn btn-sm" id="cleanupBtn">Clean Stale</button></div>
@@ -409,21 +459,43 @@
 
       <!-- APP CONTROLS / FEATURE FLAGS -->
       <div class="tab-pane" id="tab-flags">
-        <section class="glass panel" style="max-width:680px;">
-          <div class="panel-head"><h2 class="panel-title">Remote App Controls (<span class="mono">app_config/feature_flags</span>)</h2></div>
-          <div class="info-box">Flags are saved live to Firestore. *(Enforcing new flags inside the Android client can be wired into the next APK release.)*</div>
-          <div class="flag-row"><div><strong>Allow New Signups</strong><div class="sub">Enable/pause new account creation</div></div><input type="checkbox" id="flagSignups" checked /></div>
-          <div class="flag-row"><div><strong>Chat Module</strong><div class="sub">Global 1-to-1 chat switch</div></div><input type="checkbox" id="flagChat" checked /></div>
-          <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">Global WebRTC calling switch</div></div><input type="checkbox" id="flagCalls" checked /></div>
-          <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Bluetooth Buds ↔ Phone live switch</div></div><input type="checkbox" id="flagWalkie" checked /></div>
-          <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">Allow small photo/voice/video relay</div></div><input type="checkbox" id="flagMedia" checked /></div>
-          <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Prompt older builds to update</div></div><input type="number" id="flagMinVer" value="29" style="width:90px;" /></div>
-          <div class="controls" style="margin-top:12px;">
-            <button class="btn btn-primary" id="saveFlagsBtn">Save Feature Flags</button>
-            <button class="btn" id="loadFlagsBtn">Load Current</button>
-          </div>
-          <div id="flagsStatus" class="mono" style="color:var(--green); margin-top:8px;"></div>
-        </section>
+        <div class="grid-2">
+          <section class="glass panel">
+            <div class="panel-head"><h2 class="panel-title">Force Update &amp; Maintenance (<span class="mono">/admin_config</span>)</h2></div>
+            <div class="flag-row">
+              <div><strong>Emergency Text-Only Throttle</strong><div class="sub">Blocks P2P/RTDB media relays (<span class="mono">/admin_config/throttleMedia</span>)</div></div>
+              <input type="checkbox" id="cfgThrottleMedia" />
+            </div>
+            <div class="flag-row">
+              <div><strong>Maintenance Mode</strong><div class="sub">Locks app with maintenance screen</div></div>
+              <input type="checkbox" id="cfgMaintMode" />
+            </div>
+            <div style="display:grid; gap:8px; margin-top:10px;">
+              <input type="number" id="cfgMinVer" placeholder="minVersionCode (e.g. 30)" />
+              <input type="text" id="cfgApkUrl" placeholder="https://github.com/RaunakPratap/PingBuds/releases/latest" />
+              <input type="text" id="cfgMaintMsg" placeholder="Maintenance message shown to users..." />
+            </div>
+            <div class="controls" style="margin-top:12px;">
+              <button class="btn btn-primary" id="saveAdminCfgBtn">Save RTDB AppState</button>
+              <button class="btn" id="loadAdminCfgBtn">Reload</button>
+            </div>
+            <div id="adminCfgStatus" class="mono" style="color:var(--green); margin-top:8px;"></div>
+          </section>
+          <section class="glass panel">
+            <div class="panel-head"><h2 class="panel-title">Remote Feature Flags (<span class="mono">app_config/feature_flags</span>)</h2></div>
+            <div class="flag-row"><div><strong>Allow New Signups</strong><div class="sub">Enable/pause new account creation</div></div><input type="checkbox" id="flagSignups" checked /></div>
+            <div class="flag-row"><div><strong>Chat Module</strong><div class="sub">Global 1-to-1 chat switch</div></div><input type="checkbox" id="flagChat" checked /></div>
+            <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">Global WebRTC calling switch</div></div><input type="checkbox" id="flagCalls" checked /></div>
+            <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Bluetooth Buds ↔ Phone live switch</div></div><input type="checkbox" id="flagWalkie" checked /></div>
+            <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">Allow small photo/voice/video relay</div></div><input type="checkbox" id="flagMedia" checked /></div>
+            <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Prompt older builds to update</div></div><input type="number" id="flagMinVer" value="30" style="width:90px;" /></div>
+            <div class="controls" style="margin-top:12px;">
+              <button class="btn btn-primary" id="saveFlagsBtn">Save Feature Flags</button>
+              <button class="btn" id="loadFlagsBtn">Load Current</button>
+            </div>
+            <div id="flagsStatus" class="mono" style="color:var(--green); margin-top:8px;"></div>
+          </section>
+        </div>
       </div>
 
       <!-- GLOBAL NOTICE -->
@@ -505,7 +577,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import { getFirestore, collection, getDocs, getDoc, setDoc, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-    import { getDatabase, ref, onValue, remove, set } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+    import { getDatabase, ref, onValue, remove, set, get, update } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBHREQffsq_L7l1VEu8AzxPxcErMaikD8g",
@@ -524,6 +596,7 @@
 
     let allUsers = [], pendingDocs = [], callDocs = [];
     let presenceMap = {}, rtdbMsgsMap = {}, rtdbSigsMap = {}, rtdbTypingMap = {};
+    let adminBannedDevices = {};
     let selectedIds = new Set(), currentFilter = "all", autoTimer = null;
     let unsubs = [];
 
@@ -754,9 +827,113 @@
           unsubs.push(onValue(ref(rtdb, "rtdb_messages"), (s) => { rtdbMsgsMap = s.val() || {}; renderRtdbQueues(); }));
           unsubs.push(onValue(ref(rtdb, "chat_signals"), (s) => { rtdbSigsMap = s.val() || {}; renderRtdbQueues(); }));
           unsubs.push(onValue(ref(rtdb, "typing"), (s) => { rtdbTypingMap = s.val() || {}; renderRtdbQueues(); }));
+          unsubs.push(onValue(ref(rtdb, "admin_metrics/usage"), (s) => renderQuota(s.val() || {})));
+          unsubs.push(onValue(ref(rtdb, "admin_metrics/health"), (s) => renderHealth(s.val() || {})));
+          unsubs.push(onValue(ref(rtdb, "admin_config"), (s) => applyAdminConfigSnap(s.val() || {})));
         }
       } catch (e) { toast("Firestore blocked: " + (e.code || e.message)); }
     }
+
+    function renderQuota(u) {
+      const conn = Number(u.activeConnections || 0);
+      const bw = Number(u.estimatedBandwidthMB || 0);
+      const msgs = Number(u.dailyMessagesCount || 0);
+      $("qConnTxt").textContent = `${conn} / 100`;
+      $("qConnBar").style.width = `${Math.min(100, Math.round((conn / 100) * 100))}%`;
+      $("qBwTxt").textContent = `${bw.toFixed(1)} / 10240 MB`;
+      $("qBwBar").style.width = `${Math.min(100, Math.round((bw / 10240) * 100))}%`;
+      $("qMsgTxt").textContent = msgs.toLocaleString();
+    }
+
+    function renderHealth(h) {
+      const rate = h.webrtcSuccessRate != null ? `${Number(h.webrtcSuccessRate).toFixed(1)}%` : "—";
+      $("hSuccessPct").textContent = rate;
+      $("hIceFails").textContent = h.failedIceCount != null ? Number(h.failedIceCount).toLocaleString() : "—";
+      const errs = h.btErrorsByModel || {};
+      const entries = Object.entries(errs).sort((a, b) => Number(b[1]) - Number(a[1])).slice(0, 5);
+      $("hBtErrors").innerHTML = entries.length
+        ? entries.map(([m, c]) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span class="mono">${escapeHtml(m)}</span><span class="tag tag-ban">${Number(c)}</span></div>`).join("")
+        : "No BT/SCO routing errors reported.";
+    }
+
+    function applyAdminConfigSnap(cfg) {
+      const throttle = !!cfg.throttleMedia;
+      $("cfgThrottleMedia").checked = throttle;
+      $("throttleBadge").textContent = throttle ? "TEXT-ONLY THROTTLE" : "Media: Normal";
+      $("throttleBadge").className = throttle ? "tag tag-ban" : "tag tag-ok";
+      const st = cfg.appState || {};
+      $("cfgMaintMode").checked = !!st.maintenanceMode;
+      $("cfgMinVer").value = st.minVersionCode || 30;
+      $("cfgApkUrl").value = st.latestApkUrl || "https://github.com/RaunakPratap/PingBuds/releases/latest";
+      $("cfgMaintMsg").value = st.maintenanceMessage || "";
+      adminBannedDevices = cfg.bannedDevices || {};
+      const ids = Object.keys(adminBannedDevices).filter((k) => adminBannedDevices[k]);
+      $("bannedDevicesList").innerHTML = ids.length
+        ? ids.map((id) => `<span class="tag tag-ban" style="margin:3px;">${escapeHtml(id)} <button class="btn btn-sm" style="padding:1px 5px;margin-left:4px;" onclick="window.__unbanDevice('${escapeHtml(id)}')">✕</button></span>`).join("")
+        : "No banned devices.";
+    }
+
+    window.__banDevice = async (devId) => {
+      const clean = (devId || "").trim();
+      if (!clean) return toast("Device ID required.");
+      await set(ref(rtdb, `admin_config/bannedDevices/${clean}`), true);
+      logAudit(`Banned deviceId ${clean}`); toast(`Banned device ${clean}`);
+    };
+    window.__unbanDevice = async (devId) => {
+      await remove(ref(rtdb, `admin_config/bannedDevices/${devId}`));
+      logAudit(`Unbanned deviceId ${devId}`); toast(`Unbanned ${devId}`);
+    };
+    $("manualBanDeviceBtn").addEventListener("click", () => {
+      const id = $("manualBanDeviceId").value.trim();
+      if (!id) return;
+      window.__banDevice(id); $("manualBanDeviceId").value = "";
+    });
+    $("saveAdminCfgBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return toast("Sign in first.");
+      await update(ref(rtdb, "admin_config"), {
+        throttleMedia: $("cfgThrottleMedia").checked,
+        appState: {
+          minVersionCode: Number($("cfgMinVer").value || 30),
+          latestApkUrl: ($("cfgApkUrl").value || "https://github.com/RaunakPratap/PingBuds/releases/latest").trim(),
+          maintenanceMode: $("cfgMaintMode").checked,
+          maintenanceMessage: ($("cfgMaintMsg").value || "").trim(),
+          updatedAtMs: Date.now()
+        }
+      });
+      $("adminCfgStatus").textContent = "Saved /admin_config to RTDB!";
+      logAudit("Updated /admin_config (throttleMedia + appState)");
+      toast("Saved RTDB config");
+    });
+    $("loadAdminCfgBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return toast("Sign in first.");
+      const s = await get(ref(rtdb, "admin_config"));
+      applyAdminConfigSnap(s.val() || {});
+      toast("Reloaded /admin_config");
+    });
+    $("cfgThrottleMedia").addEventListener("change", async (e) => {
+      if (!auth.currentUser) { e.target.checked = !e.target.checked; return toast("Sign in first."); }
+      await set(ref(rtdb, "admin_config/throttleMedia"), e.target.checked);
+      logAudit(`throttleMedia -> ${e.target.checked}`);
+      toast(e.target.checked ? "Text-Only Throttle ON" : "Media Relay Restored");
+    });
+    $("purgeExpiredRtdbBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return toast("Sign in first.");
+      const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+      const updates = {};
+      let count = 0;
+      for (const path of ["relays", "calls"]) {
+        const snap = await get(ref(rtdb, path));
+        const obj = snap.val() || {};
+        Object.entries(obj).forEach(([k, v]) => {
+          const ts = Number((v && (v.timestampMs || v.timestamp || v.createdAt || v.updatedAt)) || 0);
+          if (ts > 0 && ts < cutoff) { updates[`${path}/${k}`] = null; count++; }
+        });
+      }
+      if (count > 0) await update(ref(rtdb), updates);
+      $("rtdbPurgeLog").textContent = count > 0 ? `Batch-purged ${count} expired RTDB nodes (>24h).` : "Clean! No expired nodes found in /relays or /calls.";
+      logAudit(`Purged ${count} expired RTDB relay/call nodes`);
+      toast(`Purged ${count} nodes`);
+    });
 
     window.__copyText = (txt) => { navigator.clipboard?.writeText(txt); toast("Copied: " + String(txt).slice(0, 36)); };
     window.__toggleSel = (id, on) => { if (on) selectedIds.add(id); else selectedIds.delete(id); updateBulkBar(); };
@@ -808,6 +985,7 @@
       $("mActions").innerHTML = `
         <button class="btn btn-primary btn-sm" onclick="window.__saveUserMeta('${escapeHtml(id)}')">Save Name/Alert</button>
         <button class="btn btn-sm" onclick="window.__forceOffline('${escapeHtml(id)}')">Force Offline</button>
+        <button class="btn btn-danger btn-sm" onclick="const d=prompt('Device ID to ban:', '${escapeHtml(u.deviceId || "")}'); if(d) window.__banDevice(d);">Ban Device ID</button>
         <button class="btn btn-sm ${u.isBanned ? "btn-primary" : "btn-warn"}" onclick="window.__toggleBan('${escapeHtml(id)}', ${!u.isBanned});document.getElementById('userModalBg').classList.remove('open');">${u.isBanned ? "Unban" : "Ban"}</button>
         <button class="btn btn-sm" onclick="window.__copyText(JSON.stringify(${JSON.stringify(u).replace(/'/g, "&apos;")}))">Copy JSON</button>
         <button class="btn btn-sm btn-danger" onclick="window.__deleteUser('${escapeHtml(id)}');document.getElementById('userModalBg').classList.remove('open');">Delete</button>`;
