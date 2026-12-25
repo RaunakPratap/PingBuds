@@ -814,7 +814,7 @@
       const totalQ = msgRows.length + sigRows.length;
       $("kpiQueue").textContent = totalQ; $("bdgQueue").textContent = totalQ;
       $("kpiQueueSub").textContent = `Msgs: ${msgRows.length} • Sigs: ${sigRows.length}`;
-      const rtdbBytes = JSON.stringify(rtdbMsgsMap || {}).length + JSON.stringify(rtdbSigsMap || {}).length + JSON.stringify(rtdbPresenceMap || {}).length;
+      const rtdbBytes = JSON.stringify(rtdbMsgsMap || {}).length + JSON.stringify(rtdbSigsMap || {}).length + JSON.stringify(presenceMap || {}).length;
       const rtdbKb = (rtdbBytes / 1024).toFixed(1);
       if ($("qRtdbStoreTxt")) $("qRtdbStoreTxt").textContent = `~${rtdbKb} KB / 1024 MB`;
       if ($("qRtdbStoreBar")) $("qRtdbStoreBar").style.width = `${Math.max(1, Math.min(100, (rtdbBytes / (1024 * 1024 * 1024)) * 100)).toFixed(2)}%`;
@@ -861,7 +861,9 @@
         if (window.__loadTickets) window.__loadTickets();
         $("lastRefreshed").textContent = new Date().toLocaleTimeString();
         renderUsersAndOverview(); renderRelayTables();
-        if (!unsubs.length) {
+        if (!window.__rtdbListenersStarted) {
+          window.__rtdbListenersStarted = true;
+          unsubs.push(() => { window.__rtdbListenersStarted = false; });
           unsubs.push(onValue(ref(rtdb, "presence"), (s) => { presenceMap = s.val() || {}; renderUsersAndOverview(); }));
           unsubs.push(onValue(ref(rtdb, "rtdb_messages"), (s) => { rtdbMsgsMap = s.val() || {}; renderRtdbQueues(); }));
           unsubs.push(onValue(ref(rtdb, "chat_signals"), (s) => { rtdbSigsMap = s.val() || {}; renderRtdbQueues(); }));
