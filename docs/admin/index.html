@@ -509,6 +509,7 @@
           </div>
           <div style="display:grid; gap:10px;">
             <input type="text" id="noticeTargetUser" placeholder="Target User ID (leave blank for ALL users, e.g. ROHIT-4829)..." />
+            <input type="number" id="noticeShowCount" min="1" max="99" value="1" placeholder="Show count on app open (1 = once, default 1)" />
             <input type="text" id="noticeTitle" placeholder="Notice title..." />
             <textarea id="noticeBody" placeholder="Message shown to users..."></textarea>
             <div class="controls">
@@ -1106,7 +1107,7 @@
         toast(`Notice sent to ${targetId}`);
         return;
       }
-      await setDoc(doc(db, "app_config", "global_notice"), { enabled: $("noticeEnabled").checked, maintenance: $("noticeMaintenance").checked, title, body, updatedAtMs: Date.now() }, { merge: true });
+      await setDoc(doc(db, "app_config", "global_notice"), { enabled: $("noticeEnabled").checked, maintenance: $("noticeMaintenance").checked, maxShowCount: Math.max(1, parseInt($("noticeShowCount").value || "1", 10) || 1), title, body, updatedAtMs: Date.now() }, { merge: true });
       $("noticeStatus").textContent = "Saved globally!"; logAudit("Updated global_notice"); toast("Notice saved");
     });
 
