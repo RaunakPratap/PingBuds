@@ -1091,7 +1091,7 @@
     $("loadNoticeBtn").addEventListener("click", async () => {
       if (!auth.currentUser) return toast("Sign in first.");
       const s = await getDoc(doc(db, "app_config", "global_notice"));
-      if (s.exists()) { const d = s.data() || {}; $("noticeEnabled").checked = !!d.enabled; $("noticeMaintenance").checked = !!d.maintenance; $("noticeTitle").value = d.title || ""; $("noticeBody").value = d.body || ""; $("noticeStatus").textContent = "Loaded."; }
+      if (s.exists()) { const d = s.data() || {}; $("noticeEnabled").checked = !!d.enabled; $("noticeMaintenance").checked = !!d.maintenance; $("noticeShowCount").value = String(d.maxShowCount || 1); $("noticeTitle").value = d.title || ""; $("noticeBody").value = d.body || ""; $("noticeStatus").textContent = "Loaded."; }
       else $("noticeStatus").textContent = "No notice saved yet.";
     });
     $("saveNoticeBtn").addEventListener("click", async () => {
