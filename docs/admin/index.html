@@ -274,7 +274,7 @@
         <div class="glass kpi"><div class="kpi-label">Online Now</div><div class="kpi-val" id="kpiOnline" style="color:var(--green)">—</div><div class="kpi-sub">RTDB heartbeat ≤ 2m</div></div>
         <div class="glass kpi"><div class="kpi-label">Total Users</div><div class="kpi-val" id="kpiUsers" style="color:var(--cyan)">—</div><div class="kpi-sub" id="kpiBannedSub">Banned: — • FCM: —</div></div>
         <div class="glass kpi"><div class="kpi-label">APK Downloads</div><div class="kpi-val" id="kpiDownloads" style="color:var(--pink)">—</div><div class="kpi-sub" id="kpiLatestVer">Loading...</div></div>
-        <div class="glass kpi"><div class="kpi-label">In-Flight Queue</div><div class="kpi-val" id="kpiQueue" style="color:var(--amber)">—</div><div class="kpi-sub" id="kpiQueueSub">RTDB msgs + signals</div></div>
+        <div class="glass kpi"><div class="kpi-label">In-Flight Queue</div><div class="kpi-val" id="kpiQueue" style="color:var(--amber)">0</div><div class="kpi-sub" id="kpiQueueSub">Msgs: 0 • Sigs: 0</div></div>
         <div class="glass kpi"><div class="kpi-label">Firestore Relay</div><div class="kpi-val" id="kpiPending" style="color:var(--violet)">—</div><div class="kpi-sub" id="kpiCallsSub">Calls: —</div></div>
       </div>
 
@@ -311,9 +311,18 @@
               <div class="rel-meta"><span>Est. Bandwidth (Month)</span><strong id="qBwTxt" class="mono">0 / 10240 MB</strong></div>
               <div class="bar-bg"><div class="bar-fill" id="qBwBar" style="width:0%"></div></div>
             </div>
-            <div class="rel-row" style="margin-bottom:0;">
+            <div class="rel-row" style="margin-bottom:8px;">
               <div class="rel-meta"><span>Daily Messages Relayed</span><strong id="qMsgTxt" class="mono">0</strong></div>
             </div>
+            <div class="rel-row">
+              <div class="rel-meta"><span>RTDB Storage (Free Limit)</span><strong id="qRtdbStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
+              <div class="bar-bg"><div class="bar-fill" id="qRtdbStoreBar" style="width:1%"></div></div>
+            </div>
+            <div class="rel-row" style="margin-bottom:0;">
+              <div class="rel-meta"><span>Firestore Storage (Est.)</span><strong id="qFsStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
+              <div class="bar-bg"><div class="bar-fill" id="qFsStoreBar" style="width:1%"></div></div>
+            </div>
+            <div class="sub" style="margin-top:8px;">Note: Exact official billing/storage totals are inside Firebase Console → Usage &amp; billing.</div>
           </section>
           <section class="glass panel">
             <div class="panel-head">
@@ -805,6 +814,14 @@
       const totalQ = msgRows.length + sigRows.length;
       $("kpiQueue").textContent = totalQ; $("bdgQueue").textContent = totalQ;
       $("kpiQueueSub").textContent = `Msgs: ${msgRows.length} • Sigs: ${sigRows.length}`;
+      const rtdbBytes = JSON.stringify(rtdbMsgsMap || {}).length + JSON.stringify(rtdbSigsMap || {}).length + JSON.stringify(rtdbPresenceMap || {}).length;
+      const rtdbKb = (rtdbBytes / 1024).toFixed(1);
+      if ($("qRtdbStoreTxt")) $("qRtdbStoreTxt").textContent = `~${rtdbKb} KB / 1024 MB`;
+      if ($("qRtdbStoreBar")) $("qRtdbStoreBar").style.width = `${Math.max(1, Math.min(100, (rtdbBytes / (1024 * 1024 * 1024)) * 100)).toFixed(2)}%`;
+      const fsBytes = JSON.stringify(allUsers || []).length;
+      const fsKb = (fsBytes / 1024).toFixed(1);
+      if ($("qFsStoreTxt")) $("qFsStoreTxt").textContent = `~${fsKb} KB / 1024 MB`;
+      if ($("qFsStoreBar")) $("qFsStoreBar").style.width = `${Math.max(1, Math.min(100, (fsBytes / (1024 * 1024 * 1024)) * 100)).toFixed(2)}%`;
       $("rtdbMsgsTbody").innerHTML = msgRows.length ? msgRows.slice(0, 60).map((r) =>
         `<tr><td class="mono">${escapeHtml(r.recv)}</td><td class="mono">${escapeHtml(r.mid.slice(0, 12))}</td><td>${escapeHtml(r.type)}</td><td class="mono sub">${escapeHtml(r.from)}</td><td><button class="btn btn-danger btn-sm" onclick="window.__rmRtdb('rtdb_messages/${escapeHtml(r.recv)}/${escapeHtml(r.mid)}')">Del</button></td></tr>`
       ).join("") : `<tr><td colspan="5" class="sub">Clean! Zero queued RTDB messages.</td></tr>`;
