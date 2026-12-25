@@ -779,7 +779,7 @@
         const chk = selectedIds.has(u.id) ? "checked" : "";
         return `<tr class="click-row" onclick="window.__openUser('${escapeHtml(u.id)}')">
           <td onclick="event.stopPropagation()"><input type="checkbox" ${chk} onchange="window.__toggleSel('${escapeHtml(u.id)}', this.checked)" /></td>
-          <td><strong>${escapeHtml(u.name || "(No name)")}</strong>${u.isBanned ? ' <span class="tag tag-ban">Banned</span>' : ''}<div class="sub">${escapeHtml(u.email || (u.username ? "@" + u.username : ""))}</div></td>
+          <td><strong>${escapeHtml(u.name || "(No name)")}</strong>${u.isBanned ? ' <span class="tag tag-ban">Banned</span>' : ''}<div class="sub">${escapeHtml(u.email || (u.username ? "@" + u.username : ""))}${u.phoneDisplay ? ' • 📞 ' + escapeHtml(u.phoneDisplay) : ''}${u.deviceModel ? ' • 📱 ' + escapeHtml(u.deviceModel) : ''}</div></td>
           <td class="mono">${escapeHtml(u.id)}</td>
           <td>${u.fcmToken ? '<span class="tag tag-ok">OK</span>' : '<span class="tag tag-warn">Miss</span>'}</td>
           <td>${online ? '<span class="dot dot-on"></span><strong style="color:var(--green)">Online</strong>' : '<span class="dot dot-off"></span><span class="sub">' + escapeHtml(formatLastSeen(lastMs)) + '</span>'}</td>
