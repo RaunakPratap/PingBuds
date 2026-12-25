@@ -593,7 +593,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-    import { getFirestore, collection, getDocs, getDoc, setDoc, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, getDoc, setDoc, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
     import { getDatabase, ref, onValue, remove, set, get, update } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
     const firebaseConfig = {
@@ -782,6 +782,7 @@
           <td>${u.fcmToken ? '<span class="tag tag-ok">OK</span>' : '<span class="tag tag-warn">Miss</span>'}</td>
           <td>${online ? '<span class="dot dot-on"></span><strong style="color:var(--green)">Online</strong>' : '<span class="dot dot-off"></span><span class="sub">' + escapeHtml(formatLastSeen(lastMs)) + '</span>'}</td>
           <td onclick="event.stopPropagation()"><div class="actions-cell">
+            <button class="btn btn-sm btn-primary" onclick="window.__sendUserNotice('${escapeHtml(u.id)}')">Notice</button>
             <button class="btn btn-sm ${u.isBanned ? "btn-primary" : "btn-warn"}" onclick="window.__toggleBan('${escapeHtml(u.id)}', ${!u.isBanned})">${u.isBanned ? "Unban" : "Ban"}</button>
             <button class="btn btn-sm btn-danger" onclick="window.__deleteUser('${escapeHtml(u.id)}')">Del</button>
           </div></td>
@@ -954,6 +955,18 @@
       toast(`Purged ${count} nodes`);
     });
 
+    window.__sendUserNotice = async (id) => {
+      const u = allUsers.find((x) => x.id === id);
+      const current = u?.adminNotice || "";
+      const note = prompt(`Send notice to ${u?.name || id} (${id}):\n(Leave empty to clear notice)`, current);
+      if (note === null) return;
+      const clean = note.trim();
+      await updateDoc(doc(db, "users", id), { adminNotice: clean, adminNoticeAtMs: Date.now() });
+      if (u) u.adminNotice = clean;
+      logAudit(clean ? `Sent notice to ${id}` : `Cleared notice for ${id}`);
+      toast(clean ? `Notice sent to ${id}! (Push alert active in app)` : `Notice cleared for ${id}`);
+      renderUsersAndOverview();
+    };
     window.__copyText = (txt) => { navigator.clipboard?.writeText(txt); toast("Copied: " + String(txt).slice(0, 36)); };
     window.__toggleSel = (id, on) => { if (on) selectedIds.add(id); else selectedIds.delete(id); updateBulkBar(); };
     $("selectAllUsers").addEventListener("change", (e) => {
