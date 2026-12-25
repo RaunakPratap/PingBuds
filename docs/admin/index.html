@@ -508,6 +508,7 @@
             <label style="font-size:13px;"><input type="checkbox" id="noticeMaintenance" /> Maintenance Mode</label>
           </div>
           <div style="display:grid; gap:10px;">
+            <input type="text" id="noticeTargetUser" placeholder="Target User ID (leave blank for ALL users, e.g. ROHIT-4829)..." />
             <input type="text" id="noticeTitle" placeholder="Notice title..." />
             <textarea id="noticeBody" placeholder="Message shown to users..."></textarea>
             <div class="controls">
@@ -1094,7 +1095,18 @@
     });
     $("saveNoticeBtn").addEventListener("click", async () => {
       if (!auth.currentUser) return toast("Sign in first.");
-      await setDoc(doc(db, "app_config", "global_notice"), { enabled: $("noticeEnabled").checked, maintenance: $("noticeMaintenance").checked, title: $("noticeTitle").value.trim(), body: $("noticeBody").value.trim(), updatedAtMs: Date.now() }, { merge: true });
+      const targetId = ($("noticeTargetUser").value || "").trim().toUpperCase();
+      const title = $("noticeTitle").value.trim();
+      const body = $("noticeBody").value.trim();
+      if (targetId) {
+        const msg = title ? `${title}: ${body}` : body;
+        await updateDoc(doc(db, "users", targetId), { adminNotice: msg, adminNoticeAtMs: Date.now() });
+        $("noticeStatus").textContent = `Sent directly to ${targetId}! (Instant push alert in app)`;
+        logAudit(`Targeted notice sent to ${targetId}`);
+        toast(`Notice sent to ${targetId}`);
+        return;
+      }
+      await setDoc(doc(db, "app_config", "global_notice"), { enabled: $("noticeEnabled").checked, maintenance: $("noticeMaintenance").checked, title, body, updatedAtMs: Date.now() }, { merge: true });
       $("noticeStatus").textContent = "Saved globally!"; logAudit("Updated global_notice"); toast("Notice saved");
     });
 
@@ -1159,7 +1171,7 @@
               <td class="sub">${escapeHtml(t.deviceModel || "")}<div class="mono">${escapeHtml(t.appVersion || "")}</div></td>
               <td>${t.status === "RESOLVED" ? '<span class="tag tag-ok">Resolved</span>' : '<span class="tag tag-ban">Open</span>'}</td>
               <td><div class="actions-cell">
-                ${t.status !== "RESOLVED" ? `<button class="btn btn-primary btn-sm" onclick="window.__replyResolveTicket('${escapeHtml(t.id)}')">Reply</button><button class="btn btn-sm" onclick="window.__resolveTicket('${escapeHtml(t.id)}')">Resolve</button>` : ""}
+                ${t.status !== "RESOLVED" ? `<button class="btn btn-primary btn-sm" onclick="window.__replyResolveTicket('${escapeHtml(t.id)}', '${escapeHtml(t.uniqueId || "")}')">Reply</button><button class="btn btn-sm" onclick="window.__resolveTicket('${escapeHtml(t.id)}')">Resolve</button>` : ""}
                 <button class="btn btn-danger btn-sm" onclick="window.__deleteTicket('${escapeHtml(t.id)}')">Del</button>
               </div></td>
             </tr>`).join("") : `<tr><td colspan="6" class="sub">No support tickets yet. (Live sync active)</td></tr>`;
@@ -1171,11 +1183,20 @@
         $("ticketsTbody").innerHTML = `<tr><td colspan="6" class="sub">Error: ${escapeHtml(e.code || e.message)}</td></tr>`;
       }
     };
-    window.__replyResolveTicket = async (id) => {
-      const reply = prompt("Write short reply for user (will show in app & auto-clean from server):");
+    window.__replyResolveTicket = async (id, uniqueId) => {
+      const reply = prompt("Write short reply for user (will notify user & auto-clean from server):");
       if (reply === null) return;
-      await updateDoc(doc(db, "support_tickets", id), { status: "RESOLVED", adminReply: reply.trim(), resolvedAtMs: Date.now() });
-      logAudit(`Replied & resolved ticket ${id}`); toast("Reply sent & ticket resolved");
+      const cleanReply = reply.trim();
+      await updateDoc(doc(db, "support_tickets", id), { status: "RESOLVED", adminReply: cleanReply, resolvedAtMs: Date.now() });
+      if (uniqueId && cleanReply) {
+        try {
+          await updateDoc(doc(db, "users", String(uniqueId).trim().toUpperCase()), {
+            adminNotice: `Support Reply: ${cleanReply}`,
+            adminNoticeAtMs: Date.now()
+          });
+        } catch (_) {}
+      }
+      logAudit(`Replied & resolved ticket ${id}`); toast("Reply sent + user notified!");
     };
     window.__resolveTicket = async (id) => {
       await updateDoc(doc(db, "support_tickets", id), { status: "RESOLVED", resolvedAtMs: Date.now() });
