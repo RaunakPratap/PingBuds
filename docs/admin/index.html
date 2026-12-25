@@ -223,6 +223,7 @@
       <div class="cat-label">App Controls</div>
       <button class="nav-item" data-tab="flags" data-label="Feature Flags & Remote"><span>🎛️ App Controls</span></button>
       <button class="nav-item" data-tab="notice" data-label="Global Notice & Banner"><span>📢 Global Notice</span></button>
+      <button class="nav-item" data-tab="tickets" data-label="Support Tickets"><span>🎫 Support Tickets</span><span class="nav-badge" id="bdgTickets">0</span></button>
 
       <div class="cat-label">System</div>
       <button class="nav-item" data-tab="audit" data-label="Admin Audit Log"><span>🧾 Audit Log</span><span class="nav-badge" id="bdgAudit">0</span></button>
@@ -514,6 +515,22 @@
               <button class="btn" id="loadNoticeBtn">Load Current</button>
             </div>
             <div id="noticeStatus" class="mono" style="color:var(--green)"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUPPORT TICKETS -->
+      <div class="tab-pane" id="tab-tickets">
+        <section class="glass panel">
+          <div class="panel-head">
+            <h2 class="panel-title">User Support Tickets &amp; Appeals (<span class="mono">support_tickets</span>)</h2>
+            <button class="btn btn-sm" onclick="window.__loadTickets && window.__loadTickets()">↻ Reload</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>User</th><th>Category</th><th>Message</th><th>Device / Ver</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="ticketsTbody"><tr><td colspan="6" class="sub">Sign in to view user support tickets.</td></tr></tbody>
+            </table>
           </div>
         </section>
       </div>
@@ -821,6 +838,7 @@
         allUsers = uSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
         pendingDocs = pSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
         callDocs = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (window.__loadTickets) window.__loadTickets();
         $("lastRefreshed").textContent = new Date().toLocaleTimeString();
         renderUsersAndOverview(); renderRelayTables();
         if (!unsubs.length) {
@@ -1109,6 +1127,39 @@
         unsubs.forEach((fn) => fn()); unsubs = [];
       }
     });
+
+    window.__loadTickets = async () => {
+      if (!auth.currentUser) return;
+      try {
+        const snap = await getDocs(collection(db, "support_tickets"));
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+        const openCount = list.filter((t) => t.status !== "RESOLVED").length;
+        $("bdgTickets").textContent = openCount;
+        $("ticketsTbody").innerHTML = list.length ? list.map((t) => `
+          <tr>
+            <td><strong>${escapeHtml(t.userName || t.uniqueId || "User")}</strong><div class="mono sub">${escapeHtml(t.uniqueId || "")}</div></td>
+            <td><span class="tag tag-warn">${escapeHtml(t.category || "HELP")}</span></td>
+            <td style="max-width:260px;">${escapeHtml(t.message || "")}</td>
+            <td class="sub">${escapeHtml(t.deviceModel || "")}<div class="mono">${escapeHtml(t.appVersion || "")}</div></td>
+            <td>${t.status === "RESOLVED" ? '<span class="tag tag-ok">Resolved</span>' : '<span class="tag tag-ban">Open</span>'}</td>
+            <td><div class="actions-cell">
+              ${t.status !== "RESOLVED" ? `<button class="btn btn-primary btn-sm" onclick="window.__resolveTicket('${escapeHtml(t.id)}')">Resolve</button>` : ""}
+              <button class="btn btn-danger btn-sm" onclick="window.__deleteTicket('${escapeHtml(t.id)}')">Del</button>
+            </div></td>
+          </tr>`).join("") : `<tr><td colspan="6" class="sub">No support tickets yet.</td></tr>`;
+      } catch (e) {
+        $("ticketsTbody").innerHTML = `<tr><td colspan="6" class="sub">Error: ${escapeHtml(e.code || e.message)}</td></tr>`;
+      }
+    };
+    window.__resolveTicket = async (id) => {
+      await updateDoc(doc(db, "support_tickets", id), { status: "RESOLVED" });
+      logAudit(`Resolved ticket ${id}`); toast("Ticket resolved"); window.__loadTickets();
+    };
+    window.__deleteTicket = async (id) => {
+      await deleteDoc(doc(db, "support_tickets", id));
+      logAudit(`Deleted ticket ${id}`); toast("Ticket deleted"); window.__loadTickets();
+    };
 
     loadGitHubReleases();
   </script>
