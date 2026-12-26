@@ -1,153 +1,257 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PingBuds v1.1.52 — Animated 9:16 Promo Reel (No Camera Needed)</title>
-  <meta name="description" content="Zero-camera animated 9:16 promo showcase for PingBuds with built-in AI voiceover — Bluetooth Walkie-Talkie, Unlimited No-SIM HD Call & E2EE Chat." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PingBuds v1.1.52 — Official Promo Reel</title>
+  <meta name="description" content="PingBuds promo reel — Bina SIM ke HD Call, Bluetooth Earbuds Walkie-Talkie aur Private Chat. 100% Free, Zero Ads." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      min-height: 100dvh;
       font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #030712;
+      background: #040914;
       color: #f8fafc;
-      display: grid;
-      place-items: center;
-      padding: 16px;
       overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 10px 10px 18px;
     }
     .aurora {
       position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
     }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(68px); opacity: 0.45;
-      animation: float 10s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(66px); opacity: 0.42;
+      animation: float 9s ease-in-out infinite alternate;
     }
-    .o1 { width: 320px; height: 320px; background: #00e5ff; top: -70px; left: -60px; }
-    .o2 { width: 300px; height: 300px; background: #10b981; top: 20%; right: -80px; animation-delay: -3s; }
-    .o3 { width: 340px; height: 340px; background: #ec4899; bottom: -90px; left: 20%; animation-delay: -6s; }
+    .o1 { width: 280px; height: 280px; background: #00e5ff; top: -60px; left: -50px; }
+    .o2 { width: 260px; height: 260px; background: #10b981; top: 28%; right: -70px; animation-delay: -3s; }
+    .o3 { width: 300px; height: 300px; background: #ec4899; bottom: -70px; left: 16%; animation-delay: -6s; }
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(26px, -22px) scale(1.12); }
+      100% { transform: translate(22px, -18px) scale(1.1); }
     }
+
     .stage {
       position: relative; z-index: 1;
-      width: 100%; max-width: 400px; aspect-ratio: 9 / 16; min-height: 640px; max-height: 780px;
-      border-radius: 34px; padding: 18px 20px 22px;
-      background: linear-gradient(155deg, rgba(12, 30, 58, 0.80), rgba(5, 13, 28, 0.90));
-      border: 1.5px solid rgba(125, 211, 252, 0.58);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.68), 0 0 46px rgba(0,229,255,0.24);
-      backdrop-filter: blur(22px);
-      display: flex; flex-direction: column; justify-content: space-between; text-align: center;
-      overflow: hidden;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 28px;
+      padding: 14px 16px 16px;
+      background: linear-gradient(155deg, rgba(13, 32, 60, 0.84), rgba(6, 14, 29, 0.92));
+      border: 1.5px solid rgba(125, 211, 252, 0.56);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.62), 0 0 38px rgba(0,229,255,0.20);
+      backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
     }
     .stage.clean-mode {
-      border-radius: 0; max-width: 430px; min-height: 100vh; max-height: 100vh;
+      min-height: 100dvh;
+      max-width: 430px;
+      border-radius: 0;
+      border-left: 0; border-right: 0;
+      justify-content: flex-start;
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
     }
-    .stage.clean-mode .controls, .stage.clean-mode .sub, .stage.clean-mode .tip {
+    .stage.clean-mode .controls,
+    .stage.clean-mode .tip,
+    .stage.clean-mode .sub {
       display: none !important;
     }
     .exit-clean {
-      display: none; position: fixed; top: 12px; right: 12px; z-index: 20;
-      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+      display: none; position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 30;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(0,0,0,0.62); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .stage.clean-mode + .exit-clean { display: block; }
 
-    /* Reels-style progress bars */
-    .bars { display: flex; gap: 5px; margin-bottom: 12px; }
-    .bar { flex: 1; height: 3.5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; cursor: pointer; }
-    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #34d399, #f472b6); border-radius: 999px; }
+    /* Story progress bars */
+    .bars { display: flex; gap: 5px; }
+    .bar { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; cursor: pointer; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #34d399, #f472b6); border-radius: 999px; transition: width 0.08s linear; }
     .bar.done .bar-fill { width: 100%; }
 
-    .top-meta { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    /* Compact brand header so feature card sits HIGH UP on mobile */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .brand-left h1 {
+      font-size: clamp(26px, 7.5vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #22f3ff, #34d399, #ff62cf, #ffd84d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-left .tag {
+      font-size: 11.5px;
+      color: #bae6fd;
+      font-style: italic;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .badge-stack {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+    }
     .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
       background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.62);
-      color: #6ee7b7; font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+      color: #6ee7b7; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap;
     }
     .badge.ver {
       background: rgba(56,189,248,0.20); border-color: rgba(125,211,252,0.58); color: #bae6fd;
     }
-    h1 {
-      font-size: 42px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.05;
-      background: linear-gradient(90deg, #22f3ff, #34d399, #ff62cf, #ffd84d);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
-    }
-    .tag { font-size: 12.5px; color: #bae6fd; font-style: italic; margin-bottom: 8px; opacity: 0.92; }
 
+    /* Prominent, NEVER-SQUISHED Feature Card right below header */
     .scene {
-      flex: 1; margin: 10px 0; border-radius: 26px; padding: 24px 16px;
-      background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-      border: 1px solid rgba(125,211,252,0.30);
-      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
-      position: relative; overflow: hidden;
+      border-radius: 24px;
+      padding: 22px 16px 20px;
+      min-height: 280px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025));
+      border: 1.2px solid rgba(125,211,252,0.34);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
     .scene-inner {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    .scene-step {
+      font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.9px;
+      text-transform: uppercase; opacity: 0.9;
+    }
     .icon-ring {
-      width: 96px; height: 96px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 48px;
-      background: radial-gradient(circle, rgba(56,189,248,0.28), rgba(16,185,129,0.12));
-      border: 1.5px solid rgba(125,211,252,0.60);
-      box-shadow: 0 0 36px rgba(56,189,248,0.35);
-      animation: pulse 1.8s ease-in-out infinite;
+      width: 82px; height: 82px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 40px;
+      background: radial-gradient(circle, rgba(56,189,248,0.30), rgba(16,185,129,0.14));
+      border: 1.5px solid rgba(125,211,252,0.62);
+      box-shadow: 0 0 32px rgba(56,189,248,0.34);
+      animation: pulse 1.9s ease-in-out infinite;
     }
     @keyframes pulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(56,189,248,0.32); }
-      50% { transform: scale(1.06); box-shadow: 0 0 46px rgba(236,72,153,0.42); }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
-    .scene h2 { font-size: 25px; font-weight: 900; color: #fff; line-height: 1.18; }
-    .scene p { font-size: 14.5px; line-height: 1.5; color: #dbeafe; max-width: 300px; font-weight: 500; }
-    .wave { display: flex; gap: 4px; align-items: center; height: 22px; margin-top: 4px; }
+    .scene h2 {
+      font-size: clamp(22px, 6.2vw, 26px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.22;
+      padding: 0 4px;
+    }
+    .scene p {
+      font-size: clamp(14.5px, 4.1vw, 16px);
+      line-height: 1.55;
+      color: #e0f2fe;
+      font-weight: 500;
+      max-width: 340px;
+    }
+    .wave {
+      display: flex; gap: 4px; align-items: center; height: 20px; margin-top: 2px; opacity: 0.35;
+    }
+    .wave.talking { opacity: 1; }
     .wave span {
-      width: 4px; height: 8px; border-radius: 999px;
+      width: 4px; height: 7px; border-radius: 999px;
       background: linear-gradient(180deg, #22f3ff, #34d399);
-      animation: eq 0.9s ease-in-out infinite alternate;
     }
-    .wave span:nth-child(2) { animation-delay: 0.15s; }
-    .wave span:nth-child(3) { animation-delay: 0.30s; }
-    .wave span:nth-child(4) { animation-delay: 0.45s; }
-    .wave span:nth-child(5) { animation-delay: 0.20s; }
-    .wave span:nth-child(6) { animation-delay: 0.35s; }
-    @keyframes eq { from { height: 6px; } to { height: 22px; } }
+    .wave.talking span { animation: eq 0.55s ease-in-out infinite alternate; }
+    .wave span:nth-child(2) { animation-delay: 0.12s; }
+    .wave span:nth-child(3) { animation-delay: 0.24s; }
+    .wave span:nth-child(4) { animation-delay: 0.36s; }
+    .wave span:nth-child(5) { animation-delay: 0.18s; }
+    .wave span:nth-child(6) { animation-delay: 0.30s; }
+    @keyframes eq { from { height: 5px; } to { height: 20px; } }
+
     .chip {
-      margin-top: 4px; padding: 6px 14px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
-      background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.58); color: #7dd3fc;
+      margin-top: 2px; padding: 6px 14px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.3px;
+      background: rgba(56,189,248,0.18);
+      border: 1px solid rgba(56,189,248,0.58);
+      color: #7dd3fc;
     }
+
     .latest-note {
-      font-size: 11px; color: #fde68a; background: rgba(250,204,21,0.12);
-      border: 1px solid rgba(250,204,21,0.34); border-radius: 10px;
-      padding: 5px 9px; margin-bottom: 10px; line-height: 1.35;
+      font-size: 12px; color: #fde68a; background: rgba(250,204,21,0.11);
+      border: 1px solid rgba(250,204,21,0.34); border-radius: 12px;
+      padding: 7px 10px; line-height: 1.4;
     }
+
     .cta {
       display: block; width: 100%; padding: 13px 16px; border-radius: 16px;
       background: linear-gradient(90deg, #06b6d4, #10b981); color: #04131c;
-      font-weight: 900; font-size: 15px; text-decoration: none;
+      font-weight: 900; font-size: 15.5px; text-decoration: none;
       box-shadow: 0 10px 26px rgba(16,185,129,0.36);
     }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(5, auto);
+      gap: 6px;
+      justify-content: center;
+    }
     .ctl {
-      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
-      color: #e2e8f0; border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.09);
+      color: #f1f5f9;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
     .ctl.on {
-      background: linear-gradient(90deg, #ec4899, #8b5cf6); border-color: transparent; color: #fff;
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(236,72,153,0.35);
     }
-    .sub { margin-top: 8px; font-size: 11px; color: #94a3b8; }
-    .tip { margin-top: 4px; font-size: 10.5px; color: #67e8f9; font-weight: 600; }
+    .tip {
+      font-size: 11.5px;
+      color: #67e8f9;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Compact mobile screens: keep EVERYTHING effortlessly visible above the fold */
+    @media (max-width: 400px) {
+      body { padding: 8px 8px 14px; }
+      .stage { padding: 12px 13px 14px; gap: 10px; border-radius: 24px; }
+      .scene { min-height: 255px; padding: 18px 13px 16px; }
+      .icon-ring { width: 72px; height: 72px; font-size: 36px; }
+      .controls { display: flex; flex-wrap: wrap; }
+      .ctl { flex: 1 1 auto; text-align: center; padding: 8px 9px; font-size: 11.5px; }
+    }
   </style>
 </head>
 <body>
@@ -156,108 +260,136 @@
     <div class="orb o2"></div>
     <div class="orb o3"></div>
   </div>
+
   <div class="stage" id="stage">
-    <div>
-      <div class="bars" id="bars"></div>
-      <div class="top-meta">
-        <span class="badge">100% FREE • ZERO ADS</span>
+    <div class="bars" id="bars"></div>
+
+    <div class="brand-row">
+      <div class="brand-left">
+        <h1>PingBuds</h1>
+        <div class="tag">Made with ♥ Love • Made for ♥ Love</div>
+      </div>
+      <div class="badge-stack">
+        <span class="badge">FREE • ZERO ADS</span>
         <span class="badge ver" id="promoVerBadge">v1.1.52</span>
       </div>
-      <h1>PingBuds</h1>
-      <div class="tag">Made with ♥ Love • Made for ♥ Love</div>
     </div>
 
     <div class="scene" id="scene"></div>
 
-    <div>
-      <div class="latest-note" id="promoLatestNote">✨ Latest v1.1.52: Zero-Knowledge E2EE Chat, Instant HD Call Connect, YouTube/Insta Share Previews &amp; Shake-to-Delete</div>
-      <a class="cta" href="https://raunakpratap.github.io/PingBuds/">⬇ Download PingBuds Free</a>
-      <div class="controls">
-        <button class="ctl" id="prevBtn">←</button>
-        <button class="ctl" id="playBtn">Pause</button>
-        <button class="ctl" id="nextBtn">→</button>
-        <button class="ctl" id="voiceBtn">🔇 AI Voice</button>
-        <button class="ctl" id="cleanBtn">🎬 Full Reel</button>
-      </div>
-      <div class="sub">No Camera • No Editing Needed • raunakpratap.github.io/PingBuds/</div>
-      <div class="tip">Tip: Tap "AI Voice" + "Full Reel", phir 25 sec screen record karo = ready Reel/Short!</div>
+    <div class="latest-note" id="promoLatestNote">✨ Latest v1.1.52: Private safe chat, instant HD calls, YouTube/Insta share preview aur easy Shake-to-Delete</div>
+
+    <a class="cta" href="https://raunakpratap.github.io/PingBuds/">⬇ PingBuds Free Download Karein</a>
+
+    <div class="controls">
+      <button class="ctl" id="prevBtn">←</button>
+      <button class="ctl" id="playBtn">Pause</button>
+      <button class="ctl" id="nextBtn">→</button>
+      <button class="ctl" id="voiceBtn">🔊 Awaaz ON</button>
+      <button class="ctl" id="cleanBtn">🎬 Full Reel</button>
     </div>
+
+    <div class="tip">🔊 "Awaaz ON" dabao → asli insaan jaisi Hindi voice sunai degi! Phir "Full Reel" chala kar 25 sec screen record kar lo.</div>
+    <div class="sub">raunakpratap.github.io/PingBuds</div>
   </div>
-  <button class="exit-clean" id="exitCleanBtn">✕ Exit Reel</button>
+
+  <button class="exit-clean" id="exitCleanBtn">✕ Exit</button>
 
   <script>
     const scenes = [
       {
         icon: "⚡",
-        title: "SIM Nahi Hai? Koi Baat Nahi!",
-        desc: "Phir bhi duniya me kahin bhi HD Voice Call aur normal earbuds se live Walkie-Talkie!",
-        chip: "NO SIM • NO RECHARGE",
-        voice: "Sim nahi hai? Koi baat nahi! PingBuds se bina sim ke HD call aur earbuds se live walkie-talkie chalao!"
+        step: "1 / 6 • Bina SIM ke",
+        title: "SIM nahi hai? Koi dikkat nahi!",
+        desc: "Sirf internet se seedha HD call karo aur apne Bluetooth earbuds ko walkie-talkie bana lo.",
+        chip: "FREE • NO SIM NEEDED",
+        audio: "./promo-audio/scene1.mp3"
       },
       {
         icon: "🎧",
-        title: "Bluetooth Walkie-Talkie",
-        desc: "Phone ↔ Earbuds live 2-way audio with Echo Guard, Noise Suppression & local WAV recording.",
-        chip: "HOLD-TO-TALK • 48kHz DSP",
-        voice: "Apne normal bluetooth earbuds ko banao real two-way walkie-talkie, echo guard aur recording ke saath."
+        step: "2 / 6 • Walkie-Talkie",
+        title: "Apne Earbuds = Walkie-Talkie",
+        desc: "Kisi bhi Bluetooth earbuds se seedha baat karo. Bilkul saaf awaaz — aur record bhi kar sakte ho.",
+        chip: "HOLD YA TAP TO TALK",
+        audio: "./promo-audio/scene2.mp3"
       },
       {
         icon: "📞",
-        title: "Unlimited HD Calls",
-        desc: "PingBuds ID ya QR se instant WebRTC HD call — zero 60m cutoff & built-in local call recorder.",
-        chip: "UNLIMITED • REC ON PHONE",
-        voice: "PingBuds ID ya QR code se unlimited internet HD voice calls karo, bina kisi time limit ke."
+        step: "3 / 6 • HD Calling",
+        title: "Jitni Marzi Lambi HD Call",
+        desc: "Sirf ID ya QR code se duniya me kahin bhi call lagao. Call beech me cut nahi hogi, phone me save bhi karo.",
+        chip: "UNLIMITED TIME • LOCAL REC",
+        audio: "./promo-audio/scene3.mp3"
       },
       {
-        icon: "🔐",
-        title: "Zero-Knowledge E2EE Chat",
-        desc: "ECDH P-256 + AES-256-GCM encryption. Server se delivery ke turant baad message auto-delete!",
-        chip: "PRIVATE KEYS ON DEVICE",
-        voice: "End-to-end encrypted private chat, jahan saara data sirf aapke phone me safe rehta hai."
+        icon: "🔒",
+        step: "4 / 6 • Full Safety",
+        title: "Aapki Chat, Sirf Aapke Phone Me",
+        desc: "Msg bhejne ke turant baad server se hat jata hai. Koi aur nahi padh sakta — sab safe aapke paas!",
+        chip: "PRIVATE & SUPER SAFE",
+        audio: "./promo-audio/scene4.mp3"
       },
       {
         icon: "📲",
-        title: "Direct Share + Previews",
-        desc: "YouTube, Instagram Reels & Facebook links seedha Share karo — hero thumbnail preview ke saath!",
-        chip: "YT • INSTA • FB • GALLERY",
-        voice: "YouTube, Instagram Reels aur Facebook links seedha share karo rich thumbnail previews ke saath."
+        step: "5 / 6 • Easy Sharing",
+        title: "YouTube & Insta Seedha Bhejo",
+        desc: "Reels aur videos direct share karo — upar photo preview aayega aur chat ke andar hi dekh sakte ho!",
+        chip: "YT • INSTA • FACEBOOK",
+        audio: "./promo-audio/scene5.mp3"
       },
       {
-        icon: "🛡️",
-        title: "Shake & Chat Gayab!",
-        desc: "3-dot menu se enable karo — halka phone shake aur chat wiped! Fingerprint Lock + Zero Ads. Download free!",
+        icon: "✨",
+        step: "6 / 6 • Smart Privacy",
+        title: "Phone Hilao, Chat Gayab!",
+        desc: "Bas halka phone shake karo aur chat saaf! Fingerprint lock, koi ads nahi, bilkul free. Aaj hi try karo.",
         chip: "DOWNLOAD • raunakpratap.github.io/PingBuds",
-        voice: "Halka phone shake karo aur chat gayab! Bilkul free, bina ads ke. Aaj hi PingBuds download karo!"
+        audio: "./promo-audio/scene6.mp3"
       }
     ];
 
-    const DURATION_MS = 4300;
-    let idx = 0, playing = true, voiceOn = false, elapsed = 0, lastTick = Date.now(), speaking = false;
+    const FALLBACK_MS = 5200;
+    let idx = 0, playing = true, voiceOn = false, elapsed = 0, lastTick = Date.now(), curDuration = FALLBACK_MS;
+    const player = new Audio();
+    player.preload = "auto";
+
     const stageEl = document.getElementById("stage");
     const sceneEl = document.getElementById("scene");
     const barsEl = document.getElementById("bars");
     const voiceBtn = document.getElementById("voiceBtn");
     const playBtn = document.getElementById("playBtn");
 
-    function speakScene(text) {
-      if (!voiceOn || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "hi-IN";
-        u.rate = 1.04;
-        u.pitch = 1.0;
-        const voices = window.speechSynthesis.getVoices();
-        const hiVoice = voices.find(v => /hi[-_]IN/i.test(v.lang)) || voices.find(v => /en[-_]IN/i.test(v.lang));
-        if (hiVoice) u.voice = hiVoice;
-        speaking = true;
-        u.onend = () => {
-          speaking = false;
-          if (playing) { elapsed = DURATION_MS; }
-        };
-        u.onerror = () => { speaking = false; };
-        window.speechSynthesis.speak(u);
-      } catch (_) { speaking = false; }
+    function setWaveTalking(on) {
+      const w = sceneEl.querySelector(".wave");
+      if (w) w.classList.toggle("talking", on);
+    }
+
+    function stopAudio() {
+      player.pause();
+      player.currentTime = 0;
+      setWaveTalking(false);
+    }
+
+    function playSceneAudio(src) {
+      stopAudio();
+      if (!voiceOn || !playing) return;
+      player.src = src + "?v=1";
+      player.onloadedmetadata = () => {
+        if (player.duration && isFinite(player.duration)) {
+          curDuration = Math.max(3000, player.duration * 1000 + 450);
+        }
+      };
+      player.onplay = () => setWaveTalking(true);
+      player.onended = () => {
+        setWaveTalking(false);
+        if (playing) next();
+      };
+      player.onerror = () => {
+        setWaveTalking(false);
+        curDuration = FALLBACK_MS;
+      };
+      player.play().catch(() => {
+        setWaveTalking(false);
+      });
     }
 
     function renderBars() {
@@ -265,14 +397,19 @@
         `<div class="bar ${i < idx ? "done" : ""}" data-i="${i}"><div class="bar-fill" style="width:${i < idx ? 100 : 0}%"></div></div>`
       ).join("");
       barsEl.querySelectorAll(".bar").forEach(b => b.onclick = () => {
-        idx = Number(b.dataset.i); elapsed = 0; renderScene();
+        idx = Number(b.dataset.i);
+        elapsed = 0;
+        curDuration = FALLBACK_MS;
+        renderScene();
       });
     }
 
     function renderScene() {
       const s = scenes[idx];
+      curDuration = FALLBACK_MS;
       sceneEl.innerHTML = `
         <div class="scene-inner">
+          <div class="scene-step">${s.step}</div>
           <div class="icon-ring">${s.icon}</div>
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
@@ -280,7 +417,7 @@
           <div class="chip">${s.chip}</div>
         </div>`;
       renderBars();
-      speakScene(s.voice);
+      playSceneAudio(s.audio);
     }
 
     function next() { idx = (idx + 1) % scenes.length; elapsed = 0; renderScene(); }
@@ -288,19 +425,28 @@
 
     document.getElementById("prevBtn").onclick = prev;
     document.getElementById("nextBtn").onclick = next;
+
     playBtn.onclick = () => {
       playing = !playing;
       playBtn.textContent = playing ? "Pause" : "Play";
-      if (!playing && "speechSynthesis" in window) window.speechSynthesis.cancel();
-      else if (playing && voiceOn) speakScene(scenes[idx].voice);
+      if (!playing) stopAudio();
+      else { elapsed = 0; playSceneAudio(scenes[idx].audio); }
     };
+
     voiceBtn.onclick = () => {
       voiceOn = !voiceOn;
       voiceBtn.classList.toggle("on", voiceOn);
-      voiceBtn.textContent = voiceOn ? "🔊 AI Voice ON" : "🔇 AI Voice";
-      if (voiceOn) { elapsed = 0; speakScene(scenes[idx].voice); }
-      else if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); speaking = false; }
+      voiceBtn.textContent = voiceOn ? "🔊 Awaaz Chal Rahi" : "🔊 Awaaz ON";
+      if (voiceOn) {
+        playing = true;
+        playBtn.textContent = "Pause";
+        elapsed = 0;
+        playSceneAudio(scenes[idx].audio);
+      } else {
+        stopAudio();
+      }
     };
+
     document.getElementById("cleanBtn").onclick = () => {
       stageEl.classList.add("clean-mode");
       idx = 0; elapsed = 0; playing = true; playBtn.textContent = "Pause";
@@ -321,18 +467,19 @@
       const dt = now - lastTick;
       lastTick = now;
       if (!playing) return;
+      if (voiceOn && !player.paused && player.duration && isFinite(player.duration)) {
+        const pct = Math.min(100, (player.currentTime / player.duration) * 100);
+        const fills = barsEl.querySelectorAll(".bar-fill");
+        if (fills[idx]) fills[idx].style.width = pct + "%";
+        return;
+      }
       elapsed += dt;
-      const pct = Math.min(100, (elapsed / DURATION_MS) * 100);
+      const pct = Math.min(100, (elapsed / curDuration) * 100);
       const fills = barsEl.querySelectorAll(".bar-fill");
       if (fills[idx]) fills[idx].style.width = pct + "%";
-      if (elapsed >= DURATION_MS && !speaking) {
-        next();
-      }
+      if (elapsed >= curDuration) next();
     }, 80);
 
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => {};
-    }
     renderScene();
   </script>
 </body>
