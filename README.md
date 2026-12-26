@@ -19,14 +19,36 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.52`, `versionCode=54`):** [Download PingBuds v1.1.52 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.52/PingBuds-v1.1.52.apk)  
+> **Latest Release (`v1.1.53`, `versionCode=55`):** [Download PingBuds v1.1.53 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.53/PingBuds-v1.1.53.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
 
 ---
 
-## What's New in v1.1.52
+## App Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01-chat-home.jpg" width="180" alt="Crystal Glass Home" />
+  <img src="docs/screenshots/02-hd-calls.jpg" width="180" alt="No-SIM HD Calls" />
+  <img src="docs/screenshots/03-walkie-talkie.jpg" width="180" alt="Bluetooth Walkie-Talkie" />
+  <img src="docs/screenshots/04-dark-coral.jpg" width="180" alt="Dark Coral Theme" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/05-dark-cyan.jpg" width="180" alt="Dark Cyan Theme" />
+  <img src="docs/screenshots/06-chat-settings.jpg" width="180" alt="Chat Settings & Shake-to-Delete" />
+  <img src="docs/screenshots/07-audio-filters.jpg" width="180" alt="Audio DSP Filters" />
+</p>
+
+---
+
+## What's New in v1.1.53
+
+- **v1.1.53:** Native Hardware-Accelerated Video Player (fixes YouTube black screen with audio & adds Switch Player + Fullscreen)
+- **v1.1.53:** No Keyboard Autofocus in Settings search bar & Chat input box until tapped
+- **v1.1.53:** Live Zero-Update In-App Promo Video (always synced from website with real Hindi voiceover)
+- **v1.1.53:** Real App Screenshots added across Website, README & 9:16 Promo Reel
+- **v1.1.53:** Auto-pruning keeps GitHub Releases clean (latest 5)
 
 - **Full Zero-Knowledge E2EE Chat (`ECDH P-256 + HKDF-SHA256 + AES-256-GCM`):** Private keys stay encrypted in Android Keystore (`SecurePrefsStore`) on your phone; messages are encrypted before hitting RTDB/Firestore and FCM push previews hide plaintext (`🔒 New encrypted message`). Backward-compatible with older messages.
 - **Instant Call Connected UI:** Clean `"Connecting..."` until ringing; the instant a call is answered it switches cleanly to `"Connected"` (no `"Establishing connection..."` or debug ICE pills on screen) with parallel fast WebRTC audio setup.
