@@ -49,10 +49,60 @@
         radial-gradient(circle at 20% 88%, rgba(255, 46, 184, 0.18), transparent 46%),
         radial-gradient(circle at 82% 82%, rgba(139, 92, 246, 0.22), transparent 44%);
     }
+    .ticket-list { display: flex; flex-direction: column; gap: 10px; }
+    details.ticket-card {
+      border: 1px solid rgba(103, 232, 249, 0.22);
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    details.ticket-card[open] {
+      border-color: rgba(34, 211, 238, 0.52);
+      background: rgba(255, 255, 255, 0.065);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+    body.theme-light details.ticket-card {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(14, 165, 233, 0.24);
+    }
+    details.ticket-card > summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: minmax(140px, 1.1fr) auto minmax(140px, 2fr) auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 15px;
+    }
+    details.ticket-card > summary:hover { background: rgba(255, 255, 255, 0.04); }
+    details.ticket-card > summary::-webkit-details-marker { display: none; }
+    @media (max-width: 780px) {
+      details.ticket-card > summary { grid-template-columns: 1fr auto; }
+      .ticket-preview { grid-column: 1 / -1; }
+    }
+    .ticket-preview {
+      font-size: 12.5px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ticket-body {
+      padding: 0 15px 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid; gap: 11px;
+    }
+    .ticket-msg {
+      margin-top: 11px; padding: 12px 14px; border-radius: 13px;
+      background: rgba(5, 8, 22, 0.48); font-size: 13px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    body.theme-light .ticket-msg { background: rgba(15, 23, 42, 0.05); }
+    .ticket-chev { font-size: 13px; color: var(--muted); transition: transform 0.18s ease; }
+    details.ticket-card[open] .ticket-chev { transform: rotate(180deg); color: var(--cyan); }
     .glass {
-      background: linear-gradient(135deg, rgba(17, 24, 39, 0.88), rgba(11, 17, 30, 0.90));
+      background: linear-gradient(145deg, rgba(16, 26, 46, 0.86), rgba(9, 15, 29, 0.90));
       border: 1px solid var(--border); border-radius: 20px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     .shell { position: relative; z-index: 1; display: flex; min-height: 100vh; }
     .drawer-backdrop {
@@ -150,8 +200,41 @@
     .pill.active { background: rgba(34,211,238,0.22); border-color: var(--cyan); color: var(--cyan); }
     .flag-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 11px 12px; border-radius: 13px; background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 8px;
+      padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.10); margin-bottom: 8px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .flag-row:hover { background: rgba(255,255,255,0.07); border-color: rgba(34,211,238,0.28); }
+    body.theme-light .flag-row { background: rgba(255,255,255,0.68); border-color: rgba(15,23,42,0.10); }
+    body.theme-light .info-box { background: rgba(2,132,199,0.09); border-color: rgba(2,132,199,0.28); color: #0c4a6e; }
+    body.theme-light .notice { background: rgba(217,119,6,0.10); border-color: rgba(217,119,6,0.32); color: #78350f; }
+    input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none; flex-shrink: 0;
+      width: 40px; height: 22px; border-radius: 999px; cursor: pointer;
+      background: rgba(148,163,184,0.28); border: 1px solid rgba(255,255,255,0.18);
+      position: relative; transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    input[type="checkbox"]::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.28); transition: transform 0.2s ease;
+    }
+    input[type="checkbox"]:checked {
+      background: linear-gradient(90deg, #10b981, #06b6d4); border-color: transparent;
+    }
+    input[type="checkbox"]:checked::after { transform: translateX(18px); }
+    body.theme-light input[type="checkbox"] { background: rgba(15,23,42,0.18); border-color: rgba(15,23,42,0.15); }
+    .tuning-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .tuning-field {
+      display: grid; gap: 5px; padding: 10px 12px; border-radius: 13px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09);
+    }
+    body.theme-light .tuning-field { background: rgba(255,255,255,0.62); border-color: rgba(15,23,42,0.10); }
+    .tuning-field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.35px; }
+    .tuning-field input { width: 100%; }
+    @media (max-width: 640px) {
+      .topbar { flex-wrap: wrap; padding: 10px 12px; }
+      .page-title { font-size: 15px; }
     }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
@@ -365,8 +448,12 @@
             </div>
             <div id="hBtErrors" class="sub">Waiting for RTDB health telemetry...</div>
             <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.10);">
-              <div class="kpi-label">Latest Call Diagnostic (Auto-Updated)</div>
-              <div id="hLastCallDiag" class="mono sub" style="margin-top:4px; color:var(--cyan);">No call diagnostic recorded yet.</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div class="kpi-label">Latest Call Diagnostic (Temporary • Auto-Overwritten)</div>
+                <button class="btn btn-sm" id="btnClearDiag" type="button" style="padding:3px 9px;font-size:11px;">Clear</button>
+              </div>
+              <div id="hLastCallDiag" class="mono sub" style="margin-top:4px; color:var(--cyan);">No recent call diagnostic.</div>
+              <div id="hLastCrashWrap" style="margin-top:8px;"></div>
             </div>
           </section>
         </div>
@@ -558,10 +645,10 @@
           <div style="display:grid; gap:9px; max-width:720px;">
             <div class="sub">नए APK का वर्ज़न और डाउनलोड लिंक यहाँ सेव करें ताकि ऐप का अपडेटर उसे पढ़ सके।</div>
             <div class="controls">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 47)" value="47" style="width:180px;" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.45)" value="1.1.45" style="width:180px;" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 52)" value="52" style="width:180px;" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.50)" value="1.1.50" style="width:180px;" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.45.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.45/PingBuds-v1.1.45.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.50.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.50/PingBuds-v1.1.50.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -579,16 +666,32 @@
           <div class="sub" style="margin-bottom:8px;">
             <strong>सीधा असर (Bina Update):</strong> Dark/Light काँच कितना आर-पार दिखे, पीछे कितना Blur हो, और कॉल timeout / आवाज़ की क्वालिटी कितनी हो — <em>Apply Live</em> दबाते ही सारे फ़ोन पर लागू!
           </div>
-          <div style="display:grid; gap:9px; max-width:740px;">
-            <div class="controls">
-              <label class="sub">Dark Glass (0.2=clear, 0.8=solid) <input type="number" step="0.02" min="0.18" max="0.90" id="ltDarkAlpha" value="0.46" style="width:82px;" /></label>
-              <label class="sub">Light Glass (0.2=clear, 0.8=solid) <input type="number" step="0.02" min="0.14" max="0.88" id="ltLightAlpha" value="0.28" style="width:82px;" /></label>
-              <label class="sub">Popup Blur (px) <input type="number" step="5" min="20" max="160" id="ltDialogBlur" value="105" style="width:80px;" /></label>
-              <label class="sub">Sheet Blur (dp) <input type="number" step="2" min="6" max="40" id="ltSheetBlur" value="22" style="width:72px;" /></label>
-            </div>
-            <div class="controls">
-              <label class="sub">Call Timeout (ms) <input type="number" step="1000" min="10000" max="60000" id="ltCallTimeout" value="28000" style="width:105px;" /></label>
-              <label class="sub">Voice Quality (bps) <input type="number" step="4000" min="12000" max="64000" id="ltOpusBitrate" value="48000" style="width:105px;" /></label>
+          <div style="display:grid; gap:11px; max-width:820px;">
+            <div class="tuning-grid">
+              <div class="tuning-field">
+                <label for="ltDarkAlpha">Dark Glass Opacity (0.42–0.92)</label>
+                <input type="number" step="0.02" min="0.42" max="0.92" id="ltDarkAlpha" value="0.62" />
+              </div>
+              <div class="tuning-field">
+                <label for="ltLightAlpha">Light Glass Opacity (0.42–0.92)</label>
+                <input type="number" step="0.02" min="0.42" max="0.92" id="ltLightAlpha" value="0.56" />
+              </div>
+              <div class="tuning-field">
+                <label for="ltDialogBlur">Popup Blur Radius (px)</label>
+                <input type="number" step="5" min="20" max="160" id="ltDialogBlur" value="125" />
+              </div>
+              <div class="tuning-field">
+                <label for="ltSheetBlur">Sheet Backdrop Blur (dp)</label>
+                <input type="number" step="2" min="6" max="40" id="ltSheetBlur" value="26" />
+              </div>
+              <div class="tuning-field">
+                <label for="ltCallTimeout">Call Connect Timeout (ms)</label>
+                <input type="number" step="1000" min="10000" max="60000" id="ltCallTimeout" value="28000" />
+              </div>
+              <div class="tuning-field">
+                <label for="ltOpusBitrate">Opus Voice Bitrate (bps)</label>
+                <input type="number" step="4000" min="12000" max="64000" id="ltOpusBitrate" value="48000" />
+              </div>
             </div>
             <textarea id="ltIceServersJson" placeholder='Optional dynamic ICE/TURN JSON array override (leave blank to use built-in Metered India+Global TURN)'></textarea>
             <div class="controls">
@@ -626,15 +729,19 @@
       <div class="tab-pane" id="tab-tickets">
         <section class="glass panel">
           <div class="panel-head">
-            <h2 class="panel-title">User Support Tickets &amp; Appeals (<span class="mono">support_tickets</span>)</h2>
-            <button class="btn btn-sm" onclick="window.__loadTickets && window.__loadTickets()">↻ Reload</button>
+            <div>
+              <h2 class="panel-title">User Support Tickets &amp; Appeals (<span class="mono">support_tickets</span>)</h2>
+              <div class="sub" style="margin-top:2px;">Click any ticket row to expand full message, device info &amp; actions.</div>
+            </div>
+            <div class="controls">
+              <input type="search" id="ticketSearch" placeholder="Search user or message..." style="min-width:170px;" />
+              <button class="pill active" type="button" data-tfilter="all">All</button>
+              <button class="pill" type="button" data-tfilter="open">Open</button>
+              <button class="pill" type="button" data-tfilter="resolved">Resolved</button>
+              <button class="btn btn-sm" onclick="window.__loadTickets && window.__loadTickets()">↻ Reload</button>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>User</th><th>Category</th><th>Message</th><th>Device / Ver</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="ticketsTbody"><tr><td colspan="6" class="sub">Sign in to view user support tickets.</td></tr></tbody>
-            </table>
-          </div>
+          <div id="ticketsList" class="ticket-list"><div class="sub">Sign in to view user support tickets.</div></div>
         </section>
       </div>
 
@@ -657,7 +764,7 @@
         <section class="glass panel" style="max-width:680px;">
           <div class="panel-head"><h2 class="panel-title">Firebase Auth &amp; Admin Lock</h2></div>
           <div class="notice">
-            Add <strong class="mono">raunakpratap.github.io</strong> in <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.
+            Add <strong class="mono">raunakpratap.github.io</strong> and <strong class="mono">mychat-fdd41.web.app</strong> in <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.
             Restrict Firestore &amp; RTDB Security Rules to your Admin Google Email/UID so no one else can read or delete data.
           </div>
           <div class="controls" style="margin-bottom:12px;">
@@ -1096,12 +1203,39 @@
         : "No BT/SCO routing errors reported.";
       if ($("hLastCallDiag")) {
         const d = h.lastCallDiag;
-        if (d && d.step) {
+        const maxAgeMs = 30 * 60 * 1000;
+        const isFresh = d && d.step && (!d.ts || (Date.now() - Number(d.ts)) <= maxAgeMs);
+        if (isFresh) {
           const ago = d.ts ? Math.max(0, Math.round((Date.now() - Number(d.ts)) / 1000)) + "s ago" : "";
           $("hLastCallDiag").textContent = `[${d.role || "?"}] ${d.step}${d.detail ? " • " + d.detail : ""}${ago ? " (" + ago + ")" : ""}`;
+        } else {
+          $("hLastCallDiag").textContent = "No recent call diagnostic (auto-expires after 30m).";
+        }
+      }
+      if ($("hLastCrashWrap")) {
+        const c = h.lastCrash;
+        if (c && c.stack) {
+          const ago = c.ts ? Math.max(0, Math.round((Date.now() - Number(c.ts)) / 1000)) + "s ago" : "";
+          $("hLastCrashWrap").innerHTML = `<details class="ticket-card" style="padding:8px 10px;border-radius:10px;background:rgba(255,70,85,0.10);border:1px solid rgba(255,70,85,0.28);"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--red);">Last Crash: ${escapeHtml(c.model || "Device")} • ${escapeHtml(c.version || "")} ${ago ? "(" + ago + ")" : ""}</summary><pre class="mono" style="margin-top:8px;white-space:pre-wrap;font-size:10.5px;max-height:200px;overflow:auto;color:#ffd3d8;">${escapeHtml(c.android || "")}\n${escapeHtml(c.stack)}</pre></details>`;
+        } else {
+          $("hLastCrashWrap").innerHTML = "";
         }
       }
     }
+
+    $("btnClearDiag")?.addEventListener("click", async () => {
+      try {
+        await Promise.all([
+          remove(ref(rtdb, "admin_metrics/health/lastCallDiag")),
+          remove(ref(rtdb, "admin_metrics/health/lastCallerDiag")),
+          remove(ref(rtdb, "admin_metrics/health/lastCalleeDiag")),
+          remove(ref(rtdb, "admin_metrics/health/lastCrash"))
+        ]);
+        toast("Diagnostics & last crash cleared from RTDB.");
+      } catch (e) {
+        toast("Clear failed: " + (e?.message || e));
+      }
+    });
 
     function applyAdminConfigSnap(cfg) {
       const throttle = !!cfg.throttleMedia;
@@ -1381,33 +1515,74 @@
     });
 
     let __ticketsUnsub = null;
+    let __allTickets = [];
+    let __ticketFilter = "all";
+    function renderFilteredTickets() {
+      const q = ($("ticketSearch")?.value || "").trim().toLowerCase();
+      const filtered = __allTickets.filter((t) => {
+        if (__ticketFilter === "open" && t.status === "RESOLVED") return false;
+        if (__ticketFilter === "resolved" && t.status !== "RESOLVED") return false;
+        if (!q) return true;
+        return [t.userName, t.uniqueId, t.category, t.message, t.deviceModel].some((v) =>
+          String(v || "").toLowerCase().includes(q)
+        );
+      });
+      $("ticketsList").innerHTML = filtered.length ? filtered.map((t) => {
+        const msg = String(t.message || "");
+        const preview = msg.length > 72 ? msg.slice(0, 72) + "…" : msg;
+        const dt = t.createdAtMs ? new Date(Number(t.createdAtMs)).toLocaleString() : "";
+        return `
+        <details class="ticket-card">
+          <summary>
+            <div>
+              <strong>${escapeHtml(t.userName || t.uniqueId || "User")}</strong>
+              <div class="mono sub">${escapeHtml(t.uniqueId || "")}${dt ? " • " + escapeHtml(dt) : ""}</div>
+            </div>
+            <span class="tag tag-warn">${escapeHtml(t.category || "HELP")}</span>
+            <div class="ticket-preview">${escapeHtml(preview)}</div>
+            ${t.status === "RESOLVED" ? '<span class="tag tag-ok">Resolved</span>' : '<span class="tag tag-ban">Open</span>'}
+            <span class="ticket-chev">▾</span>
+          </summary>
+          <div class="ticket-body">
+            <div class="ticket-msg">${escapeHtml(msg)}</div>
+            ${t.adminReply ? `<div class="sub" style="color:var(--green);font-weight:700;">Reply: ${escapeHtml(t.adminReply)}</div>` : ""}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div class="sub">${escapeHtml(t.deviceModel || "Unknown device")} • <span class="mono">${escapeHtml(t.appVersion || "")}</span></div>
+              <div class="actions-cell">
+                ${t.status !== "RESOLVED" ? `<button class="btn btn-primary btn-sm" onclick="window.__replyResolveTicket('${escapeHtml(t.id)}', '${escapeHtml(t.uniqueId || "")}')">Reply &amp; Resolve</button><button class="btn btn-sm" onclick="window.__resolveTicket('${escapeHtml(t.id)}')">Mark Resolved</button>` : ""}
+                <button class="btn btn-danger btn-sm" onclick="window.__deleteTicket('${escapeHtml(t.id)}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        </details>`;
+      }).join("") : `<div class="sub">No matching support tickets.</div>`;
+    }
+    document.querySelectorAll("[data-tfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tfilter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        __ticketFilter = btn.dataset.tfilter || "all";
+        renderFilteredTickets();
+      });
+    });
+    $("ticketSearch")?.addEventListener("input", renderFilteredTickets);
+
     window.__loadTickets = () => {
       if (!auth.currentUser) return;
       if (__ticketsUnsub) return; // Already streaming live via onSnapshot!
       try {
         __ticketsUnsub = onSnapshot(collection(db, "support_tickets"), (snap) => {
-          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          __allTickets = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
             .sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
-          const openCount = list.filter((t) => t.status !== "RESOLVED").length;
+          const openCount = __allTickets.filter((t) => t.status !== "RESOLVED").length;
           $("bdgTickets").textContent = openCount;
-          $("ticketsTbody").innerHTML = list.length ? list.map((t) => `
-            <tr>
-              <td><strong>${escapeHtml(t.userName || t.uniqueId || "User")}</strong><div class="mono sub">${escapeHtml(t.uniqueId || "")}</div></td>
-              <td><span class="tag tag-warn">${escapeHtml(t.category || "HELP")}</span></td>
-              <td style="max-width:260px;">${escapeHtml(t.message || "")}${t.adminReply ? `<div class="sub" style="color:#34d399;margin-top:4px;">Reply: ${escapeHtml(t.adminReply)}</div>` : ""}</td>
-              <td class="sub">${escapeHtml(t.deviceModel || "")}<div class="mono">${escapeHtml(t.appVersion || "")}</div></td>
-              <td>${t.status === "RESOLVED" ? '<span class="tag tag-ok">Resolved</span>' : '<span class="tag tag-ban">Open</span>'}</td>
-              <td><div class="actions-cell">
-                ${t.status !== "RESOLVED" ? `<button class="btn btn-primary btn-sm" onclick="window.__replyResolveTicket('${escapeHtml(t.id)}', '${escapeHtml(t.uniqueId || "")}')">Reply</button><button class="btn btn-sm" onclick="window.__resolveTicket('${escapeHtml(t.id)}')">Resolve</button>` : ""}
-                <button class="btn btn-danger btn-sm" onclick="window.__deleteTicket('${escapeHtml(t.id)}')">Del</button>
-              </div></td>
-            </tr>`).join("") : `<tr><td colspan="6" class="sub">No support tickets yet. (Live sync active)</td></tr>`;
+          renderFilteredTickets();
         }, (e) => {
-          $("ticketsTbody").innerHTML = `<tr><td colspan="6" class="sub">Error: ${escapeHtml(e.code || e.message)}</td></tr>`;
+          $("ticketsList").innerHTML = `<div class="sub">Error: ${escapeHtml(e.code || e.message)}</div>`;
         });
         unsubs.push(() => { if (__ticketsUnsub) { __ticketsUnsub(); __ticketsUnsub = null; } });
       } catch (e) {
-        $("ticketsTbody").innerHTML = `<tr><td colspan="6" class="sub">Error: ${escapeHtml(e.code || e.message)}</td></tr>`;
+        $("ticketsList").innerHTML = `<div class="sub">Error: ${escapeHtml(e.code || e.message)}</div>`;
       }
     };
     window.__replyResolveTicket = async (id, uniqueId) => {
