@@ -850,17 +850,24 @@
     async function loadFirebaseData() {
       if (!auth.currentUser) return;
       try {
-        const [uSnap, pSnap, cSnap] = await Promise.all([
-          getDocs(collection(db, "users")),
-          getDocs(collection(db, "pending_messages")),
-          getDocs(collection(db, "calls"))
-        ]);
-        allUsers = uSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        pendingDocs = pSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        callDocs = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!window.__fsListenersStarted) {
+          window.__fsListenersStarted = true;
+          unsubs.push(() => { window.__fsListenersStarted = false; });
+          unsubs.push(onSnapshot(collection(db, "users"), (uSnap) => {
+            allUsers = uSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            $("lastRefreshed").textContent = new Date().toLocaleTimeString();
+            renderUsersAndOverview();
+          }, (e) => toast("Users sync error: " + (e.code || e.message))));
+          unsubs.push(onSnapshot(collection(db, "pending_messages"), (pSnap) => {
+            pendingDocs = pSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderRelayTables();
+          }));
+          unsubs.push(onSnapshot(collection(db, "calls"), (cSnap) => {
+            callDocs = cSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderRelayTables();
+          }));
+        }
         if (window.__loadTickets) window.__loadTickets();
-        $("lastRefreshed").textContent = new Date().toLocaleTimeString();
-        renderUsersAndOverview(); renderRelayTables();
         if (!window.__rtdbListenersStarted) {
           window.__rtdbListenersStarted = true;
           unsubs.push(() => { window.__rtdbListenersStarted = false; });
