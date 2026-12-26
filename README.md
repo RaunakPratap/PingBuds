@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Cost-Free%20%26%20No%20SIM-a855f7?style=for-the-badge" alt="Free & No SIM" />
 </p>
 
-> **Latest Release (`v1.1.45`):** [Download PingBuds v1.1.45 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.45/PingBuds-v1.1.45.apk)  
+> **Latest Release (`v1.1.46`):** [Download PingBuds v1.1.46 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.46/PingBuds-v1.1.46.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
 
