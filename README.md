@@ -1,8 +1,8 @@
-# PingBuds — Bluetooth Walkie-Talkie, No-SIM HD Call & Private Chat (by Raunak Pratap)
+# PingBuds — Bluetooth Walkie-Talkie, No-SIM HD Call & Private E2EE Chat (by Raunak Pratap)
 
 <p align="center">
-  <strong>Two-Way Bluetooth Walkie-Talkie • No-SIM WebRTC HD Voice Calling • Private Local-First Chat</strong><br />
-  Translucent Radius Glass UI • Bilingual (<strong>English</strong> &amp; <strong>शुद्ध हिंदी</strong>) • Android 7.0 – 15
+  <strong>Two-Way Bluetooth Walkie-Talkie • Unlimited No-SIM WebRTC HD Voice Calling • Zero-Knowledge E2EE Local-First Chat</strong><br />
+  Gleaming Cut Crystal-Ice Glass UI • Tinted Classic Fast Mode • Bilingual (<strong>English</strong> &amp; <strong>शुद्ध हिंदी</strong>) • Android 7.0 – 16
 </p>
 
 <p align="center">
@@ -12,26 +12,25 @@
   <a href="https://github.com/RaunakPratap/PingBuds/releases">
     <img src="https://img.shields.io/github/downloads/RaunakPratap/PingBuds/total?style=for-the-badge&color=10b981&label=Downloads" alt="Total Downloads" />
   </a>
-  <img src="https://img.shields.io/badge/Android-7.0%2B%20to%2015-38bdf8?style=for-the-badge&logo=android&logoColor=white" alt="Android 7+" />
-  <img src="https://img.shields.io/badge/Cost-Free%20%26%20No%20SIM-a855f7?style=for-the-badge" alt="Free & No SIM" />
+  <img src="https://img.shields.io/badge/Android-7.0%2B%20to%2016-38bdf8?style=for-the-badge&logo=android&logoColor=white" alt="Android 7+" />
+  <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.46`):** [Download PingBuds v1.1.46 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.46/PingBuds-v1.1.46.apk)  
+> **Latest Release (`v1.1.51`, `versionCode=53`):** [Download PingBuds v1.1.51 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.51/PingBuds-v1.1.51.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
 
 ---
 
-## What's New in v1.1.45
+## What's New in v1.1.51
 
-- **Colorful Prismatic Crystal Glass (Zero Black/White Slabs):** Deep cyan-violet-emerald translucent glass with diagonal colorful reflection rays, shiny iridescent prism edges (`1.6dp` + `0.75dp` double bevel), and real strong backdrop blur behind cards & sheets.
-- **In-Chat Instagram Reels & YouTube/Shorts Inline Player:** Send any Reel or YouTube/Shorts URL — plays directly inside an in-app embed player right from chat!
-- **Clickable Websites & Phone Numbers:** Website links open straight to browser; tapping a registered `+91` / 10-digit phone number opens a **direct 1-to-1 PingBuds chat** (or Dial/Invite if not yet registered).
-- **Labeled Chat Action Bar + Copy Toast:** Clear bilingual titles under every top selection icon (`Reply / Copy / Forward / Edit / Delete`).
-- **Deep WebRTC Calling Fix & Direct Audio Toggle:** `collect` signaling safety, immediate ICE flow, India + Global TURN, live diagnostics, timeout watchdog, and direct **1-tap Speaker ↔ Receiver** (no popup, no earpiece logo).
-- **Live OTA Tuning (No APK Update Needed):** Admin Panel controls glass opacity, backdrop blur, call timeouts, Opus bitrate & dynamic ICE/TURN servers live via `app_config/live_tuning`.
-- **High-Speed 6-Stream In-App Updater & Compressed APK:** Parallel range downloads with live `MB/s` speed, Cancel & Browser fallback.
-- **Chat Lock PIN Recovery & Fingerprint Unlock:** Always-visible Forgot PIN, Device Lock Reset, Change/Remove PIN & optional Fingerprint unlock.
+- **Full Zero-Knowledge E2EE Chat (`ECDH P-256 + HKDF-SHA256 + AES-256-GCM`):** Private keys stay encrypted in Android Keystore (`SecurePrefsStore`) on your phone; messages are encrypted before hitting RTDB/Firestore and FCM push previews hide plaintext (`🔒 New encrypted message`). Backward-compatible with older messages.
+- **Instant Call Connected UI:** Clean `"Connecting..."` until ringing; the instant a call is answered it switches cleanly to `"Connected"` (no `"Establishing connection..."` or debug ICE pills on screen) with parallel fast WebRTC audio setup.
+- **System Share Target (`ACTION_SEND`) + Rich Thumbnail Previews:** PingBuds now appears in the Share menu of **YouTube, Instagram, Facebook, Chrome & Gallery**! Tap any contact to send immediately with a live OpenGraph/YouTube **thumbnail preview card**.
+- **YouTube Error 153 Fix + Instagram Preview & Optional Login/Reels Web:** `youtube-nocookie.com` IFrame origin with proper referrer fixes player config errors; Instagram opens in fast preview with a 1-tap **`Full / Reels`** button (persistent login cookies + `← Back` / `Open Reels` / external app open).
+- **Responsive Shake-to-Delete:** Tuned accelerometer sensitivity (`2.6G → 1.75G`, `1.25G–3.2G` slider, `SENSOR_DELAY_GAME`) so 2 gentle wrist shakes or 1 firm shake triggers smoothly.
+- **Reordered Settings + Collapsible Help & Guide:** Search Bar at top → **My Profile** right below → Language & settings, with **Contact Support & App Guide** grouped inside one collapsible section.
+- **Everything from v1.1.49–v1.1.50:** Dual-channel RTDB `/calls` + Firestore subcollection signaling, unlimited call duration (no 60m WakeLock cap or 2m active GC cut), zero `"Reconnecting..."` flash on hangup, TECNO Android 8.1 crash fix, Responsive Call UI + Local Call Recording (`filesDir/recordings/PingBuds_*.wav`), Direct Notification Reply & Mark as Read, Direct-Arrow Interactive Tutorial, gleaming Crystal-Ice Glass + Tinted Classic theme.
 
 ---
 
@@ -39,43 +38,38 @@
 
 ### 1. Bluetooth Walkie-Talkie (Phone ↔ Earbuds)
 - **Two-Way Zero-Loopback Routing:** Talk from your phone mic to Bluetooth earbuds, or hear earbud mic audio cleanly on phone **Media Speaker** or **Ear Receiver**.
-- **Hold-to-Talk (PTT) & Tap-to-Talk:** Instant push-to-talk dial with live sonar wave rings, optional **Volume-Down PTT**, and **2s Headset/Earbud Long-Press Mode Switch**.
-- **Real-Time DSP Audio Engine:** Echo Guard, Noise Suppression, Auto Gain Control (AGC), high-pass filter, independent mic/speaker boost, BT SCO auto-connect, Quick Settings Tile, and WAV session recording.
+- **Hold-to-Talk (PTT) & Tap-to-Talk:** Instant push-to-talk dial, optional **Volume-Down PTT**, and **2s Headset/Earbud Long-Press Mode Switch**.
+- **Real-Time DSP Audio Engine:** Echo Guard, Noise Suppression, Auto Gain Control (AGC), high-pass filter, independent mic/speaker boost, Quick Settings Tile, and local WAV recording.
 
-### 2. No-SIM Internet HD Voice Calling (WebRTC)
+### 2. Unlimited No-SIM Internet HD Voice Calling (WebRTC)
 - **1-to-1 Worldwide HD Calling:** Call using a PingBuds ID, `@username`, or QR code over Wi-Fi / 4G / 5G — **no SIM card or balance required**.
-- **48 kbps Opus HD + Data Saver:** Toggle HD Audio (`48 kbps`) or Data Saver (`24 kbps`), with in-band FEC, Metered India TURN relay, and automatic ICE restart on network switching.
-- **Smart Incoming Call Screen:** Lock-screen full-screen caller UI, single-ringtone guard (zero double ring), custom ringtone & vibration, **Silence** button, **Quick Reply** presets, **Echo Cancellation (AEC)**, and **Earbuds Auto-Answer**.
-- **In-Call Controls:** Mute, Hold/Resume, Audio Route Picker (Earpiece / Speaker / Earbuds), live RTT quality pill (`HD • Good / Fair / Weak`), and jump straight to Chat.
+- **Unlimited Duration:** Explicit unlimited `PARTIAL_WAKE_LOCK` + `PROXIMITY_SCREEN_OFF_WAKE_LOCK` while on a call (released immediately on hangup), plus `24h` orphan guard so active calls never auto-cut.
+- **Fast Handshake & Instant Hangup:** Parallel audio/WebRTC setup on accept, dual-channel RTDB `/calls` + Firestore signaling, and `<30ms` `"ended"` signal before teardown so peers never see `"Reconnecting..."` flashes.
+- **Responsive Call UI + Local Recording:** Adaptive `BoxWithConstraints` 2-row layout for small/large screens, live RTT badge, Mute, Hold/Resume, Buds/Speaker/Receiver toggle, and **local Call Record button** (`filesDir/recordings/PingBuds_*.wav`).
 
-### 3. Private Local-First 1-to-1 Chat
-- **Rich Messaging:** Text, voice notes (**1x / 1.5x / 2x playback speed**), photos, videos (live `%` upload progress, Cancel & looping Video Preview), **In-Chat Search**, **Swipe-to-Reply**, **Edit**, **Delete for Me / Everyone**, **Copy**, **Forward**, **Multi-Select**, and **Custom Emoji Reactions**.
-- **Privacy & Security Shield:**
-  - **Chat Lock PIN** with **Security Question recovery**, **Forgot/Reset via Phone Lock**, **Change/Remove PIN**, and **Fingerprint Unlock**.
-  - **App Lock** (device PIN / fingerprint), **Block Screenshots (`FLAG_SECURE`)**, **Blur Messages Privacy Shield**, **Hide Notification Previews**, **Shake-to-Delete**, **Pin / Mute / Archive Chats**, and **Blocked Users**.
-  - Zero-leftover RTDB-first relay keeps chat history strictly on your device.
-- **Smart P2P Media:** Large videos (`>520 KB`, up to `25 MB`) queue cleanly over direct WebRTC call DataChannel — zero paid cloud storage needed.
+### 3. Private E2EE Local-First 1-to-1 Chat
+- **Zero-Knowledge E2EE:** Per-device `ECDH P-256` keypair + `HKDF-SHA256` + `AES-256-GCM` encrypts chat payloads before relay; server auto-deletes messages immediately after delivery.
+- **Rich Sharing & Inline Players:** Direct Android Share Sheet target, hero thumbnail previews (YouTube/Instagram/Facebook/web), fixed in-app YouTube player, Instagram preview + optional Web/Reels login, clickable phone numbers & websites.
+- **Full Messaging & Notification Actions:** Voice notes (**1x / 1.5x / 2x**), photos/videos, **In-Chat Search**, **Swipe-to-Reply**, **Edit / Delete / Copy / Forward / Reactions**, and **inline Direct Reply + Mark as Read** right from the notification shade.
+- **Privacy & Security Shield:** **Chat Lock PIN** (Forgot PIN, Device Lock Reset, Fingerprint Unlock), **App Lock**, **DP & Last Seen Privacy** (Everyone / Contacts / Except / Only / Nobody), **Screenshot Block (`FLAG_SECURE`)**, **Blur Shield**, **Tuned Shake-to-Delete**, **Delete Chat Media & Data**, and encrypted local device backup (`Documents/PingBuds/`).
 
 ### 4. Dual Themes, Bilingual UI & Admin Controls
-- **Translucent Radius Glass Themes:** Choose **Cyber Glass** or **Classic Fast** (low-RAM friendly), with **Light / Dark / System**, 4 color accents (**Cyan / Violet / Emerald / Coral**), and **Reduced Motion**.
-- **Instant Bilingual Support:** Switch between **English** and **Pure Hindi (शुद्ध हिंदी)** from any tab.
-- **Storage & Update Manager:** Built-in cache cleaner, WAV recordings browser, and fast 6-stream GitHub Releases updater with dynamic invite links.
-- **Admin Control Center (Zero-Server):** Cloud-synced `audit_logs` (auto-capped 60), live inline SVG analytics charts, paginated Users Manager (25/page), In-Panel Update Manifest & Changelog broadcast, Full Config Backup/Restore JSON, Light/Cyber/Midnight/Emerald themes, and one-tap **Deep Clean Firebase Storage**.
+- **Gleaming Cut Crystal-Ice Glass & Tinted Classic Fast Mode:** Light / Dark / System, 4 color accents (**Cyan / Violet / Emerald / Coral**), Reduced Motion, Direct-Arrow Interactive Tutorial.
+- **Instant Bilingual Support:** **English** and **Pure Hindi (शुद्ध हिंदी)** everywhere.
+- **Zero-Server Admin Control Center:** Live SVG analytics, pill toggle switches, 2-column Live OTA Glass/Call Tuning, searchable/filterable expandable Support Tickets, Temporary Diagnostics with Clear button & Last Crash viewer, and 1-tap Firebase Storage cleanup.
 
 ---
 
 ## Tech Stack
 - **Android:** Kotlin, Jetpack Compose, Material 3, Room SQLite, Coroutines & StateFlow, Foreground Services, Quick Settings Tile
-- **Calling & Realtime:** Stream WebRTC Android SDK (`Opus 48kHz`, ICE/STUN/TURN), Firebase Realtime Database, Cloud Firestore, FCM v1 High-Priority Data Push, Firebase Remote Config
-- **Security & Utility:** AES-GCM message envelope, SHA-256 salted Chat Lock PIN & recovery hash, Android Keyguard device auth, ZXing QR generation & scanning
+- **Calling & Realtime:** Stream WebRTC Android SDK (`Opus 48kHz`, ICE/STUN/TURN), Firebase Realtime Database, Cloud Firestore, FCM v1 Push, Firebase Remote Config
+- **Security:** `ECDH P-256 + HKDF-SHA256 + AES-256-GCM` E2EE, Android Keystore `SecurePrefsStore`, salted SHA-256 Chat Lock PIN, Keyguard auth, ZXing QR
+- **Future Zero-Key Relay:** Ready-to-deploy free Cloudflare Worker scaffold in `cloudflare-push-worker/`
 
 ---
 
 ## Links
-- **Download Page:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
+- **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
 - **All Releases:** [https://github.com/RaunakPratap/PingBuds/releases](https://github.com/RaunakPratap/PingBuds/releases)
+- **Admin Panel (Firebase Hosting):** [https://mychat-fdd41.web.app/admin/](https://mychat-fdd41.web.app/admin/)
 - **Creator:** **Raunak Pratap**
-
----
-
-**Keywords:** PingBuds, PingBuds APK, PingBuds v1.1.42, PingBuds Raunak Pratap, Bluetooth Walkie Talkie App Android, Earbuds Walkie Talkie, No SIM Calling App India, Free Internet HD Voice Call, WebRTC Voice Calling Android, Private Local Chat App, Chat Lock Fingerprint Android, Liquid Glass Android UI, Hindi Calling App.
