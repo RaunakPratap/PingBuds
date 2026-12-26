@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PingBuds v1.1.52 — Official Promo Reel</title>
+  <title>PingBuds v1.1.53 — Official Promo Reel</title>
   <meta name="description" content="PingBuds promo reel — Bina SIM ke HD Call, Bluetooth Earbuds Walkie-Talkie aur Private Chat. 100% Free, Zero Ads." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -146,6 +146,11 @@
       font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.9px;
       text-transform: uppercase; opacity: 0.9;
     }
+    .shot-preview {
+      width: 112px; height: 196px; object-fit: cover; border-radius: 16px;
+      border: 1.5px solid rgba(125,211,252,0.62);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.48), 0 0 24px rgba(56,189,248,0.25);
+    }
     .icon-ring {
       width: 82px; height: 82px; border-radius: 50%;
       display: grid; place-items: center; font-size: 40px;
@@ -248,7 +253,12 @@
       body { padding: 8px 8px 14px; }
       .stage { padding: 12px 13px 14px; gap: 10px; border-radius: 24px; }
       .scene { min-height: 255px; padding: 18px 13px 16px; }
-      .icon-ring { width: 72px; height: 72px; font-size: 36px; }
+      .shot-preview {
+      width: 112px; height: 196px; object-fit: cover; border-radius: 16px;
+      border: 1.5px solid rgba(125,211,252,0.62);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.48), 0 0 24px rgba(56,189,248,0.25);
+    }
+    .icon-ring { width: 72px; height: 72px; font-size: 36px; }
       .controls { display: flex; flex-wrap: wrap; }
       .ctl { flex: 1 1 auto; text-align: center; padding: 8px 9px; font-size: 11.5px; }
     }
@@ -271,13 +281,13 @@
       </div>
       <div class="badge-stack">
         <span class="badge">FREE • ZERO ADS</span>
-        <span class="badge ver" id="promoVerBadge">v1.1.52</span>
+        <span class="badge ver" id="promoVerBadge">v1.1.53</span>
       </div>
     </div>
 
     <div class="scene" id="scene"></div>
 
-    <div class="latest-note" id="promoLatestNote">✨ Latest v1.1.52: Private safe chat, instant HD calls, YouTube/Insta share preview aur easy Shake-to-Delete</div>
+    <div class="latest-note" id="promoLatestNote">✨ Latest v1.1.53: Native Hardware-Accelerated Video Player (fixes YouTube black screen with audio &amp; adds Switch Player + Fullscreen) • No Keyboard Autofocus in Settings search bar &amp; Chat input box until tapped • Live Zero-Update In-App Promo Video (always synced from website with real Hindi voiceover) • Real App Screenshots added across Website, README &amp; 9:16 Promo Reel • Auto-pruning keeps GitHub Releases clean (latest 5)</div>
 
     <a class="cta" href="https://raunakpratap.github.io/PingBuds/">⬇ PingBuds Free Download Karein</a>
 
@@ -296,6 +306,7 @@
     const scenes = [
       {
         icon: "⚡",
+        img: "./screenshots/01-chat-home.jpg",
         step: "1 / 6 • Bina SIM ke",
         title: "SIM nahi hai? Koi dikkat nahi!",
         desc: "Sirf internet se seedha HD call karo aur apne Bluetooth earbuds ko walkie-talkie bana lo.",
@@ -304,6 +315,7 @@
       },
       {
         icon: "🎧",
+        img: "./screenshots/03-walkie-talkie.jpg",
         step: "2 / 6 • Walkie-Talkie",
         title: "Ek Phone + Sirf Bluetooth Buds = Baat!",
         desc: "Ek person ke paas sirf Bluetooth earbuds hon to bhi seedha baat karo — phone se buds aur buds se phone, bilkul walkie-talkie jaisa!",
@@ -312,6 +324,7 @@
       },
       {
         icon: "📞",
+        img: "./screenshots/02-hd-calls.jpg",
         step: "3 / 6 • HD Calling",
         title: "Jitni Marzi Lambi HD Call",
         desc: "Sirf ID ya QR code se duniya me kahin bhi call lagao. Call beech me cut nahi hogi, phone me save bhi karo.",
@@ -320,6 +333,7 @@
       },
       {
         icon: "🔒",
+        img: "./screenshots/04-dark-coral.jpg",
         step: "4 / 6 • Full Safety",
         title: "Aapki Chat, Sirf Aapke Phone Me",
         desc: "Msg bhejne ke turant baad server se hat jata hai. Koi aur nahi padh sakta — sab safe aapke paas!",
@@ -328,6 +342,7 @@
       },
       {
         icon: "📲",
+        img: "./screenshots/05-dark-cyan.jpg",
         step: "5 / 6 • Easy Sharing",
         title: "YouTube & Insta Seedha Bhejo",
         desc: "Reels aur videos direct share karo — upar photo preview aayega aur chat ke andar hi dekh sakte ho!",
@@ -336,6 +351,7 @@
       },
       {
         icon: "⚡",
+        img: "./screenshots/06-chat-settings.jpg",
         step: "6 / 6 • Secret Safety",
         title: "Kisi Ne Phone Chheena? Hilao, Chat Gayab!",
         desc: "Chat karte waqt koi phone chheen le to bas halka shake karo — chat turant saaf! Fingerprint lock, zero ads, bilkul free.",
@@ -409,7 +425,7 @@
       sceneEl.innerHTML = `
         <div class="scene-inner">
           <div class="scene-step">${s.step}</div>
-          <div class="icon-ring">${s.icon}</div>
+          ${s.img ? `<img class="shot-preview" src="${s.img}" alt="${s.title}" />` : `<div class="icon-ring">${s.icon}</div>`}
           <h2>${s.title}</h2>
           <p>${s.desc}</p>
           <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span></div>
