@@ -563,6 +563,30 @@
             <div id="updManifestStatus" class="mono" style="color:var(--green);"></div>
           </div>
         </section>
+        <section class="glass panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Live OTA Glass &amp; Call Tuning (<span class="mono">app_config/live_tuning</span>)</h2>
+            <span class="tag tag-ok">No APK Update Needed</span>
+          </div>
+          <div style="display:grid; gap:9px; max-width:740px;">
+            <div class="controls">
+              <label class="sub">Dark Glass Alpha <input type="number" step="0.02" min="0.18" max="0.90" id="ltDarkAlpha" value="0.46" style="width:90px;" /></label>
+              <label class="sub">Light Glass Alpha <input type="number" step="0.02" min="0.14" max="0.88" id="ltLightAlpha" value="0.28" style="width:90px;" /></label>
+              <label class="sub">Dialog Blur px <input type="number" step="5" min="20" max="160" id="ltDialogBlur" value="105" style="width:85px;" /></label>
+              <label class="sub">Sheet Blur dp <input type="number" step="2" min="6" max="40" id="ltSheetBlur" value="22" style="width:75px;" /></label>
+            </div>
+            <div class="controls">
+              <label class="sub">Call Timeout ms <input type="number" step="1000" min="10000" max="60000" id="ltCallTimeout" value="28000" style="width:110px;" /></label>
+              <label class="sub">Opus Max Bitrate <input type="number" step="4000" min="12000" max="64000" id="ltOpusBitrate" value="48000" style="width:110px;" /></label>
+            </div>
+            <textarea id="ltIceServersJson" placeholder='Optional dynamic ICE/TURN JSON array override (leave blank to use built-in Metered India+Global TURN)'></textarea>
+            <div class="controls">
+              <button class="btn btn-primary" id="saveLiveTuningBtn">Apply Live To All Phones</button>
+              <button class="btn" id="loadLiveTuningBtn">Load Current</button>
+            </div>
+            <div id="liveTuningStatus" class="mono" style="color:var(--green);"></div>
+          </div>
+        </section>
       </div>
 
       <!-- GLOBAL NOTICE -->
@@ -1430,6 +1454,45 @@
     $("copyCliBroadcastBtn").addEventListener("click", () => {
       const msg = ($("updChangelog").value || "New PingBuds update available!").replace(/"/g, "'");
       window.__copyText(`node scripts/publish_release.mjs --no-bump --skip-build -m "${msg}"`);
+    });
+
+    // Live OTA Tuning (app_config/live_tuning — applies immediately on all phones without APK update!)
+    async function loadLiveTuning() {
+      if (!auth.currentUser) return;
+      try {
+        const snap = await getDoc(doc(db, "app_config", "live_tuning"));
+        if (!snap.exists()) return;
+        const d = snap.data() || {};
+        if (d.darkGlassAlpha != null) $("ltDarkAlpha").value = d.darkGlassAlpha;
+        if (d.lightGlassAlpha != null) $("ltLightAlpha").value = d.lightGlassAlpha;
+        if (d.dialogBlurPx != null) $("ltDialogBlur").value = d.dialogBlurPx;
+        if (d.sheetBlurDp != null) $("ltSheetBlur").value = d.sheetBlurDp;
+        if (d.callConnectTimeoutMs != null) $("ltCallTimeout").value = d.callConnectTimeoutMs;
+        if (d.opusMaxBitrate != null) $("ltOpusBitrate").value = d.opusMaxBitrate;
+        $("ltIceServersJson").value = d.iceServersJson || "";
+      } catch (_) {}
+    }
+    $("loadLiveTuningBtn").addEventListener("click", loadLiveTuning);
+    $("saveLiveTuningBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) { toast("Sign in first"); return; }
+      const payload = {
+        darkGlassAlpha: Number($("ltDarkAlpha").value || 0.46),
+        lightGlassAlpha: Number($("ltLightAlpha").value || 0.28),
+        dialogBlurPx: Number($("ltDialogBlur").value || 105),
+        sheetBlurDp: Number($("ltSheetBlur").value || 22),
+        callConnectTimeoutMs: Number($("ltCallTimeout").value || 28000),
+        opusMaxBitrate: Number($("ltOpusBitrate").value || 48000),
+        iceServersJson: ($("ltIceServersJson").value || "").trim(),
+        updatedAtMs: Date.now()
+      };
+      try {
+        await setDoc(doc(db, "app_config", "live_tuning"), payload, { merge: true });
+        $("liveTuningStatus").textContent = "LIVE! Applied to all active PingBuds phones (no APK update needed).";
+        logAudit(`Updated live_tuning (blur=${payload.dialogBlurPx}px, darkA=${payload.darkGlassAlpha}, lightA=${payload.lightGlassAlpha}, bitrate=${payload.opusMaxBitrate})`);
+        toast("Live tuning applied!");
+      } catch (e) {
+        $("liveTuningStatus").textContent = "Error: " + (e.message || e.code);
+      }
     });
 
     // Full Config Backup & Restore JSON
