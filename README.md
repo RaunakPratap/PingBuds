@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.54`, `versionCode=56`):** [Download PingBuds v1.1.54 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.54/PingBuds-v1.1.54.apk)  
+> **Latest Release (`v1.1.55`, `versionCode=57`):** [Download PingBuds v1.1.55 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.55/PingBuds-v1.1.55.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,37 @@
 
 ---
 
-## What's New in v1.1.54
+## What's New in v1.1.55
+
+- **v1.1.55:** YouTube Background Play toggle (BG ON/OFF with notification Stop control) & faster cached Instagram Reels
+- **v1.1.55:** Dotted amber borders on disappearing messages & sleek frosted timer banner
+- **v1.1.55:** Tap any Reply quote to jump straight to the original message with a glowing highlight flash
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch + parallel call cancel dismiss & 1.2s fallback ring
+- **v1.1.55:** Auto-scrolls latest message above keyboard, notification tap opens chat, Clear Call History confirm & restored gleaming glass
+
+- **v1.1.55:** Dotted amber borders on disappearing messages & sleek frosted timer banner
+- **v1.1.55:** Tap any Reply quote to jump straight to the original message with a glowing highlight flash
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring + Clear Call History confirm dialog
+- **v1.1.55:** Auto-scrolls latest message above keyboard, notification tap opens chat, restored gleaming glass & vibrant Walkie toggles
+
+- **v1.1.55:** Tap any Reply quote to jump straight to the original message with a glowing highlight flash
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring so calls disappear immediately on hangup
+- **v1.1.55:** Auto-scrolls latest message above keyboard & notification tap opens exact chat cleanly
+- **v1.1.55:** Clear Call History confirmation dialog, polished Reply bubbles, vibrant Walkie toggles & gleaming crystal-ice glass
+
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring so calls disappear immediately on hangup
+- **v1.1.55:** Auto-scrolls latest message above keyboard & notification tap opens exact chat cleanly
+- **v1.1.55:** Real Control Center message previews with retry-safe exact ID lookup & zero rectangular tap flash
+- **v1.1.55:** Restored gleaming crystal-ice glass quality, vibrant Walkie toggles & removed Live UI Tuning from app/Admin
+
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when receiver's app is closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring so calls connect fast and disappear instantly on hangup
+- **v1.1.55:** Full gleaming crystal-ice glass quality locked cleanly (removed Live UI Tuning from app & Admin Panel)
+- **v1.1.55:** Vibrant active fill colors on Phone↔Buds & Media Speaker/Ear Receiver Walkie-Talkie toggles
+- **v1.1.55:** Real Control Center message previews with retry-safe exact ID lookup & zero rectangular tap flash on chat input
 
 - **v1.1.54:** Control Center notifications now show the real decrypted message when preview is enabled
 - **v1.1.54:** Accurate Online status & Last Seen (no fake online when app is closed or screen is off)
