@@ -16,13 +16,13 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.51`, `versionCode=53`):** [Download PingBuds v1.1.51 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.51/PingBuds-v1.1.51.apk)  
+> **Latest Release (`v1.1.52`, `versionCode=54`):** [Download PingBuds v1.1.52 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.52/PingBuds-v1.1.52.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
 
 ---
 
-## What's New in v1.1.51
+## What's New in v1.1.52
 
 - **Full Zero-Knowledge E2EE Chat (`ECDH P-256 + HKDF-SHA256 + AES-256-GCM`):** Private keys stay encrypted in Android Keystore (`SecurePrefsStore`) on your phone; messages are encrypted before hitting RTDB/Firestore and FCM push previews hide plaintext (`🔒 New encrypted message`). Backward-compatible with older messages.
 - **Instant Call Connected UI:** Clean `"Connecting..."` until ringing; the instant a call is answered it switches cleanly to `"Connected"` (no `"Establishing connection..."` or debug ICE pills on screen) with parallel fast WebRTC audio setup.
