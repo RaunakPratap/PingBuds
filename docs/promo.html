@@ -282,15 +282,12 @@
     <a class="cta" href="https://raunakpratap.github.io/PingBuds/">⬇ PingBuds Free Download Karein</a>
 
     <div class="controls">
-      <button class="ctl" id="prevBtn">←</button>
-      <button class="ctl" id="playBtn">Pause</button>
-      <button class="ctl" id="nextBtn">→</button>
-      <button class="ctl" id="voiceBtn">🔊 Awaaz ON</button>
-      <button class="ctl" id="cleanBtn">🎬 Full Reel</button>
+      <button class="ctl" id="prevBtn" aria-label="Previous">←</button>
+      <button class="ctl" id="playBtn" aria-label="Pause or Play">⏸</button>
+      <button class="ctl" id="nextBtn" aria-label="Next">→</button>
+      <button class="ctl on" id="voiceBtn" aria-label="Toggle Voice">🔊</button>
+      <button class="ctl" id="cleanBtn" aria-label="Fullscreen">⛶</button>
     </div>
-
-    <div class="tip">🔊 "Awaaz ON" dabao → asli insaan jaisi Hindi voice sunai degi! Phir "Full Reel" chala kar 25 sec screen record kar lo.</div>
-    <div class="sub">raunakpratap.github.io/PingBuds</div>
   </div>
 
   <button class="exit-clean" id="exitCleanBtn">✕ Exit</button>
@@ -348,7 +345,7 @@
     ];
 
     const FALLBACK_MS = 5200;
-    let idx = 0, playing = true, voiceOn = false, elapsed = 0, lastTick = Date.now(), curDuration = FALLBACK_MS;
+    let idx = 0, playing = true, voiceOn = true, elapsed = 0, lastTick = Date.now(), curDuration = FALLBACK_MS, audioUnlocked = false;
     const player = new Audio();
     player.preload = "auto";
 
@@ -387,7 +384,9 @@
         setWaveTalking(false);
         curDuration = FALLBACK_MS;
       };
-      player.play().catch(() => {
+      player.play().then(() => {
+        audioUnlocked = true;
+      }).catch(() => {
         setWaveTalking(false);
       });
     }
@@ -428,7 +427,7 @@
 
     playBtn.onclick = () => {
       playing = !playing;
-      playBtn.textContent = playing ? "Pause" : "Play";
+      playBtn.textContent = playing ? "⏸" : "▶";
       if (!playing) stopAudio();
       else { elapsed = 0; playSceneAudio(scenes[idx].audio); }
     };
@@ -436,10 +435,10 @@
     voiceBtn.onclick = () => {
       voiceOn = !voiceOn;
       voiceBtn.classList.toggle("on", voiceOn);
-      voiceBtn.textContent = voiceOn ? "🔊 Awaaz Chal Rahi" : "🔊 Awaaz ON";
+      voiceBtn.textContent = voiceOn ? "🔊" : "🔇";
       if (voiceOn) {
         playing = true;
-        playBtn.textContent = "Pause";
+        playBtn.textContent = "⏸";
         elapsed = 0;
         playSceneAudio(scenes[idx].audio);
       } else {
@@ -447,9 +446,19 @@
       }
     };
 
+    // Silently unlock voice on first touch/click anywhere if browser blocks unmuted autoplay
+    function unlockOnFirstGesture() {
+      if (audioUnlocked || !voiceOn || !playing) return;
+      if (player.paused) {
+        player.play().then(() => { audioUnlocked = true; }).catch(() => {});
+      }
+    }
+    document.addEventListener("pointerdown", unlockOnFirstGesture, { once: true, passive: true });
+    document.addEventListener("click", unlockOnFirstGesture, { once: true, passive: true });
+
     document.getElementById("cleanBtn").onclick = () => {
       stageEl.classList.add("clean-mode");
-      idx = 0; elapsed = 0; playing = true; playBtn.textContent = "Pause";
+      idx = 0; elapsed = 0; playing = true; playBtn.textContent = "⏸";
       renderScene();
       if (document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen().catch(() => {});
