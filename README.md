@@ -19,10 +19,28 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.53`, `versionCode=55`):** [Download PingBuds v1.1.53 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.53/PingBuds-v1.1.53.apk)  
+> **Latest Release (`v1.1.54`, `versionCode=56`):** [Download PingBuds v1.1.54 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.54/PingBuds-v1.1.54.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
+
+---
+
+## Live Promo Video (Hindi Voice)
+
+<p align="center">
+  <a href="https://raunakpratap.github.io/PingBuds/promo.html">
+    <img src="docs/screenshots/03-walkie-talkie.jpg" width="210" alt="Watch PingBuds Promo Video" />
+  </a>
+  <br />
+  <a href="https://raunakpratap.github.io/PingBuds/promo.html">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Live%20Promo%20Video-Hindi%20Voice-ec4899?style=for-the-badge" alt="Watch Live Promo Video" />
+  </a>
+</p>
+
+<p align="center">
+  <em>Always live-synced from <a href="https://raunakpratap.github.io/PingBuds/promo.html">raunakpratap.github.io/PingBuds/promo.html</a> — Bluetooth Walkie-Talkie, Unlimited No-SIM HD Calls, Private Safe Chat &amp; Shake-to-Delete!</em>
+</p>
 
 ---
 
@@ -42,7 +60,13 @@
 
 ---
 
-## What's New in v1.1.53
+## What's New in v1.1.54
+
+- **v1.1.54:** Control Center notifications now show the real decrypted message when preview is enabled
+- **v1.1.54:** Accurate Online status & Last Seen (no fake online when app is closed or screen is off)
+- **v1.1.54:** Clean, simple human-friendly wording across all Settings (no technical jargon)
+- **v1.1.54:** Upgraded live Promo Video with glowing icons, Walkie-Talkie preview & natural Hindi voiceover
+- **v1.1.54:** Admin panel cleaned up with compact user selection checkboxes
 
 - **v1.1.53:** Native Hardware-Accelerated Video Player (fixes YouTube black screen with audio & adds Switch Player + Fullscreen)
 - **v1.1.53:** No Keyboard Autofocus in Settings search bar & Chat input box until tapped
