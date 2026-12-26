@@ -208,22 +208,23 @@
     body.theme-light .flag-row { background: rgba(255,255,255,0.68); border-color: rgba(15,23,42,0.10); }
     body.theme-light .info-box { background: rgba(2,132,199,0.09); border-color: rgba(2,132,199,0.28); color: #0c4a6e; }
     body.theme-light .notice { background: rgba(217,119,6,0.10); border-color: rgba(217,119,6,0.32); color: #78350f; }
-    input[type="checkbox"] {
+    .flag-row input[type="checkbox"] {
       appearance: none; -webkit-appearance: none; flex-shrink: 0;
       width: 40px; height: 22px; border-radius: 999px; cursor: pointer;
       background: rgba(148,163,184,0.28); border: 1px solid rgba(255,255,255,0.18);
       position: relative; transition: background 0.2s ease, border-color 0.2s ease;
     }
-    input[type="checkbox"]::after {
+    .flag-row input[type="checkbox"]::after {
       content: ""; position: absolute; top: 2px; left: 2px;
       width: 16px; height: 16px; border-radius: 50%; background: #fff;
       box-shadow: 0 1px 4px rgba(0,0,0,0.28); transition: transform 0.2s ease;
     }
-    input[type="checkbox"]:checked {
+    .flag-row input[type="checkbox"]:checked {
       background: linear-gradient(90deg, #10b981, #06b6d4); border-color: transparent;
     }
-    input[type="checkbox"]:checked::after { transform: translateX(18px); }
-    body.theme-light input[type="checkbox"] { background: rgba(15,23,42,0.18); border-color: rgba(15,23,42,0.15); }
+    .flag-row input[type="checkbox"]:checked::after { transform: translateX(18px); }
+    body.theme-light .flag-row input[type="checkbox"] { background: rgba(15,23,42,0.18); border-color: rgba(15,23,42,0.15); }
+    table input[type="checkbox"] { width: 15px; height: 15px; cursor: pointer; accent-color: var(--cyan); }
     .tuning-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     .tuning-field {
       display: grid; gap: 5px; padding: 10px 12px; border-radius: 13px;
