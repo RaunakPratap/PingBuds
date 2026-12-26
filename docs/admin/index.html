@@ -34,6 +34,23 @@
     body.theme-light .chart-card { background: rgba(255,255,255,0.45); border-color: rgba(15,23,42,0.10); }
     .pager { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.10); }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .controls .btn { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .panel-head { flex-wrap: wrap; gap: 8px; }
+    .dl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .dl-kpi {
+      padding: 13px 14px; border-radius: 15px;
+      background: rgba(255,255,255,0.045); border: 1px solid rgba(103,232,249,0.22);
+    }
+    body.theme-light .dl-kpi { background: rgba(255,255,255,0.72); border-color: rgba(14,165,233,0.22); }
+    .dl-kpi .num { font-size: 26px; font-weight: 900; line-height: 1.15; margin-top: 4px; }
+    .rel-card {
+      display: grid; gap: 8px; padding: 12px 13px; border-radius: 14px; margin-bottom: 10px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.10);
+    }
+    body.theme-light .rel-card { background: rgba(255,255,255,0.68); border-color: rgba(15,23,42,0.10); }
+    .rel-card .rel-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .input-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 9px; }
+    .input-grid-2 input { width: 100% !important; }
     .btn { transition: transform 0.14s ease, background 0.14s ease; }
     .btn:active { transform: scale(0.97); }
     * { box-sizing: border-box; }
@@ -463,7 +480,30 @@
       <!-- RELEASES -->
       <div class="tab-pane" id="tab-releases">
         <section class="glass panel">
-          <div class="panel-head"><h2 class="panel-title">GitHub Releases &amp; Downloads</h2><a class="btn btn-sm" href="https://github.com/RaunakPratap/PingBuds/releases" target="_blank" rel="noopener">All Releases ↗</a></div>
+          <div class="panel-head">
+            <h2 class="panel-title">User Downloads &amp; Releases</h2>
+            <a class="btn btn-sm" href="https://github.com/RaunakPratap/PingBuds/releases" target="_blank" rel="noopener">All Releases ↗</a>
+          </div>
+          <div class="dl-kpis">
+            <div class="dl-kpi">
+              <div class="kpi-label">Active App Users (Exact)</div>
+              <div class="num" id="dlTabUsers" style="color:var(--green)">0</div>
+              <div class="sub">Signed-in phones in Firestore</div>
+            </div>
+            <div class="dl-kpi">
+              <div class="kpi-label">Latest Release Downloads</div>
+              <div class="num" id="dlTabLatest" style="color:var(--cyan)">0</div>
+              <div class="sub" id="dlTabLatestSub">Latest APK</div>
+            </div>
+            <div class="dl-kpi">
+              <div class="kpi-label">Kept Releases Total</div>
+              <div class="num" id="dlTabTotal" style="color:var(--violet)">0</div>
+              <div class="sub">Sum across active GitHub APKs</div>
+            </div>
+          </div>
+          <div class="info-box" style="margin-bottom:14px;">
+            <strong>Note:</strong> Older releases are auto-pruned (latest 5 kept) to stay clean, so GitHub only sums downloads of active releases. For real user reach, check <strong>Active App Users</strong> above.
+          </div>
           <div id="releasesList" class="sub">Loading releases...</div>
         </section>
       </div>
@@ -643,11 +683,11 @@
             <h2 class="panel-title">In-Panel Update Broadcast &amp; Changelog (<span class="mono">app_config/update_manifest</span>)</h2>
             <span class="tag tag-ok">Syncs App Updater</span>
           </div>
-          <div style="display:grid; gap:9px; max-width:720px;">
-            <div class="sub">नए APK का वर्ज़न और डाउनलोड लिंक यहाँ सेव करें ताकि ऐप का अपडेटर उसे पढ़ सके।</div>
-            <div class="controls">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 53)" value="56" style="width:180px;" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.51)" value="1.1.54" style="width:180px;" />
+          <div style="display:grid; gap:10px; max-width:740px;">
+            <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
+            <div class="input-grid-2">
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="56" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.54" />
             </div>
             <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.54.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.54/PingBuds-v1.1.54.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
@@ -986,13 +1026,24 @@
           total += dl; if (dl > maxRel) maxRel = dl;
           return { tag: r.tag_name || "?", dl, sizeMb: asset ? ((asset.size || 0) / 1048576).toFixed(1) + " MB" : "", date: (r.published_at || "").slice(0, 10), url: asset ? asset.browser_download_url : r.html_url };
         });
-        $("kpiDownloads").textContent = total.toLocaleString(); $("bdgDl").textContent = total.toLocaleString();
-        if (rows[0]) $("kpiLatestVer").textContent = "Latest: " + rows[0].tag + " (" + rows[0].sizeMb + ")";
+        $("kpiDownloads").textContent = total.toLocaleString();
+        $("bdgDl").textContent = total.toLocaleString();
+        if ($("dlTabTotal")) $("dlTabTotal").textContent = total.toLocaleString();
+        if ($("dlTabUsers")) $("dlTabUsers").textContent = allUsers.length.toLocaleString();
+        if (rows[0]) {
+          $("kpiLatestVer").textContent = "Latest: " + rows[0].tag + " (" + rows[0].sizeMb + ")";
+          if ($("dlTabLatest")) $("dlTabLatest").textContent = rows[0].dl.toLocaleString();
+          if ($("dlTabLatestSub")) $("dlTabLatestSub").textContent = rows[0].tag + " • " + rows[0].sizeMb + " • " + rows[0].date;
+        }
         const html = (list) => list.map((r) => `
-          <div class="rel-row">
+          <div class="rel-card">
             <div class="rel-meta">
-              <span><strong>${escapeHtml(r.tag)}</strong> <span class="sub">${escapeHtml(r.date)} ${escapeHtml(r.sizeMb)}</span></span>
-              <span><strong style="color:var(--cyan)">${r.dl.toLocaleString()}</strong> <button class="btn btn-sm" style="margin-left:5px;" onclick="window.__copyText('${escapeHtml(r.url)}')">Link</button></span>
+              <span><strong style="font-size:15px;">${escapeHtml(r.tag)}</strong> <span class="sub" style="margin-left:6px;">${escapeHtml(r.date)} • ${escapeHtml(r.sizeMb)}</span></span>
+              <span class="controls">
+                <strong style="color:var(--cyan);font-size:14px;">${r.dl.toLocaleString()} downloads</strong>
+                <a class="btn btn-sm btn-primary" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">APK</a>
+                <button class="btn btn-sm" onclick="window.__copyText('${escapeHtml(r.url)}')">Copy Link</button>
+              </span>
             </div>
             <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(3, Math.round((r.dl / maxRel) * 100))}%"></div></div>
           </div>`).join("");
@@ -1023,6 +1074,7 @@
       const fcm = allUsers.filter((u) => !!u.fcmToken).length;
       $("kpiOnline").textContent = onlineIds.length; $("bdgOnline").textContent = onlineIds.length;
       $("kpiUsers").textContent = allUsers.length; $("bdgUsers").textContent = allUsers.length;
+      if ($("dlTabUsers")) $("dlTabUsers").textContent = allUsers.length.toLocaleString();
       $("kpiBannedSub").textContent = "Banned: " + banned + " • FCM: " + fcm;
 
       $("livePresenceList").innerHTML = onlineIds.length
