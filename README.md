@@ -13,12 +13,16 @@
     <img src="https://img.shields.io/github/downloads/RaunakPratap/PingBuds/total?style=for-the-badge&color=10b981&label=Downloads" alt="Total Downloads" />
   </a>
   <img src="https://img.shields.io/badge/Android-7.0%2B%20to%2016-38bdf8?style=for-the-badge&logo=android&logoColor=white" alt="Android 7+" />
+  <a href="https://raunakpratap.github.io/PingBuds/promo.html">
+    <img src="https://img.shields.io/badge/Live%20Promo-9%3A16%20Showcase-ec4899?style=for-the-badge" alt="Live Promo Showcase" />
+  </a>
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
 > **Latest Release (`v1.1.52`, `versionCode=54`):** [Download PingBuds v1.1.52 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.52/PingBuds-v1.1.52.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
-> **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
+> **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
+> **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
 
 ---
 
@@ -70,6 +74,8 @@
 
 ## Links
 - **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
+- **Live 9:16 Animated Promo Showcase:** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
+- **Promotion Kit (Captions &amp; Strategy):** [docs/PROMOTION_KIT.md](https://github.com/RaunakPratap/PingBuds/blob/main/docs/PROMOTION_KIT.md)
 - **All Releases:** [https://github.com/RaunakPratap/PingBuds/releases](https://github.com/RaunakPratap/PingBuds/releases)
 - **Admin Panel (Firebase Hosting):** [https://mychat-fdd41.web.app/admin/](https://mychat-fdd41.web.app/admin/)
 - **Creator:** **Raunak Pratap**
