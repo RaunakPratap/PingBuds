@@ -16,22 +16,22 @@
   <img src="https://img.shields.io/badge/Cost-Free%20%26%20No%20SIM-a855f7?style=for-the-badge" alt="Free & No SIM" />
 </p>
 
-> **Latest Release (`v1.1.42`):** [Download PingBuds v1.1.42 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.42/PingBuds-v1.1.42.apk)  
+> **Latest Release (`v1.1.45`):** [Download PingBuds v1.1.45 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.45/PingBuds-v1.1.45.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)
 
 ---
 
-## What's New in v1.1.42
+## What's New in v1.1.45
 
-- **Instant Incoming Call Pickup (Race-Condition Fixed):** Eliminated pickup drop bugs so accepting calls from lock screen or notification connects smoothly every time, with offer-wait replication, cache-miss safety, and clear error feedback.
-- **Live Call Quality Badge & Route Picker:** Real-time WebRTC RTT quality indicator (`HD • Good / Fair / Weak`), unified **Audio Route Picker** (Earpiece / Speaker / Bluetooth Earbuds), and visible **Silence** & **Quick Reply** actions on incoming calls.
-- **High-Speed 6-Stream In-App Updater:** Parallel HTTP Range downloads saturate 5G bandwidth with live `MB/s` speed, Cancel control, and one-tap **Browser Download** fallback — plus **compressed native WebRTC libs** for a dramatically smaller APK!
-- **Complete Chat Lock PIN Management:** Always-visible **Forgot PIN?**, **Change PIN**, **Remove PIN**, **Device Lock Reset** (even if no security question was set earlier), and optional **Fingerprint Unlock** for locked chats.
-- **Translucent Radius Glass UI:** Replaced heavy opaque frosted cards with crisp, clear translucent rounded glass, delicate `1dp` specular rims, and light refractive backdrop blur behind open cards & dialogs.
-- **In-Chat Message Search & Voice Speed:** Live search bar inside any chat thread plus **1x / 1.5x / 2x** voice note playback speed pill.
-- **Unified Settings Search & Storage Manager:** Search any setting instantly (`PIN`, `Echo`, `Theme`, `Update`), check live cache/update APK MB usage, and free space in one tap.
-- **All Preferences Properly Wired:** `callHdAudio` (48 kbps HD vs 24 kbps Data Saver), `lastSeenPrivacyMode`, `dpPrivacyMode`, `walkieBtLongPressSwitch`, `walkiePttHoldMode`, and global disappearing-timer fallback now connect directly to app logic.
+- **Colorful Prismatic Crystal Glass (Zero Black/White Slabs):** Deep cyan-violet-emerald translucent glass with diagonal colorful reflection rays, shiny iridescent prism edges (`1.6dp` + `0.75dp` double bevel), and real strong backdrop blur behind cards & sheets.
+- **In-Chat Instagram Reels & YouTube/Shorts Inline Player:** Send any Reel or YouTube/Shorts URL — plays directly inside an in-app embed player right from chat!
+- **Clickable Websites & Phone Numbers:** Website links open straight to browser; tapping a registered `+91` / 10-digit phone number opens a **direct 1-to-1 PingBuds chat** (or Dial/Invite if not yet registered).
+- **Labeled Chat Action Bar + Copy Toast:** Clear bilingual titles under every top selection icon (`Reply / Copy / Forward / Edit / Delete`).
+- **Deep WebRTC Calling Fix & Direct Audio Toggle:** `collect` signaling safety, immediate ICE flow, India + Global TURN, live diagnostics, timeout watchdog, and direct **1-tap Speaker ↔ Receiver** (no popup, no earpiece logo).
+- **Live OTA Tuning (No APK Update Needed):** Admin Panel controls glass opacity, backdrop blur, call timeouts, Opus bitrate & dynamic ICE/TURN servers live via `app_config/live_tuning`.
+- **High-Speed 6-Stream In-App Updater & Compressed APK:** Parallel range downloads with live `MB/s` speed, Cancel & Browser fallback.
+- **Chat Lock PIN Recovery & Fingerprint Unlock:** Always-visible Forgot PIN, Device Lock Reset, Change/Remove PIN & optional Fingerprint unlock.
 
 ---
 
