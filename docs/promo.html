@@ -3,106 +3,337 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PingBuds Promo Showcase — Bluetooth Walkie-Talkie, No-SIM HD Call &amp; E2EE Chat</title>
+  <title>PingBuds v1.1.52 — Animated 9:16 Promo Reel (No Camera Needed)</title>
+  <meta name="description" content="Zero-camera animated 9:16 promo showcase for PingBuds with built-in AI voiceover — Bluetooth Walkie-Talkie, Unlimited No-SIM HD Call & E2EE Chat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.34), transparent 44%),
-        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.28), transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.28), transparent 48%),
-        #040916;
-      color: #f8fafc; display: grid; place-items: center; padding: 20px;
+      min-height: 100vh;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #030712;
+      color: #f8fafc;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .aurora {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(68px); opacity: 0.45;
+      animation: float 10s ease-in-out infinite alternate;
+    }
+    .o1 { width: 320px; height: 320px; background: #00e5ff; top: -70px; left: -60px; }
+    .o2 { width: 300px; height: 300px; background: #10b981; top: 20%; right: -80px; animation-delay: -3s; }
+    .o3 { width: 340px; height: 340px; background: #ec4899; bottom: -90px; left: 20%; animation-delay: -6s; }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, -22px) scale(1.12); }
     }
     .stage {
-      width: 100%; max-width: 410px; border-radius: 34px; padding: 28px 22px;
-      background: linear-gradient(155deg, rgba(14, 34, 62, 0.76), rgba(7, 16, 36, 0.88));
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 28px 70px rgba(0,0,0,0.6), 0 0 42px rgba(0,229,255,0.22);
-      backdrop-filter: blur(20px); text-align: center;
+      position: relative; z-index: 1;
+      width: 100%; max-width: 400px; aspect-ratio: 9 / 16; min-height: 640px; max-height: 780px;
+      border-radius: 34px; padding: 18px 20px 22px;
+      background: linear-gradient(155deg, rgba(12, 30, 58, 0.80), rgba(5, 13, 28, 0.90));
+      border: 1.5px solid rgba(125, 211, 252, 0.58);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.68), 0 0 46px rgba(0,229,255,0.24);
+      backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; justify-content: space-between; text-align: center;
+      overflow: hidden;
     }
+    .stage.clean-mode {
+      border-radius: 0; max-width: 430px; min-height: 100vh; max-height: 100vh;
+    }
+    .stage.clean-mode .controls, .stage.clean-mode .sub, .stage.clean-mode .tip {
+      display: none !important;
+    }
+    .exit-clean {
+      display: none; position: fixed; top: 12px; right: 12px; z-index: 20;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .stage.clean-mode + .exit-clean { display: block; }
+
+    /* Reels-style progress bars */
+    .bars { display: flex; gap: 5px; margin-bottom: 12px; }
+    .bar { flex: 1; height: 3.5px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; cursor: pointer; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #22d3ee, #34d399, #f472b6); border-radius: 999px; }
+    .bar.done .bar-fill { width: 100%; }
+
+    .top-meta { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.6);
-      color: #6ee7b7; font-size: 11px; font-weight: 800; letter-spacing: 0.7px; margin-bottom: 14px;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(16,185,129,0.22); border: 1px solid rgba(52,211,153,0.62);
+      color: #6ee7b7; font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+    }
+    .badge.ver {
+      background: rgba(56,189,248,0.20); border-color: rgba(125,211,252,0.58); color: #bae6fd;
     }
     h1 {
-      font-size: 40px; font-weight: 900; letter-spacing: -0.5px;
+      font-size: 42px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.05;
       background: linear-gradient(90deg, #22f3ff, #34d399, #ff62cf, #ffd84d);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    .tag { font-size: 13px; color: #bae6fd; font-style: italic; margin-bottom: 22px; }
+    .tag { font-size: 12.5px; color: #bae6fd; font-style: italic; margin-bottom: 8px; opacity: 0.92; }
+
     .scene {
-      min-height: 250px; border-radius: 24px; padding: 24px 16px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(125,211,252,0.28);
+      flex: 1; margin: 10px 0; border-radius: 26px; padding: 24px 16px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(125,211,252,0.30);
       display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      position: relative; overflow: hidden;
     }
-    .scene .icon { font-size: 56px; filter: drop-shadow(0 0 18px rgba(56,189,248,0.55)); }
-    .scene h2 { font-size: 22px; font-weight: 900; color: #fff; }
-    .scene p { font-size: 14px; line-height: 1.55; color: #cbd5e1; max-width: 310px; }
+    .scene-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .icon-ring {
+      width: 96px; height: 96px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 48px;
+      background: radial-gradient(circle, rgba(56,189,248,0.28), rgba(16,185,129,0.12));
+      border: 1.5px solid rgba(125,211,252,0.60);
+      box-shadow: 0 0 36px rgba(56,189,248,0.35);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(56,189,248,0.32); }
+      50% { transform: scale(1.06); box-shadow: 0 0 46px rgba(236,72,153,0.42); }
+    }
+    .scene h2 { font-size: 25px; font-weight: 900; color: #fff; line-height: 1.18; }
+    .scene p { font-size: 14.5px; line-height: 1.5; color: #dbeafe; max-width: 300px; font-weight: 500; }
+    .wave { display: flex; gap: 4px; align-items: center; height: 22px; margin-top: 4px; }
+    .wave span {
+      width: 4px; height: 8px; border-radius: 999px;
+      background: linear-gradient(180deg, #22f3ff, #34d399);
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .wave span:nth-child(3) { animation-delay: 0.30s; }
+    .wave span:nth-child(4) { animation-delay: 0.45s; }
+    .wave span:nth-child(5) { animation-delay: 0.20s; }
+    .wave span:nth-child(6) { animation-delay: 0.35s; }
+    @keyframes eq { from { height: 6px; } to { height: 22px; } }
     .chip {
-      margin-top: 6px; padding: 6px 14px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 800; background: rgba(56,189,248,0.18);
-      border: 1px solid rgba(56,189,248,0.55); color: #7dd3fc;
+      margin-top: 4px; padding: 6px 14px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+      background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.58); color: #7dd3fc;
     }
-    .dots { display: flex; gap: 6px; justify-content: center; margin: 18px 0; }
-    .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.24); cursor: pointer; transition: all 0.25s ease; }
-    .dot.active { width: 26px; background: linear-gradient(90deg, #22d3ee, #34d399); }
+    .latest-note {
+      font-size: 11px; color: #fde68a; background: rgba(250,204,21,0.12);
+      border: 1px solid rgba(250,204,21,0.34); border-radius: 10px;
+      padding: 5px 9px; margin-bottom: 10px; line-height: 1.35;
+    }
     .cta {
       display: block; width: 100%; padding: 13px 16px; border-radius: 16px;
       background: linear-gradient(90deg, #06b6d4, #10b981); color: #04131c;
       font-weight: 900; font-size: 15px; text-decoration: none;
-      box-shadow: 0 10px 26px rgba(16,185,129,0.34);
+      box-shadow: 0 10px 26px rgba(16,185,129,0.36);
     }
-    .sub { margin-top: 10px; font-size: 11.5px; color: #94a3b8; }
-    .controls { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
     .ctl {
       border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
-      color: #e2e8f0; border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #e2e8f0; border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
+    .ctl.on {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6); border-color: transparent; color: #fff;
+    }
+    .sub { margin-top: 8px; font-size: 11px; color: #94a3b8; }
+    .tip { margin-top: 4px; font-size: 10.5px; color: #67e8f9; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="stage">
-    <div class="badge">100% FREE • ZERO ADS • ANDROID</div>
-    <h1>PingBuds</h1>
-    <div class="tag">Made with ♥ Love • Made for ♥ Love</div>
-    <div class="scene" id="scene"></div>
-    <div class="dots" id="dots"></div>
-    <a class="cta" href="https://raunakpratap.github.io/PingBuds/">⬇ Download PingBuds Free</a>
-    <div class="controls">
-      <button class="ctl" id="prevBtn">← Prev</button>
-      <button class="ctl" id="playBtn">Pause</button>
-      <button class="ctl" id="nextBtn">Next →</button>
-    </div>
-    <div class="sub">Screen-record this 9:16 card for instant Reels / Shorts! • raunakpratap.github.io/PingBuds/</div>
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
   </div>
+  <div class="stage" id="stage">
+    <div>
+      <div class="bars" id="bars"></div>
+      <div class="top-meta">
+        <span class="badge">100% FREE • ZERO ADS</span>
+        <span class="badge ver" id="promoVerBadge">v1.1.52</span>
+      </div>
+      <h1>PingBuds</h1>
+      <div class="tag">Made with ♥ Love • Made for ♥ Love</div>
+    </div>
+
+    <div class="scene" id="scene"></div>
+
+    <div>
+      <div class="latest-note" id="promoLatestNote">✨ Latest v1.1.52: Zero-Knowledge E2EE Chat, Instant HD Call Connect, YouTube/Insta Share Previews &amp; Shake-to-Delete</div>
+      <a class="cta" href="https://raunakpratap.github.io/PingBuds/">⬇ Download PingBuds Free</a>
+      <div class="controls">
+        <button class="ctl" id="prevBtn">←</button>
+        <button class="ctl" id="playBtn">Pause</button>
+        <button class="ctl" id="nextBtn">→</button>
+        <button class="ctl" id="voiceBtn">🔇 AI Voice</button>
+        <button class="ctl" id="cleanBtn">🎬 Full Reel</button>
+      </div>
+      <div class="sub">No Camera • No Editing Needed • raunakpratap.github.io/PingBuds/</div>
+      <div class="tip">Tip: Tap "AI Voice" + "Full Reel", phir 25 sec screen record karo = ready Reel/Short!</div>
+    </div>
+  </div>
+  <button class="exit-clean" id="exitCleanBtn">✕ Exit Reel</button>
+
   <script>
     const scenes = [
-      { icon: "⚡", title: "SIM Nahi Hai?", desc: "Phir bhi duniya me kahin bhi HD Voice Call aur normal earbuds se live Walkie-Talkie!", chip: "NO SIM • NO RECHARGE" },
-      { icon: "🎧", title: "Bluetooth Walkie-Talkie", desc: "Phone ↔ Earbuds live 2-way audio with Echo Guard, Noise Suppression & local WAV recording.", chip: "HOLD-TO-TALK • 48kHz DSP" },
-      { icon: "📞", title: "Unlimited HD Calls", desc: "PingBuds ID ya QR se instant WebRTC HD call — zero 60m cutoff & built-in local call recorder.", chip: "UNLIMITED • REC ON PHONE" },
-      { icon: "🔐", title: "Zero-Knowledge E2EE Chat", desc: "ECDH P-256 + AES-256-GCM encryption. Messages auto-delete from server immediately after delivery!", chip: "PRIVATE KEYS ON DEVICE" },
-      { icon: "📲", title: "Direct Share + Previews", desc: "YouTube, Instagram Reels & Facebook links seedha Share karo — hero thumbnail preview ke saath!", chip: "YT • INSTA • FB • GALLERY" },
-      { icon: "🛡️", title: "Shake & Chat Gayab!", desc: "3-dot menu se enable karo — halka phone shake aur chat wiped! Fingerprint Chat Lock + Zero Ads.", chip: "100% LOCAL-FIRST PRIVACY" }
+      {
+        icon: "⚡",
+        title: "SIM Nahi Hai? Koi Baat Nahi!",
+        desc: "Phir bhi duniya me kahin bhi HD Voice Call aur normal earbuds se live Walkie-Talkie!",
+        chip: "NO SIM • NO RECHARGE",
+        voice: "Sim nahi hai? Koi baat nahi! PingBuds se bina sim ke HD call aur earbuds se live walkie-talkie chalao!"
+      },
+      {
+        icon: "🎧",
+        title: "Bluetooth Walkie-Talkie",
+        desc: "Phone ↔ Earbuds live 2-way audio with Echo Guard, Noise Suppression & local WAV recording.",
+        chip: "HOLD-TO-TALK • 48kHz DSP",
+        voice: "Apne normal bluetooth earbuds ko banao real two-way walkie-talkie, echo guard aur recording ke saath."
+      },
+      {
+        icon: "📞",
+        title: "Unlimited HD Calls",
+        desc: "PingBuds ID ya QR se instant WebRTC HD call — zero 60m cutoff & built-in local call recorder.",
+        chip: "UNLIMITED • REC ON PHONE",
+        voice: "PingBuds ID ya QR code se unlimited internet HD voice calls karo, bina kisi time limit ke."
+      },
+      {
+        icon: "🔐",
+        title: "Zero-Knowledge E2EE Chat",
+        desc: "ECDH P-256 + AES-256-GCM encryption. Server se delivery ke turant baad message auto-delete!",
+        chip: "PRIVATE KEYS ON DEVICE",
+        voice: "End-to-end encrypted private chat, jahan saara data sirf aapke phone me safe rehta hai."
+      },
+      {
+        icon: "📲",
+        title: "Direct Share + Previews",
+        desc: "YouTube, Instagram Reels & Facebook links seedha Share karo — hero thumbnail preview ke saath!",
+        chip: "YT • INSTA • FB • GALLERY",
+        voice: "YouTube, Instagram Reels aur Facebook links seedha share karo rich thumbnail previews ke saath."
+      },
+      {
+        icon: "🛡️",
+        title: "Shake & Chat Gayab!",
+        desc: "3-dot menu se enable karo — halka phone shake aur chat wiped! Fingerprint Lock + Zero Ads. Download free!",
+        chip: "DOWNLOAD • raunakpratap.github.io/PingBuds",
+        voice: "Halka phone shake karo aur chat gayab! Bilkul free, bina ads ke. Aaj hi PingBuds download karo!"
+      }
     ];
-    let idx = 0, playing = true;
+
+    const DURATION_MS = 4300;
+    let idx = 0, playing = true, voiceOn = false, elapsed = 0, lastTick = Date.now(), speaking = false;
+    const stageEl = document.getElementById("stage");
     const sceneEl = document.getElementById("scene");
-    const dotsEl = document.getElementById("dots");
-    function render() {
-      const s = scenes[idx];
-      sceneEl.innerHTML = `<div class="icon">${s.icon}</div><h2>${s.title}</h2><p>${s.desc}</p><div class="chip">${s.chip}</div>`;
-      dotsEl.innerHTML = scenes.map((_, i) => `<span class="dot ${i === idx ? "active" : ""}" data-i="${i}"></span>`).join("");
-      dotsEl.querySelectorAll(".dot").forEach(d => d.onclick = () => { idx = Number(d.dataset.i); render(); });
+    const barsEl = document.getElementById("bars");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const playBtn = document.getElementById("playBtn");
+
+    function speakScene(text) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "hi-IN";
+        u.rate = 1.04;
+        u.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const hiVoice = voices.find(v => /hi[-_]IN/i.test(v.lang)) || voices.find(v => /en[-_]IN/i.test(v.lang));
+        if (hiVoice) u.voice = hiVoice;
+        speaking = true;
+        u.onend = () => {
+          speaking = false;
+          if (playing) { elapsed = DURATION_MS; }
+        };
+        u.onerror = () => { speaking = false; };
+        window.speechSynthesis.speak(u);
+      } catch (_) { speaking = false; }
     }
-    document.getElementById("prevBtn").onclick = () => { idx = (idx - 1 + scenes.length) % scenes.length; render(); };
-    document.getElementById("nextBtn").onclick = () => { idx = (idx + 1) % scenes.length; render(); };
-    document.getElementById("playBtn").onclick = (e) => { playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; };
-    setInterval(() => { if (playing) { idx = (idx + 1) % scenes.length; render(); } }, 3800);
-    render();
+
+    function renderBars() {
+      barsEl.innerHTML = scenes.map((_, i) =>
+        `<div class="bar ${i < idx ? "done" : ""}" data-i="${i}"><div class="bar-fill" style="width:${i < idx ? 100 : 0}%"></div></div>`
+      ).join("");
+      barsEl.querySelectorAll(".bar").forEach(b => b.onclick = () => {
+        idx = Number(b.dataset.i); elapsed = 0; renderScene();
+      });
+    }
+
+    function renderScene() {
+      const s = scenes[idx];
+      sceneEl.innerHTML = `
+        <div class="scene-inner">
+          <div class="icon-ring">${s.icon}</div>
+          <h2>${s.title}</h2>
+          <p>${s.desc}</p>
+          <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="chip">${s.chip}</div>
+        </div>`;
+      renderBars();
+      speakScene(s.voice);
+    }
+
+    function next() { idx = (idx + 1) % scenes.length; elapsed = 0; renderScene(); }
+    function prev() { idx = (idx - 1 + scenes.length) % scenes.length; elapsed = 0; renderScene(); }
+
+    document.getElementById("prevBtn").onclick = prev;
+    document.getElementById("nextBtn").onclick = next;
+    playBtn.onclick = () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "Pause" : "Play";
+      if (!playing && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      else if (playing && voiceOn) speakScene(scenes[idx].voice);
+    };
+    voiceBtn.onclick = () => {
+      voiceOn = !voiceOn;
+      voiceBtn.classList.toggle("on", voiceOn);
+      voiceBtn.textContent = voiceOn ? "🔊 AI Voice ON" : "🔇 AI Voice";
+      if (voiceOn) { elapsed = 0; speakScene(scenes[idx].voice); }
+      else if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); speaking = false; }
+    };
+    document.getElementById("cleanBtn").onclick = () => {
+      stageEl.classList.add("clean-mode");
+      idx = 0; elapsed = 0; playing = true; playBtn.textContent = "Pause";
+      renderScene();
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    };
+    document.getElementById("exitCleanBtn").onclick = () => {
+      stageEl.classList.remove("clean-mode");
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    setInterval(() => {
+      const now = Date.now();
+      const dt = now - lastTick;
+      lastTick = now;
+      if (!playing) return;
+      elapsed += dt;
+      const pct = Math.min(100, (elapsed / DURATION_MS) * 100);
+      const fills = barsEl.querySelectorAll(".bar-fill");
+      if (fills[idx]) fills[idx].style.width = pct + "%";
+      if (elapsed >= DURATION_MS && !speaking) {
+        next();
+      }
+    }, 80);
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    renderScene();
   </script>
 </body>
 </html>
