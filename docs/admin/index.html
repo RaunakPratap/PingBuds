@@ -222,23 +222,23 @@
         </div>
       </div>
 
-      <div class="cat-label">Analytics</div>
-      <button class="nav-item active" data-tab="overview" data-label="Overview & Live Pulse"><span>📊 Overview</span><span class="nav-badge" id="bdgOnline">0</span></button>
-      <button class="nav-item" data-tab="releases" data-label="Releases & Downloads"><span>📦 Releases</span><span class="nav-badge" id="bdgDl">—</span></button>
+      <div class="cat-label">Dashboard</div>
+      <button class="nav-item active" data-tab="overview" data-label="Dashboard — Live Overview"><span>📊 Live Dashboard</span><span class="nav-badge" id="bdgOnline">0</span></button>
+      <button class="nav-item" data-tab="releases" data-label="App Releases & Downloads"><span>📦 App Downloads</span><span class="nav-badge" id="bdgDl">—</span></button>
 
-      <div class="cat-label">Users &amp; Data</div>
-      <button class="nav-item" data-tab="users" data-label="Users Manager"><span>👥 Users Manager</span><span class="nav-badge" id="bdgUsers">0</span></button>
-      <button class="nav-item" data-tab="chats" data-label="Queued Chats & Signals"><span>💬 Queued Chats</span><span class="nav-badge" id="bdgQueue">0</span></button>
-      <button class="nav-item" data-tab="relay" data-label="Firestore Relay & Calls"><span>🧹 Relay &amp; Calls</span><span class="nav-badge" id="bdgRelay">0</span></button>
+      <div class="cat-label">Users &amp; Cleanup</div>
+      <button class="nav-item" data-tab="users" data-label="Users — Search, Ban & Notice"><span>👥 Users (Ban/Notice)</span><span class="nav-badge" id="bdgUsers">0</span></button>
+      <button class="nav-item" data-tab="chats" data-label="Pending Messages (Waiting for Offline Users)"><span>💬 Pending Messages</span><span class="nav-badge" id="bdgQueue">0</span></button>
+      <button class="nav-item" data-tab="relay" data-label="Clean Old Firebase Storage"><span>🧹 Storage Cleanup</span><span class="nav-badge" id="bdgRelay">0</span></button>
 
-      <div class="cat-label">App Controls</div>
-      <button class="nav-item" data-tab="flags" data-label="Feature Flags & Remote"><span>🎛️ App Controls</span></button>
-      <button class="nav-item" data-tab="notice" data-label="Global Notice & Banner"><span>📢 Global Notice</span></button>
-      <button class="nav-item" data-tab="tickets" data-label="Support Tickets"><span>🎫 Support Tickets</span><span class="nav-badge" id="bdgTickets">0</span></button>
+      <div class="cat-label">Controls (Live — No APK Update)</div>
+      <button class="nav-item" data-tab="flags" data-label="App ON/OFF, Glass & Call Tuning"><span>🎛️ Live App Controls</span></button>
+      <button class="nav-item" data-tab="notice" data-label="Send Notice Banner to All Users"><span>📢 Send Notice</span></button>
+      <button class="nav-item" data-tab="tickets" data-label="User Help Requests & Appeals"><span>🎫 Help &amp; Appeals</span><span class="nav-badge" id="bdgTickets">0</span></button>
 
-      <div class="cat-label">System</div>
-      <button class="nav-item" data-tab="audit" data-label="Admin Audit Log"><span>🧾 Audit Log</span><span class="nav-badge" id="bdgAudit">0</span></button>
-      <button class="nav-item" data-tab="settings" data-label="Security & Settings"><span>⚙️ Security</span></button>
+      <div class="cat-label">Admin System</div>
+      <button class="nav-item" data-tab="audit" data-label="Admin Action History (Cloud Synced)"><span>🧾 Admin History</span><span class="nav-badge" id="bdgAudit">0</span></button>
+      <button class="nav-item" data-tab="settings" data-label="Admin Login & Config Backup"><span>⚙️ Login &amp; Backup</span></button>
 
       <div class="sb-footer">
         <select id="themeSelect" style="width:100%;">
@@ -364,6 +364,10 @@
               <div><div class="kpi-label">ICE/STUN Fails</div><div id="hIceFails" style="font-size:22px;font-weight:900;color:var(--red)">—</div></div>
             </div>
             <div id="hBtErrors" class="sub">Waiting for RTDB health telemetry...</div>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.10);">
+              <div class="kpi-label">Latest Call Diagnostic (Auto-Updated)</div>
+              <div id="hLastCallDiag" class="mono sub" style="margin-top:4px; color:var(--cyan);">No call diagnostic recorded yet.</div>
+            </div>
           </section>
         </div>
       </div>
@@ -506,9 +510,12 @@
 
       <!-- APP CONTROLS / FEATURE FLAGS -->
       <div class="tab-pane" id="tab-flags">
+        <div class="info-box">
+          <strong>यहाँ से क्या होता है?</strong> बिना नया APK डाले आप किसी भी फ़ीचर (Chat/Call/Walkie) को ON/OFF कर सकते हैं, Maintenance Mode लगा सकते हैं, और नीचे दिए <strong>Live Glass &amp; Call Tuning</strong> से काँच की पारदर्शिता, blur, और कॉल timeout तुरंत सभी फ़ोन पर बदल सकते हैं!
+        </div>
         <div class="grid-2">
           <section class="glass panel">
-            <div class="panel-head"><h2 class="panel-title">Force Update &amp; Maintenance (<span class="mono">/admin_config</span>)</h2></div>
+            <div class="panel-head"><h2 class="panel-title">Maintenance &amp; Force Update</h2></div>
             <div class="flag-row">
               <div><strong>Emergency Text-Only Throttle</strong><div class="sub">Blocks P2P/RTDB media relays (<span class="mono">/admin_config/throttleMedia</span>)</div></div>
               <input type="checkbox" id="cfgThrottleMedia" />
@@ -549,11 +556,12 @@
             <span class="tag tag-ok">Syncs App Updater</span>
           </div>
           <div style="display:grid; gap:9px; max-width:720px;">
+            <div class="sub">नए APK का वर्ज़न और डाउनलोड लिंक यहाँ सेव करें ताकि ऐप का अपडेटर उसे पढ़ सके।</div>
             <div class="controls">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 44)" style="width:180px;" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.42)" style="width:180px;" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 47)" value="47" style="width:180px;" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.45)" value="1.1.45" style="width:180px;" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.42.apk)" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.45.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.45/PingBuds-v1.1.45.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -568,16 +576,19 @@
             <h2 class="panel-title">Live OTA Glass &amp; Call Tuning (<span class="mono">app_config/live_tuning</span>)</h2>
             <span class="tag tag-ok">No APK Update Needed</span>
           </div>
+          <div class="sub" style="margin-bottom:8px;">
+            <strong>सीधा असर (Bina Update):</strong> Dark/Light काँच कितना आर-पार दिखे, पीछे कितना Blur हो, और कॉल timeout / आवाज़ की क्वालिटी कितनी हो — <em>Apply Live</em> दबाते ही सारे फ़ोन पर लागू!
+          </div>
           <div style="display:grid; gap:9px; max-width:740px;">
             <div class="controls">
-              <label class="sub">Dark Glass Alpha <input type="number" step="0.02" min="0.18" max="0.90" id="ltDarkAlpha" value="0.46" style="width:90px;" /></label>
-              <label class="sub">Light Glass Alpha <input type="number" step="0.02" min="0.14" max="0.88" id="ltLightAlpha" value="0.28" style="width:90px;" /></label>
-              <label class="sub">Dialog Blur px <input type="number" step="5" min="20" max="160" id="ltDialogBlur" value="105" style="width:85px;" /></label>
-              <label class="sub">Sheet Blur dp <input type="number" step="2" min="6" max="40" id="ltSheetBlur" value="22" style="width:75px;" /></label>
+              <label class="sub">Dark Glass (0.2=clear, 0.8=solid) <input type="number" step="0.02" min="0.18" max="0.90" id="ltDarkAlpha" value="0.46" style="width:82px;" /></label>
+              <label class="sub">Light Glass (0.2=clear, 0.8=solid) <input type="number" step="0.02" min="0.14" max="0.88" id="ltLightAlpha" value="0.28" style="width:82px;" /></label>
+              <label class="sub">Popup Blur (px) <input type="number" step="5" min="20" max="160" id="ltDialogBlur" value="105" style="width:80px;" /></label>
+              <label class="sub">Sheet Blur (dp) <input type="number" step="2" min="6" max="40" id="ltSheetBlur" value="22" style="width:72px;" /></label>
             </div>
             <div class="controls">
-              <label class="sub">Call Timeout ms <input type="number" step="1000" min="10000" max="60000" id="ltCallTimeout" value="28000" style="width:110px;" /></label>
-              <label class="sub">Opus Max Bitrate <input type="number" step="4000" min="12000" max="64000" id="ltOpusBitrate" value="48000" style="width:110px;" /></label>
+              <label class="sub">Call Timeout (ms) <input type="number" step="1000" min="10000" max="60000" id="ltCallTimeout" value="28000" style="width:105px;" /></label>
+              <label class="sub">Voice Quality (bps) <input type="number" step="4000" min="12000" max="64000" id="ltOpusBitrate" value="48000" style="width:105px;" /></label>
             </div>
             <textarea id="ltIceServersJson" placeholder='Optional dynamic ICE/TURN JSON array override (leave blank to use built-in Metered India+Global TURN)'></textarea>
             <div class="controls">
@@ -1083,6 +1094,13 @@
       $("hBtErrors").innerHTML = entries.length
         ? entries.map(([m, c]) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span class="mono">${escapeHtml(m)}</span><span class="tag tag-ban">${Number(c)}</span></div>`).join("")
         : "No BT/SCO routing errors reported.";
+      if ($("hLastCallDiag")) {
+        const d = h.lastCallDiag;
+        if (d && d.step) {
+          const ago = d.ts ? Math.max(0, Math.round((Date.now() - Number(d.ts)) / 1000)) + "s ago" : "";
+          $("hLastCallDiag").textContent = `[${d.role || "?"}] ${d.step}${d.detail ? " • " + d.detail : ""}${ago ? " (" + ago + ")" : ""}`;
+        }
+      }
     }
 
     function applyAdminConfigSnap(cfg) {
