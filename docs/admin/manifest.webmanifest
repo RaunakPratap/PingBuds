@@ -1,15 +1,26 @@
 {
-  "name": "PingBuds Admin Control Center",
-  "short_name": "PingBuds Admin",
+  "id": "./",
+  "name": "PingBuds Admin",
+  "short_name": "PB Admin",
+  "description": "PingBuds Live Admin Control Center",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#050816",
   "theme_color": "#050816",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/RaunakPratap/PingBuds/main/docs/screenshots/01-chat-home.jpg",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
