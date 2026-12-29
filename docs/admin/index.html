@@ -728,10 +728,10 @@
           <div style="display:grid; gap:10px; max-width:740px;">
             <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
             <div class="input-grid-2">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="61" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.59" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="62" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.60" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.59.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.59/PingBuds-v1.1.59.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.60.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.60/PingBuds-v1.1.60.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -947,7 +947,10 @@
 
         <section class="glass panel" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
           <div id="rcStatus" class="mono sub" style="color:var(--green);font-weight:700;">Select a user and choose settings to push live.</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none;">
+              <input type="checkbox" id="rcAutoClear" checked /> Auto-clear
+            </label>
             <button class="btn" id="rcResetBtn" type="button">Reset Fields</button>
             <button class="btn btn-primary" id="rcApplyBtn" type="button">⚡ Apply Live to User</button>
           </div>
@@ -1726,9 +1729,16 @@
         ? `Target: ${u.name || uid} (${uid}) • ${isReallyOnline(uid) ? "Online now — applies instantly!" : "Offline — applies automatically on next open"}`
         : `Target: ${uid}`;
     }
+    function resetRemoteControlFields(silent = false) {
+      RC_SELECT_IDS.forEach((k) => { if ($(k)) $(k).value = ""; });
+      if ($("rcPinVal")) $("rcPinVal").value = "";
+      if ($("rcPinRow")) $("rcPinRow").style.display = "none";
+      if (!silent && $("rcStatus")) $("rcStatus").textContent = "All fields reset.";
+    }
     $("rcUserSearch")?.addEventListener("input", populateRcUserSelect);
     $("rcUserSelect")?.addEventListener("change", () => {
       window.__activeSettingsUid = ($("rcUserSelect").value || "").trim().toUpperCase();
+      resetRemoteControlFields(true);
       updateRcSelectedInfo();
     });
     document.querySelector('[data-tab="remotecontrol"]')?.addEventListener("click", populateRcUserSelect);
@@ -1739,13 +1749,10 @@
       if (btn) btn.click();
       populateRcUserSelect();
       if ($("rcUserSelect")) $("rcUserSelect").value = window.__activeSettingsUid;
+      resetRemoteControlFields(true);
       updateRcSelectedInfo();
     };
-    $("rcResetBtn")?.addEventListener("click", () => {
-      RC_SELECT_IDS.forEach((k) => { if ($(k)) $(k).value = ""; });
-      if ($("rcPinVal")) $("rcPinVal").value = "";
-      if ($("rcStatus")) $("rcStatus").textContent = "All fields reset.";
-    });
+    $("rcResetBtn")?.addEventListener("click", () => resetRemoteControlFields(false));
     $("rcApplyBtn")?.addEventListener("click", async () => {
       const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
       if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
@@ -1803,7 +1810,10 @@
         const matchedUser = allUsers.find(x => String(x.id || "").toUpperCase() === uid);
         const uLabel = matchedUser?.name ? `${matchedUser.name} (${uid})` : uid;
         saveRcHistoryEntry({ uid, label: uLabel, ts: Date.now(), actions: actionKeys, lockedApp: payload.appLockEnabled === true, unlockedApp: payload.appLockEnabled === false, setPin: !!payload.chatLockPin, clearedPin: !!payload.clearChatLockPin, lockedAllChats: !!payload.lockAllChats, unlockedAllChats: !!payload.unlockAllChats });
-        $("rcStatus").textContent = `✅ Sent live to ${uLabel}! Auto-deletes from Firebase once applied.`;
+        if (!$("rcAutoClear") || $("rcAutoClear").checked) {
+          resetRemoteControlFields(true);
+        }
+        $("rcStatus").textContent = `✅ Sent live to ${uLabel}! Fields auto-cleared & ready for next change.`;
         logAudit(`Remote control pushed to ${uLabel}: ${actionKeys.join(", ")}`);
         toast(`Applied live to ${uLabel}!`);
       } catch (e) {
