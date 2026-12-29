@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.58`, `versionCode=60`):** [Download PingBuds v1.1.58 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.58/PingBuds-v1.1.58.apk)  
+> **Latest Release (`v1.1.59`, `versionCode=61`):** [Download PingBuds v1.1.59 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.59/PingBuds-v1.1.59.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,14 @@
 
 ---
 
-## What's New in v1.1.58
+## What's New in v1.1.59
+
+- **v1.1.59:** Clear Incoming Video Call UI with glowing Video badge, camera avatar badge & Video accept button
+- **v1.1.59:** Tap PiP camera box during Video Call to swap Local/Remote full-screen views
+- **v1.1.59:** Removed Record button from Video Call UI (kept exclusively in Audio Calls)
+- **v1.1.59:** Video Call redial button next to video logs in Recent Calls & icon-only Refresh moved to Contacts tab
+- **v1.1.59:** New Glass Contact Action dialog: 50/50 split Audio & Video Call box, Chat box, Edit Nickname & Delete
+- **v1.1.59:** Simpler sleek frosted glass input boxes matching crystal-ice glass theme
 
 - **v1.1.58:** Default WhatsApp-style clean chat bubbles & compact borderless Video Call controls
 - **v1.1.58:** WhatsApp-style Polls in Chat attachments (Single & Multiple choice, live E2EE votes)
