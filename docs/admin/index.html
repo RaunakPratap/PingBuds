@@ -728,10 +728,10 @@
           <div style="display:grid; gap:10px; max-width:740px;">
             <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
             <div class="input-grid-2">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="59" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.57" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="60" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.58" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.57.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.57/PingBuds-v1.1.57.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.58.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.58/PingBuds-v1.1.58.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -752,7 +752,7 @@
           </div>
           <p class="sub" style="margin:0 0 12px;">Pick a user below and change any setting remotely. Only the fields you change are sent — everything auto-deletes from Firebase the instant the phone applies it.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <input type="search" id="rcUserSearch" placeholder="Search user by name or ID..." style="flex:1;min-width:200px;" />
+            <input type="search" id="rcUserSearch" placeholder="Search by name, ID, Gmail, @username or phone..." style="flex:1;min-width:200px;" />
             <select id="rcUserSelect" style="flex:1.4;min-width:240px;">
               <option value="">— Select User —</option>
             </select>
@@ -1666,12 +1666,19 @@
       const prevVal = sel.value || window.__activeSettingsUid || "";
       const filtered = allUsers.filter((u) => {
         if (!q) return true;
-        return (u.name || "").toLowerCase().includes(q) || (u.id || "").toLowerCase().includes(q);
+        return (u.name || "").toLowerCase().includes(q)
+          || (u.id || "").toLowerCase().includes(q)
+          || (u.email || "").toLowerCase().includes(q)
+          || (u.username || "").toLowerCase().includes(q)
+          || (u.phoneDisplay || "").toLowerCase().includes(q)
+          || (u.phone || "").toLowerCase().includes(q)
+          || (u.phoneNumber || "").toLowerCase().includes(q);
       });
       sel.innerHTML = `<option value="">— Select User (${filtered.length}) —</option>` +
         filtered.map((u) => {
           const on = isReallyOnline(u.id) ? "🟢" : "⚪";
-          return `<option value="${escapeHtml(u.id)}">${on} ${escapeHtml(u.name || u.id)} (${escapeHtml(u.id)})</option>`;
+          const extra = u.email || (u.username ? "@" + u.username : (u.phoneDisplay || u.id));
+          return `<option value="${escapeHtml(u.id)}">${on} ${escapeHtml(u.name || u.id)} — ${escapeHtml(extra)}</option>`;
         }).join("");
       if (prevVal && filtered.some((u) => u.id === prevVal)) sel.value = prevVal;
       updateRcSelectedInfo();
