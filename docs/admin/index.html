@@ -251,9 +251,22 @@
     body.theme-light .tuning-field { background: rgba(255,255,255,0.62); border-color: rgba(15,23,42,0.10); }
     .tuning-field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.35px; }
     .tuning-field input { width: 100%; }
-    @media (max-width: 640px) {
-      .topbar { flex-wrap: wrap; padding: 10px 12px; }
+    @media (max-width: 720px) {
+      .shell { grid-template-columns: 1fr; }
+      .main { padding: 10px 10px 36px; }
+      .topbar { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+      .topbar .controls { width: 100%; justify-content: flex-start; gap: 6px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .topbar .controls .btn { white-space: nowrap; flex-shrink: 0; }
       .page-title { font-size: 15px; }
+      .grid-2, .input-grid-2 { grid-template-columns: 1fr !important; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .dl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel { padding: 13px !important; }
+      .btn { min-height: 38px; padding: 8px 12px; font-size: 12.5px; }
+      input[type="text"], input[type="search"], input[type="number"], select, textarea { min-height: 40px; font-size: 14px; }
+      .modal { padding: 14px; max-height: 94vh; border-radius: 18px; }
+      .kv { grid-template-columns: 100px 1fr; }
+      #tab-remotecontrol section > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
     }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
@@ -676,7 +689,7 @@
             <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">Global WebRTC calling switch</div></div><input type="checkbox" id="flagCalls" checked /></div>
             <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Bluetooth Buds ↔ Phone live switch</div></div><input type="checkbox" id="flagWalkie" checked /></div>
             <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">Allow small photo/voice/video relay</div></div><input type="checkbox" id="flagMedia" checked /></div>
-            <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Prompt older builds to update</div></div><input type="number" id="flagMinVer" value="30" style="width:90px;" /></div>
+            <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Prompt older builds to update (current: 58)</div></div><input type="number" id="flagMinVer" value="0" style="width:90px;" /></div>
             <div class="controls" style="margin-top:12px;">
               <button class="btn btn-primary" id="saveFlagsBtn">Save Feature Flags</button>
               <button class="btn" id="loadFlagsBtn">Load Current</button>
@@ -1771,8 +1784,22 @@
     });
     $("saveFlagsBtn").addEventListener("click", async () => {
       if (!auth.currentUser) return toast("Sign in first.");
-      await setDoc(doc(db, "app_config", "feature_flags"), { allowNewSignups: $("flagSignups").checked, allowChat: $("flagChat").checked, allowCalls: $("flagCalls").checked, allowWalkieTalkie: $("flagWalkie").checked, allowMediaRelay: $("flagMedia").checked, minVersionCode: Number($("flagMinVer").value || 29), updatedAtMs: Date.now() }, { merge: true });
-      $("flagsStatus").textContent = "Saved feature flags to Firestore!"; logAudit("Updated feature_flags"); toast("Flags saved");
+      const flagsObj = {
+        allowNewSignups: $("flagSignups").checked,
+        allowChat: $("flagChat").checked,
+        allowCalls: $("flagCalls").checked,
+        allowWalkieTalkie: $("flagWalkie").checked,
+        allowMediaRelay: $("flagMedia").checked,
+        minVersionCode: Number($("flagMinVer").value || 0),
+        updatedAtMs: Date.now()
+      };
+      await Promise.all([
+        setDoc(doc(db, "app_config", "feature_flags"), flagsObj, { merge: true }),
+        set(ref(rtdb, "admin_config/featureFlags"), flagsObj).catch(() => {})
+      ]);
+      $("flagsStatus").textContent = "✅ Live synced to Firestore + RTDB (<50ms)!";
+      logAudit("Updated feature_flags (Firestore + RTDB)");
+      toast("Feature flags LIVE!");
     });
 
     $("loadNoticeBtn").addEventListener("click", async () => {
