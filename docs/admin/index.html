@@ -917,10 +917,7 @@
               <label style="display:grid;gap:4px;">Call Vibration
                 <select id="rcCallVib"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
               </label>
-              <label style="display:grid;gap:4px;">Earbuds Auto-Connect
-                <select id="rcBtAutoCall"><option value="">— No change</option><option value="true">ON (Auto route)</option><option value="false">OFF</option></select>
-              </label>
-              <label style="display:grid;gap:4px;grid-column:span 2;">Auto-Answer with Earbuds
+              <label style="display:grid;gap:4px;">Auto-Answer with Earbuds
                 <select id="rcAutoAns"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
               </label>
             </div>
@@ -1682,7 +1679,7 @@
       "rcDisappear","rcBlur","rcScreenshot","rcHideNotif","rcReceipts",
       "rcTyping","rcSaveMedia","rcDpPriv","rcLsPriv","rcLang","rcTheme",
       "rcThemeStyle","rcAccent","rcReducedMotion","rcNoiseSupp","rcAutoAgc",
-      "rcEchoCancel","rcEchoGuard","rcMicBoost","rcSpkLevel","rcCallVib","rcBtAutoCall","rcAutoAns","rcKeepBackup","rcPermPrompt"
+      "rcEchoCancel","rcEchoGuard","rcMicBoost","rcSpkLevel","rcCallVib","rcAutoAns","rcKeepBackup","rcPermPrompt"
     ];
     function populateRcUserSelect() {
       const sel = $("rcUserSelect");
@@ -1780,7 +1777,6 @@
       if ($("rcMicBoost")?.value) payload.micBoostLevel = parseFloat($("rcMicBoost").value);
       if ($("rcSpkLevel")?.value) payload.speakerOutputLevel = parseFloat($("rcSpkLevel").value);
       if ($("rcCallVib")?.value) payload.callVibration = $("rcCallVib").value === "true";
-      if ($("rcBtAutoCall")?.value) payload.btAutoConnectCalls = $("rcBtAutoCall").value === "true";
       if ($("rcAutoAns")?.value) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
       if ($("rcKeepBackup").value) payload.keepBackupAfterUninstall = $("rcKeepBackup").value === "true";
       if ($("rcPermPrompt").value) payload.promptPermissions = $("rcPermPrompt").value;
