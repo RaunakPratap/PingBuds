@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050816" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>PingBuds Ultra Admin — Control Center</title>
   <style>
     :root {
@@ -366,6 +367,7 @@
           </div>
         </div>
         <div class="controls">
+          <button class="btn btn-sm" id="pwaAlertBtn" title="Enable live notifications for new Support Tickets &amp; Appeals">🔔 Alerts</button>
           <button class="btn btn-sm" id="deepCleanBtn" title="Purge expired relays, ended calls, resolved tickets &amp; trim audit logs">🧹 Clean Firebase</button>
           <button class="btn btn-sm" id="quickThemeBtn" title="Toggle Light / Dark theme">🌗 Theme</button>
           <button class="btn btn-sm" id="refreshBtn">↻ Refresh</button>
@@ -453,7 +455,10 @@
               <div class="rel-meta"><span>Firestore Storage (Est.)</span><strong id="qFsStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
               <div class="bar-bg"><div class="bar-fill" id="qFsStoreBar" style="width:1%"></div></div>
             </div>
-            <div class="sub" style="margin-top:8px;">Note: Exact official billing/storage totals are inside Firebase Console → Usage &amp; billing.</div>
+            <div class="sub" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <span>Live UTF-8 byte sizes measured from RTDB nodes.</span>
+              <a class="btn btn-sm" href="https://console.firebase.google.com/project/mychat-fdd41/usage" target="_blank" rel="noopener">Official Usage &amp; Billing ↗</a>
+            </div>
           </section>
           <section class="glass panel">
             <div class="panel-head">
@@ -686,10 +691,10 @@
           <div style="display:grid; gap:10px; max-width:740px;">
             <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
             <div class="input-grid-2">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="57" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.55" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="58" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.56" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.55.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.55/PingBuds-v1.1.55.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.56.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.56/PingBuds-v1.1.56.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -806,6 +811,66 @@
       <div style="display:grid; gap:8px; margin-bottom:12px;">
         <input type="text" id="mEditName" placeholder="Edit display name..." />
         <input type="text" id="mAdminNote" placeholder="Direct admin alert message (saved to user doc)..." />
+      </div>
+      <div style="margin:10px 0 12px; padding:12px; border-radius:14px; background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.28);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:13px;color:var(--cyan);">Remote Settings Control</strong>
+          <span class="sub" style="font-size:11px;">Live • Auto-deleted from server after apply</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;font-size:12px;">
+          <label style="display:grid;gap:3px;">Language
+            <select id="rsLang"><option value="">— No change</option><option value="HI">Hindi</option><option value="EN">English</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Theme
+            <select id="rsTheme"><option value="">— No change</option><option value="LIGHT">Light</option><option value="DARK">Dark</option><option value="SYSTEM">System</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">App Lock
+            <select id="rsAppLock"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Shake to Delete
+            <select id="rsShake"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Instant Delete (Seen)
+            <select id="rsInstantDel"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Blur Messages
+            <select id="rsBlur"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Screenshot Block
+            <select id="rsScreenshot"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Hide Notif Preview
+            <select id="rsHideNotif"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Read Receipts
+            <select id="rsReceipts"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Typing Indicator
+            <select id="rsTyping"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Walkie Hold-to-Talk
+            <select id="rsPttHold"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Chat Lock PIN
+            <select id="rsPinAction"><option value="">— No change</option><option value="SET">Set new PIN</option><option value="CLEAR">Remove PIN</option></select>
+          </label>
+          <label style="display:grid;gap:3px;">Ask Permission Prompt
+            <select id="rsPermPrompt">
+              <option value="">— None</option>
+              <option value="CAMERA">Camera (Video Call/QR)</option>
+              <option value="MIC">Microphone (Calls/Walkie)</option>
+              <option value="NOTIFICATIONS">Notifications</option>
+              <option value="BLUETOOTH">Bluetooth Earbuds</option>
+              <option value="CONTACTS">Contacts</option>
+              <option value="ALL">All Important</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;">
+          <input type="text" id="rsPinVal" maxlength="6" inputmode="numeric" placeholder="4–6 digit PIN (if Set PIN)" style="flex:1;min-width:150px;" />
+          <button class="btn btn-primary btn-sm" id="rsSendBtn" type="button">⚡ Apply Live to User</button>
+        </div>
+        <div id="rsStatus" class="mono sub" style="margin-top:6px;color:var(--green);"></div>
       </div>
       <div class="controls" id="mActions"></div>
     </div>
@@ -1122,13 +1187,18 @@
       const nowSt = Date.now();
       if (!window.__lastStoreCalcMs || nowSt - window.__lastStoreCalcMs > 10000) {
         window.__lastStoreCalcMs = nowSt;
-        const rtdbBytes = JSON.stringify(rtdbMsgsMap || {}).length + JSON.stringify(rtdbSigsMap || {}).length + JSON.stringify(presenceMap || {}).length;
+        const rtdbBytes = new Blob([
+          JSON.stringify(rtdbMsgsMap || {}),
+          JSON.stringify(rtdbSigsMap || {}),
+          JSON.stringify(presenceMap || {}),
+          JSON.stringify(rtdbTypingMap || {})
+        ]).size;
         const rtdbKb = (rtdbBytes / 1024).toFixed(1);
-        if ($("qRtdbStoreTxt")) $("qRtdbStoreTxt").textContent = `~${rtdbKb} KB / 1024 MB`;
+        if ($("qRtdbStoreTxt")) $("qRtdbStoreTxt").textContent = `${rtdbKb} KB / 1024 MB (live)`;
         if ($("qRtdbStoreBar")) $("qRtdbStoreBar").style.width = `${Math.max(1, Math.min(100, (rtdbBytes / (1024 * 1024 * 1024)) * 100)).toFixed(2)}%`;
-        const fsBytes = JSON.stringify(allUsers || []).length;
+        const fsBytes = new Blob([JSON.stringify(allUsers || [])]).size;
         const fsKb = (fsBytes / 1024).toFixed(1);
-        if ($("qFsStoreTxt")) $("qFsStoreTxt").textContent = `~${fsKb} KB / 1024 MB`;
+        if ($("qFsStoreTxt")) $("qFsStoreTxt").textContent = `~${fsKb} KB / 1024 MB (${allUsers.length} users)`;
         if ($("qFsStoreBar")) $("qFsStoreBar").style.width = `${Math.max(1, Math.min(100, (fsBytes / (1024 * 1024 * 1024)) * 100)).toFixed(2)}%`;
       }
       $("rtdbMsgsTbody").innerHTML = msgRows.length ? msgRows.slice(0, 60).map((r) =>
@@ -1392,6 +1462,10 @@
         <button class="btn btn-sm ${u.isBanned ? "btn-primary" : "btn-warn"}" onclick="window.__toggleBan('${escapeHtml(id)}', ${!u.isBanned});document.getElementById('userModalBg').classList.remove('open');">${u.isBanned ? "Unban" : "Ban"}</button>
         <button class="btn btn-sm" onclick="window.__copyText(JSON.stringify(${JSON.stringify(u).replace(/'/g, "&apos;")}))">Copy JSON</button>
         <button class="btn btn-sm btn-danger" onclick="window.__deleteUser('${escapeHtml(id)}');document.getElementById('userModalBg').classList.remove('open');">Delete</button>`;
+      ["rsLang","rsTheme","rsAppLock","rsShake","rsInstantDel","rsBlur","rsScreenshot","rsHideNotif","rsReceipts","rsTyping","rsPttHold","rsPinAction"].forEach(k => { if ($(k)) $(k).value = ""; });
+      if ($("rsPinVal")) $("rsPinVal").value = "";
+      if ($("rsStatus")) $("rsStatus").textContent = "";
+      window.__activeSettingsUid = (id || "").trim().toUpperCase();
       $("userModalBg").classList.add("open");
     };
     window.__saveUserMeta = async (id) => {
@@ -1406,7 +1480,51 @@
       try { await set(ref(rtdb, "presence/" + id.toUpperCase()), { online: false, lastSeen: Date.now() }); logAudit("Forced offline " + id); toast("Forced offline " + id); }
       catch (e) { toast("Failed: " + (e.code || e.message)); }
     };
-    $("mCloseBtn").addEventListener("click", () => $("userModalBg").classList.remove("open"));
+    $("mCloseBtn").addEventListener("click", () => {
+      $("userModalBg").classList.remove("open");
+      if ($("rsStatus")) $("rsStatus").textContent = "";
+    });
+    if ($("rsSendBtn")) $("rsSendBtn").addEventListener("click", async () => {
+      const uid = window.__activeSettingsUid || "";
+      if (!uid) return;
+      const payload = {};
+      if ($("rsLang").value) payload.lang = $("rsLang").value;
+      if ($("rsTheme").value) payload.themeMode = $("rsTheme").value;
+      if ($("rsAppLock").value) payload.appLockEnabled = $("rsAppLock").value === "true";
+      if ($("rsShake").value) payload.shakeToDelete = $("rsShake").value === "true";
+      if ($("rsInstantDel").value) payload.instantDeleteAfterSeen = $("rsInstantDel").value === "true";
+      if ($("rsBlur").value) payload.blurMessages = $("rsBlur").value === "true";
+      if ($("rsScreenshot").value) payload.preventScreenshot = $("rsScreenshot").value === "true";
+      if ($("rsHideNotif").value) payload.hideNotifPreview = $("rsHideNotif").value === "true";
+      if ($("rsReceipts").value) payload.readReceipts = $("rsReceipts").value === "true";
+      if ($("rsTyping").value) payload.typingIndicator = $("rsTyping").value === "true";
+      if ($("rsPttHold").value) payload.walkiePttHold = $("rsPttHold").value === "true";
+      if ($("rsPermPrompt") && $("rsPermPrompt").value) payload.promptPermissions = $("rsPermPrompt").value;
+      const pinAct = $("rsPinAction").value;
+      if (pinAct === "CLEAR") {
+        payload.clearChatLockPin = true;
+      } else if (pinAct === "SET") {
+        const pin = ($("rsPinVal").value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          $("rsStatus").textContent = "Enter a valid 4–6 digit PIN.";
+          return;
+        }
+        payload.chatLockPin = pin;
+      }
+      if (!Object.keys(payload).length) {
+        $("rsStatus").textContent = "Select at least one setting to change.";
+        return;
+      }
+      payload.sentAtMs = Date.now();
+      try {
+        await set(ref(rtdb, `admin_user_settings/${uid}`), payload);
+        $("rsStatus").textContent = `Sent live to ${uid}! Auto-deletes from server as soon as phone applies it.`;
+        logAudit(`Remote settings pushed to ${uid}: ${Object.keys(payload).filter(k => k !== "sentAtMs" && k !== "chatLockPin").join(", ")}${payload.chatLockPin ? ", chatLockPin" : ""}`);
+        toast("Remote settings sent live!");
+      } catch (e) {
+        $("rsStatus").textContent = "Error: " + (e.message || e.code);
+      }
+    });
     $("userModalBg").addEventListener("click", (e) => { if (e.target === $("userModalBg")) $("userModalBg").classList.remove("open"); });
 
     window.__toggleBan = async (id, nextBan) => {
@@ -1577,13 +1695,56 @@
     });
     $("ticketSearch")?.addEventListener("input", renderFilteredTickets);
 
+    // Register PWA Service Worker & Notification Toggle
+    let __swReg = null;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then((r) => { __swReg = r; }).catch(() => {});
+    }
+    function updateAlertBtn() {
+      const b = $("pwaAlertBtn");
+      if (!b || !("Notification" in window)) return;
+      b.textContent = Notification.permission === "granted" ? "🔔 Alerts ON" : "🔔 Alerts";
+    }
+    updateAlertBtn();
+    $("pwaAlertBtn")?.addEventListener("click", async () => {
+      if (!("Notification" in window)) { toast("Notifications not supported on this browser"); return; }
+      const perm = await Notification.requestPermission();
+      updateAlertBtn();
+      toast(perm === "granted" ? "Live Ticket & Appeal alerts enabled!" : "Notification permission blocked");
+    });
+    function fireAdminOsNotification(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const opts = { body, icon: "https://raw.githubusercontent.com/RaunakPratap/PingBuds/main/docs/screenshots/01-chat-home.jpg", tag: "pingbuds-admin-ticket" };
+      if (__swReg && __swReg.showNotification) {
+        __swReg.showNotification(title, opts).catch(() => { try { new Notification(title, opts); } catch (_) {} });
+      } else {
+        try { new Notification(title, opts); } catch (_) {}
+      }
+    }
+
+    let __ticketsFirstLoad = true;
+    const __seenTicketIds = new Set();
+
     window.__loadTickets = () => {
       if (!auth.currentUser) return;
       if (__ticketsUnsub) return; // Already streaming live via onSnapshot!
       try {
         __ticketsUnsub = onSnapshot(collection(db, "support_tickets"), (snap) => {
-          __allTickets = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
             .sort((a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0));
+          if (!__ticketsFirstLoad) {
+            for (const tk of docs) {
+              if (!__seenTicketIds.has(tk.id) && tk.status !== "RESOLVED") {
+                const cat = tk.category === "BAN_APPEAL" ? "Ban Appeal" : "Support Ticket";
+                const sender = tk.userName || tk.uniqueId || "User";
+                fireAdminOsNotification(`PingBuds • New ${cat}`, `${sender}: ${(tk.message || "").slice(0, 90)}`);
+                toast(`New ${cat} from ${sender}!`);
+              }
+            }
+          }
+          docs.forEach((tk) => __seenTicketIds.add(tk.id));
+          __ticketsFirstLoad = false;
+          __allTickets = docs;
           const openCount = __allTickets.filter((t) => t.status !== "RESOLVED").length;
           $("bdgTickets").textContent = openCount;
           renderFilteredTickets();
