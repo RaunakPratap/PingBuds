@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.56`, `versionCode=58`):** [Download PingBuds v1.1.56 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.56/PingBuds-v1.1.56.apk)  
+> **Latest Release (`v1.1.57`, `versionCode=59`):** [Download PingBuds v1.1.57 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.57/PingBuds-v1.1.57.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,14 @@
 
 ---
 
-## What's New in v1.1.56
+## What's New in v1.1.57
+
+- **v1.1.57:** Fixed Video Call crash on answer (process-safe shared EglBase, safe video codec factories, 480x640 universal capture & reads true doc.isVideo flag)
+- **v1.1.57:** Live Audio-to-Video upgrade button inside active Audio Call UI (seamlessly switches both phones)
+- **v1.1.57:** Heavy Hacker / Matrix Dark Mode (pure OLED black, Neon Matrix Green, Electric Cyan, Hacker Crimson, 32dp HUD grid & radar scanline)
+- **v1.1.57:** Admin Remote Control permission_denied fixed live + full granular handlers wired
+- **v1.1.57:** Recent Call Log now displays Video icons & badges for video calls; removed extra video icon from Calls contact rows
+- **v1.1.57:** Polished Chat Header spacing (back arrow forward, DP closer, call icons right, Last Seen never overlaps)
 
 - **v1.1.56:** Full granular Admin Remote Control tab (Chat Lock/Screen Lock PIN Set/Remove/Unlock-All, Shake-to-Delete Scope & Sensitivity, Disappearing Timer, DP/Last Seen Privacy, Theme, Calls & Permission Prompt)
 - **v1.1.56:** Real high-priority FCM push alerts to admin phone on new Help Tickets, Ban Appeals & App Crashes
