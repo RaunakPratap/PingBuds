@@ -335,6 +335,7 @@
 
       <div class="cat-label">Controls (Live — No APK Update)</div>
       <button class="nav-item" data-tab="flags" data-label="App ON/OFF, Glass & Call Tuning"><span>🎛️ Live App Controls</span></button>
+      <button class="nav-item" data-tab="remotecontrol" data-label="Per-User Remote Settings Control"><span>🧑‍💻 User Remote Control</span></button>
       <button class="nav-item" data-tab="notice" data-label="Send Notice Banner to All Users"><span>📢 Send Notice</span></button>
       <button class="nav-item" data-tab="tickets" data-label="User Help Requests & Appeals"><span>🎫 Help &amp; Appeals</span><span class="nav-badge" id="bdgTickets">0</span></button>
 
@@ -706,6 +707,195 @@
         </section>
       </div>
 
+      <!-- USER REMOTE CONTROL (DEDICATED SPACIOUS TAB) -->
+      <div class="tab-pane" id="tab-remotecontrol">
+        <section class="glass panel" style="margin-bottom:14px;">
+          <div class="panel-head">
+            <h2 class="panel-title">🧑‍💻 User Remote Control</h2>
+            <span class="badge" style="color:var(--green);border-color:rgba(52,211,153,0.4);">Live • Auto-Deleted (0 Server Storage)</span>
+          </div>
+          <p class="sub" style="margin:0 0 12px;">Pick a user below and change any setting remotely. Only the fields you change are sent — everything auto-deletes from Firebase the instant the phone applies it.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <input type="search" id="rcUserSearch" placeholder="Search user by name or ID..." style="flex:1;min-width:200px;" />
+            <select id="rcUserSelect" style="flex:1.4;min-width:240px;">
+              <option value="">— Select User —</option>
+            </select>
+          </div>
+          <div id="rcSelectedInfo" class="sub mono" style="margin-top:8px;color:var(--cyan);"></div>
+        </section>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+          <!-- Card 1: Locks & Security -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--cyan);">🔐 Screen Lock &amp; Chat Lock</h3>
+            <div style="display:grid;gap:10px;font-size:13px;">
+              <label style="display:grid;gap:4px;">Screen / App Lock
+                <select id="rcAppLock"><option value="">— No change</option><option value="true">Enable App Lock (ON)</option><option value="false">Disable App Lock (OFF)</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Chat Lock PIN Action
+                <select id="rcPinAction">
+                  <option value="">— No change</option>
+                  <option value="SET">Set New PIN (4–6 digits)</option>
+                  <option value="CLEAR">Remove PIN Only</option>
+                  <option value="CLEAR_UNLOCK_ALL">Remove PIN &amp; Unlock All Chats</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:4px;">New Chat Lock PIN (if Set New PIN)
+                <input type="text" id="rcPinVal" maxlength="6" inputmode="numeric" placeholder="e.g. 1234" />
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 2: Shake-to-Delete Granular Control -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--pink);">📳 Shake to Delete (Advanced)</h3>
+            <div style="display:grid;gap:10px;font-size:13px;">
+              <label style="display:grid;gap:4px;">Shake to Delete
+                <select id="rcShake"><option value="">— No change</option><option value="true">ON (Enabled)</option><option value="false">OFF (Disabled)</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Delete Scope (What gets wiped?)
+                <select id="rcShakeScope">
+                  <option value="">— No change</option>
+                  <option value="CURRENT">Current Open Chat Only</option>
+                  <option value="ALL">All Chats</option>
+                  <option value="SELECTED">Selected Contacts Only</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:4px;">Shake Sensitivity
+                <select id="rcShakeSens">
+                  <option value="">— No change</option>
+                  <option value="0.55">Very Easy (0.55G — light tap)</option>
+                  <option value="0.72">Easy (0.72G — gentle shake)</option>
+                  <option value="0.85">Normal (0.85G — recommended)</option>
+                  <option value="1.25">Firm (1.25G — strong shake)</option>
+                  <option value="1.70">Hard (1.70G — very strong)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 3: Chat Privacy & Disappearing -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--violet);">🛡️ Chat Privacy &amp; Disappearing</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
+              <label style="display:grid;gap:4px;grid-column:span 2;">Disappearing Messages Timer
+                <select id="rcDisappear">
+                  <option value="">— No change</option>
+                  <option value="0">OFF (Keep messages)</option>
+                  <option value="-1">Instant Delete (after seen)</option>
+                  <option value="60">1 Hour after seen</option>
+                  <option value="720">12 Hours after seen</option>
+                  <option value="1440">24 Hours after seen</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:4px;">Blur Messages
+                <select id="rcBlur"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Screenshot Block
+                <select id="rcScreenshot"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Hide Notif Preview
+                <select id="rcHideNotif"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Read Receipts
+                <select id="rcReceipts"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Typing Indicator
+                <select id="rcTyping"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Save Media Gallery
+                <select id="rcSaveMedia"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">DP Privacy
+                <select id="rcDpPriv"><option value="">— No change</option><option value="EVERYONE">Everyone</option><option value="CONTACTS">Contacts</option><option value="NOBODY">Nobody</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Last Seen Privacy
+                <select id="rcLsPriv"><option value="">— No change</option><option value="EVERYONE">Everyone</option><option value="CONTACTS">Contacts</option><option value="NOBODY">Nobody</option></select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 4: Language, Theme & Appearance -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--green);">🎨 Language &amp; Theme</h3>
+            <div style="display:grid;gap:10px;font-size:13px;">
+              <label style="display:grid;gap:4px;">Language
+                <select id="rcLang"><option value="">— No change</option><option value="HI">हिंदी (Hindi)</option><option value="EN">English</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Theme Mode
+                <select id="rcTheme"><option value="">— No change</option><option value="LIGHT">Light</option><option value="DARK">Dark</option><option value="SYSTEM">System</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">UI Style
+                <select id="rcThemeStyle"><option value="">— No change</option><option value="CLASSIC">Classic (Fast)</option><option value="LIQUID_GLASS_CYBER">Liquid Glass Cyber</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Accent Color
+                <select id="rcAccent">
+                  <option value="">— No change</option>
+                  <option value="OCEAN_CYAN">Ocean Cyan</option>
+                  <option value="ROYAL_VIOLET">Royal Violet</option>
+                  <option value="EMERALD_GLOW">Emerald Glow</option>
+                  <option value="SUNSET_CORAL">Sunset Coral</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:4px;">Reduced Motion (Low-End Phone)
+                <select id="rcReducedMotion"><option value="">— No change</option><option value="true">ON (Smoother)</option><option value="false">OFF (Full FX)</option></select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 5: Calls & Walkie-Talkie -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--amber);">📞 Calls &amp; Walkie-Talkie</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
+              <label style="display:grid;gap:4px;">Walkie Hold-to-Talk
+                <select id="rcPttHold"><option value="">— No change</option><option value="true">ON (PTT)</option><option value="false">OFF (Tap)</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">HD Audio (48 kbps)
+                <select id="rcHdAudio"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF (Saver)</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Echo Cancellation
+                <select id="rcEchoCancel"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Call Vibration
+                <select id="rcCallVib"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;grid-column:span 2;">Auto-Answer with Earbuds
+                <select id="rcAutoAns"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 6: Backup & Permission Helper -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--cyan);">🧰 Backup &amp; Permission Prompt</h3>
+            <div style="display:grid;gap:10px;font-size:13px;">
+              <label style="display:grid;gap:4px;">Keep Backup After Uninstall
+                <select id="rcKeepBackup"><option value="">— No change</option><option value="true">ON (1 encrypted file)</option><option value="false">OFF (No extra file)</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Send Permission Allow Prompt
+                <select id="rcPermPrompt">
+                  <option value="">— None</option>
+                  <option value="CAMERA">Camera (Video Call / QR)</option>
+                  <option value="MIC">Microphone (Calls / Walkie)</option>
+                  <option value="NOTIFICATIONS">Notifications (Rings / Alerts)</option>
+                  <option value="BLUETOOTH">Bluetooth Earbuds</option>
+                  <option value="CONTACTS">Contacts</option>
+                  <option value="ALL">All Important Permissions</option>
+                </select>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <section class="glass panel" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+          <div id="rcStatus" class="mono sub" style="color:var(--green);font-weight:700;">Select a user and choose settings to push live.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="rcResetBtn" type="button">Reset Fields</button>
+            <button class="btn btn-primary" id="rcApplyBtn" type="button">⚡ Apply Live to User</button>
+          </div>
+        </section>
+      </div>
+
       <!-- GLOBAL NOTICE -->
       <div class="tab-pane" id="tab-notice">
         <section class="glass panel" style="max-width:680px;">
@@ -811,66 +1001,6 @@
       <div style="display:grid; gap:8px; margin-bottom:12px;">
         <input type="text" id="mEditName" placeholder="Edit display name..." />
         <input type="text" id="mAdminNote" placeholder="Direct admin alert message (saved to user doc)..." />
-      </div>
-      <div style="margin:10px 0 12px; padding:12px; border-radius:14px; background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.28);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
-          <strong style="font-size:13px;color:var(--cyan);">Remote Settings Control</strong>
-          <span class="sub" style="font-size:11px;">Live • Auto-deleted from server after apply</span>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;font-size:12px;">
-          <label style="display:grid;gap:3px;">Language
-            <select id="rsLang"><option value="">— No change</option><option value="HI">Hindi</option><option value="EN">English</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Theme
-            <select id="rsTheme"><option value="">— No change</option><option value="LIGHT">Light</option><option value="DARK">Dark</option><option value="SYSTEM">System</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">App Lock
-            <select id="rsAppLock"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Shake to Delete
-            <select id="rsShake"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Instant Delete (Seen)
-            <select id="rsInstantDel"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Blur Messages
-            <select id="rsBlur"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Screenshot Block
-            <select id="rsScreenshot"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Hide Notif Preview
-            <select id="rsHideNotif"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Read Receipts
-            <select id="rsReceipts"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Typing Indicator
-            <select id="rsTyping"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Walkie Hold-to-Talk
-            <select id="rsPttHold"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Chat Lock PIN
-            <select id="rsPinAction"><option value="">— No change</option><option value="SET">Set new PIN</option><option value="CLEAR">Remove PIN</option></select>
-          </label>
-          <label style="display:grid;gap:3px;">Ask Permission Prompt
-            <select id="rsPermPrompt">
-              <option value="">— None</option>
-              <option value="CAMERA">Camera (Video Call/QR)</option>
-              <option value="MIC">Microphone (Calls/Walkie)</option>
-              <option value="NOTIFICATIONS">Notifications</option>
-              <option value="BLUETOOTH">Bluetooth Earbuds</option>
-              <option value="CONTACTS">Contacts</option>
-              <option value="ALL">All Important</option>
-            </select>
-          </label>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;">
-          <input type="text" id="rsPinVal" maxlength="6" inputmode="numeric" placeholder="4–6 digit PIN (if Set PIN)" style="flex:1;min-width:150px;" />
-          <button class="btn btn-primary btn-sm" id="rsSendBtn" type="button">⚡ Apply Live to User</button>
-        </div>
-        <div id="rsStatus" class="mono sub" style="margin-top:6px;color:var(--green);"></div>
       </div>
       <div class="controls" id="mActions"></div>
     </div>
@@ -1457,6 +1587,7 @@
         <div class="k">Banned</div><div>${u.isBanned ? "🚫 Yes" : "No"}</div>`;
       $("mActions").innerHTML = `
         <button class="btn btn-primary btn-sm" onclick="window.__saveUserMeta('${escapeHtml(id)}')">Save Name/Alert</button>
+        <button class="btn btn-sm" onclick="window.__jumpToRemoteControl('${escapeHtml(id)}')">🧑‍💻 Remote Control</button>
         <button class="btn btn-sm" onclick="window.__forceOffline('${escapeHtml(id)}')">Force Offline</button>
         <button class="btn btn-danger btn-sm" onclick="const d=prompt('Device ID to ban:', '${escapeHtml(u.deviceId || "")}'); if(d) window.__banDevice(d);">Ban Device ID</button>
         <button class="btn btn-sm ${u.isBanned ? "btn-primary" : "btn-warn"}" onclick="window.__toggleBan('${escapeHtml(id)}', ${!u.isBanned});document.getElementById('userModalBg').classList.remove('open');">${u.isBanned ? "Unban" : "Ban"}</button>
@@ -1484,45 +1615,114 @@
       $("userModalBg").classList.remove("open");
       if ($("rsStatus")) $("rsStatus").textContent = "";
     });
-    if ($("rsSendBtn")) $("rsSendBtn").addEventListener("click", async () => {
-      const uid = window.__activeSettingsUid || "";
-      if (!uid) return;
+    // Dedicated Remote Control Tab Logic
+    const RC_SELECT_IDS = [
+      "rcAppLock","rcPinAction","rcShake","rcShakeScope","rcShakeSens",
+      "rcDisappear","rcBlur","rcScreenshot","rcHideNotif","rcReceipts",
+      "rcTyping","rcSaveMedia","rcDpPriv","rcLsPriv","rcLang","rcTheme",
+      "rcThemeStyle","rcAccent","rcReducedMotion","rcPttHold","rcHdAudio",
+      "rcEchoCancel","rcCallVib","rcAutoAns","rcKeepBackup","rcPermPrompt"
+    ];
+    function populateRcUserSelect() {
+      const sel = $("rcUserSelect");
+      if (!sel) return;
+      const q = ($("rcUserSearch")?.value || "").trim().toLowerCase();
+      const prevVal = sel.value || window.__activeSettingsUid || "";
+      const filtered = allUsers.filter((u) => {
+        if (!q) return true;
+        return (u.name || "").toLowerCase().includes(q) || (u.id || "").toLowerCase().includes(q);
+      });
+      sel.innerHTML = `<option value="">— Select User (${filtered.length}) —</option>` +
+        filtered.map((u) => {
+          const on = isReallyOnline(u.id) ? "🟢" : "⚪";
+          return `<option value="${escapeHtml(u.id)}">${on} ${escapeHtml(u.name || u.id)} (${escapeHtml(u.id)})</option>`;
+        }).join("");
+      if (prevVal && filtered.some((u) => u.id === prevVal)) sel.value = prevVal;
+      updateRcSelectedInfo();
+    }
+    function updateRcSelectedInfo() {
+      const uid = $("rcUserSelect")?.value || "";
+      const info = $("rcSelectedInfo");
+      if (!info) return;
+      if (!uid) { info.textContent = ""; return; }
+      const u = allUsers.find((x) => x.id === uid);
+      info.textContent = u
+        ? `Target: ${u.name || uid} (${uid}) • ${isReallyOnline(uid) ? "Online now — applies instantly!" : "Offline — applies automatically on next open"}`
+        : `Target: ${uid}`;
+    }
+    $("rcUserSearch")?.addEventListener("input", populateRcUserSelect);
+    $("rcUserSelect")?.addEventListener("change", () => {
+      window.__activeSettingsUid = ($("rcUserSelect").value || "").trim().toUpperCase();
+      updateRcSelectedInfo();
+    });
+    document.querySelector('[data-tab="remotecontrol"]')?.addEventListener("click", populateRcUserSelect);
+    window.__jumpToRemoteControl = (id) => {
+      $("userModalBg").classList.remove("open");
+      window.__activeSettingsUid = (id || "").trim().toUpperCase();
+      const btn = document.querySelector('[data-tab="remotecontrol"]');
+      if (btn) btn.click();
+      populateRcUserSelect();
+      if ($("rcUserSelect")) $("rcUserSelect").value = window.__activeSettingsUid;
+      updateRcSelectedInfo();
+    };
+    $("rcResetBtn")?.addEventListener("click", () => {
+      RC_SELECT_IDS.forEach((k) => { if ($(k)) $(k).value = ""; });
+      if ($("rcPinVal")) $("rcPinVal").value = "";
+      if ($("rcStatus")) $("rcStatus").textContent = "All fields reset.";
+    });
+    $("rcApplyBtn")?.addEventListener("click", async () => {
+      const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
+      if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
       const payload = {};
-      if ($("rsLang").value) payload.lang = $("rsLang").value;
-      if ($("rsTheme").value) payload.themeMode = $("rsTheme").value;
-      if ($("rsAppLock").value) payload.appLockEnabled = $("rsAppLock").value === "true";
-      if ($("rsShake").value) payload.shakeToDelete = $("rsShake").value === "true";
-      if ($("rsInstantDel").value) payload.instantDeleteAfterSeen = $("rsInstantDel").value === "true";
-      if ($("rsBlur").value) payload.blurMessages = $("rsBlur").value === "true";
-      if ($("rsScreenshot").value) payload.preventScreenshot = $("rsScreenshot").value === "true";
-      if ($("rsHideNotif").value) payload.hideNotifPreview = $("rsHideNotif").value === "true";
-      if ($("rsReceipts").value) payload.readReceipts = $("rsReceipts").value === "true";
-      if ($("rsTyping").value) payload.typingIndicator = $("rsTyping").value === "true";
-      if ($("rsPttHold").value) payload.walkiePttHold = $("rsPttHold").value === "true";
-      if ($("rsPermPrompt") && $("rsPermPrompt").value) payload.promptPermissions = $("rsPermPrompt").value;
-      const pinAct = $("rsPinAction").value;
-      if (pinAct === "CLEAR") {
-        payload.clearChatLockPin = true;
-      } else if (pinAct === "SET") {
-        const pin = ($("rsPinVal").value || "").trim();
-        if (!/^\d{4,6}$/.test(pin)) {
-          $("rsStatus").textContent = "Enter a valid 4–6 digit PIN.";
-          return;
-        }
+      if ($("rcAppLock").value) payload.appLockEnabled = $("rcAppLock").value === "true";
+      const pinAct = $("rcPinAction").value;
+      if (pinAct === "CLEAR") payload.clearChatLockPin = true;
+      else if (pinAct === "CLEAR_UNLOCK_ALL") { payload.clearChatLockPin = true; payload.unlockAllChats = true; }
+      else if (pinAct === "SET") {
+        const pin = ($("rcPinVal").value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) { $("rcStatus").textContent = "Enter a valid 4–6 digit PIN."; return; }
         payload.chatLockPin = pin;
       }
+      if ($("rcShake").value) payload.shakeToDelete = $("rcShake").value === "true";
+      if ($("rcShakeScope").value) payload.shakeScope = $("rcShakeScope").value;
+      if ($("rcShakeSens").value) payload.shakeSensitivity = parseFloat($("rcShakeSens").value);
+      if ($("rcDisappear").value !== "") {
+        const mins = parseInt($("rcDisappear").value, 10);
+        payload.disappearMinutes = mins;
+        payload.instantDeleteAfterSeen = mins === -1;
+      }
+      if ($("rcBlur").value) payload.blurMessages = $("rcBlur").value === "true";
+      if ($("rcScreenshot").value) payload.preventScreenshot = $("rcScreenshot").value === "true";
+      if ($("rcHideNotif").value) payload.hideNotifPreview = $("rcHideNotif").value === "true";
+      if ($("rcReceipts").value) payload.readReceipts = $("rcReceipts").value === "true";
+      if ($("rcTyping").value) payload.typingIndicator = $("rcTyping").value === "true";
+      if ($("rcSaveMedia").value) payload.saveMediaToGallery = $("rcSaveMedia").value === "true";
+      if ($("rcDpPriv").value) payload.dpPrivacy = $("rcDpPriv").value;
+      if ($("rcLsPriv").value) payload.lastSeenPrivacy = $("rcLsPriv").value;
+      if ($("rcLang").value) payload.lang = $("rcLang").value;
+      if ($("rcTheme").value) payload.themeMode = $("rcTheme").value;
+      if ($("rcThemeStyle").value) payload.themeStyle = $("rcThemeStyle").value;
+      if ($("rcAccent").value) payload.accentPreset = $("rcAccent").value;
+      if ($("rcReducedMotion").value) payload.reducedMotion = $("rcReducedMotion").value === "true";
+      if ($("rcPttHold").value) payload.walkiePttHold = $("rcPttHold").value === "true";
+      if ($("rcHdAudio").value) payload.callHdAudio = $("rcHdAudio").value === "true";
+      if ($("rcEchoCancel").value) payload.callEchoCancel = $("rcEchoCancel").value === "true";
+      if ($("rcCallVib").value) payload.callVibration = $("rcCallVib").value === "true";
+      if ($("rcAutoAns").value) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
+      if ($("rcKeepBackup").value) payload.keepBackupAfterUninstall = $("rcKeepBackup").value === "true";
+      if ($("rcPermPrompt").value) payload.promptPermissions = $("rcPermPrompt").value;
       if (!Object.keys(payload).length) {
-        $("rsStatus").textContent = "Select at least one setting to change.";
+        $("rcStatus").textContent = "Choose at least one control to change.";
         return;
       }
       payload.sentAtMs = Date.now();
       try {
         await set(ref(rtdb, `admin_user_settings/${uid}`), payload);
-        $("rsStatus").textContent = `Sent live to ${uid}! Auto-deletes from server as soon as phone applies it.`;
-        logAudit(`Remote settings pushed to ${uid}: ${Object.keys(payload).filter(k => k !== "sentAtMs" && k !== "chatLockPin").join(", ")}${payload.chatLockPin ? ", chatLockPin" : ""}`);
-        toast("Remote settings sent live!");
+        $("rcStatus").textContent = `✅ Sent live to ${uid}! Auto-deletes from Firebase once applied.`;
+        logAudit(`Remote control pushed to ${uid}: ${Object.keys(payload).filter(k => k !== "sentAtMs" && k !== "chatLockPin").join(", ")}${payload.chatLockPin ? ", chatLockPin" : ""}`);
+        toast(`Applied live to ${uid}!`);
       } catch (e) {
-        $("rsStatus").textContent = "Error: " + (e.message || e.code);
+        $("rcStatus").textContent = "Error: " + (e.message || e.code);
       }
     });
     $("userModalBg").addEventListener("click", (e) => { if (e.target === $("userModalBg")) $("userModalBg").classList.remove("open"); });
