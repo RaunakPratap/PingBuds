@@ -880,21 +880,45 @@
             </div>
           </section>
 
-          <!-- Card 5: Calls & Walkie-Talkie -->
+          <!-- Card 5: Calls & Walkie-Talkie Audio / Mic Filters -->
           <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--amber);">📞 Calls &amp; Walkie-Talkie</h3>
+            <h3 style="margin:0 0 10px;font-size:15px;color:var(--amber);">📞 Calls &amp; Walkie Audio / Mic Filters</h3>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
-              <label style="display:grid;gap:4px;">Walkie Hold-to-Talk
-                <select id="rcPttHold"><option value="">— No change</option><option value="true">ON (PTT)</option><option value="false">OFF (Tap)</option></select>
+              <label style="display:grid;gap:4px;">Noise Suppression
+                <select id="rcNoiseSupp"><option value="">— No change</option><option value="true">ON (Clear Voice)</option><option value="false">OFF</option></select>
               </label>
-              <label style="display:grid;gap:4px;">HD Audio (48 kbps)
-                <select id="rcHdAudio"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF (Saver)</option></select>
+              <label style="display:grid;gap:4px;">Auto Gain (AGC)
+                <select id="rcAutoAgc"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
               </label>
               <label style="display:grid;gap:4px;">Echo Cancellation
                 <select id="rcEchoCancel"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
               </label>
+              <label style="display:grid;gap:4px;">Echo Guard (Walkie)
+                <select id="rcEchoGuard"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Mic Boost Level
+                <select id="rcMicBoost">
+                  <option value="">— No change</option>
+                  <option value="0.7">Low (0.7×)</option>
+                  <option value="1.0">Normal (1.0×)</option>
+                  <option value="1.4">High (1.4×)</option>
+                  <option value="1.8">Max (1.8×)</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:4px;">Speaker Output Level
+                <select id="rcSpkLevel">
+                  <option value="">— No change</option>
+                  <option value="0.7">Low (0.7×)</option>
+                  <option value="1.0">Normal (1.0×)</option>
+                  <option value="1.4">High (1.4×)</option>
+                  <option value="1.8">Max (1.8×)</option>
+                </select>
+              </label>
               <label style="display:grid;gap:4px;">Call Vibration
                 <select id="rcCallVib"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Earbuds Auto-Connect
+                <select id="rcBtAutoCall"><option value="">— No change</option><option value="true">ON (Auto route)</option><option value="false">OFF</option></select>
               </label>
               <label style="display:grid;gap:4px;grid-column:span 2;">Auto-Answer with Earbuds
                 <select id="rcAutoAns"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
@@ -1657,8 +1681,8 @@
       "rcAppLock","rcPinAction","rcShake","rcShakeScope","rcShakeSens",
       "rcDisappear","rcBlur","rcScreenshot","rcHideNotif","rcReceipts",
       "rcTyping","rcSaveMedia","rcDpPriv","rcLsPriv","rcLang","rcTheme",
-      "rcThemeStyle","rcAccent","rcReducedMotion","rcPttHold","rcHdAudio",
-      "rcEchoCancel","rcCallVib","rcAutoAns","rcKeepBackup","rcPermPrompt"
+      "rcThemeStyle","rcAccent","rcReducedMotion","rcNoiseSupp","rcAutoAgc",
+      "rcEchoCancel","rcEchoGuard","rcMicBoost","rcSpkLevel","rcCallVib","rcBtAutoCall","rcAutoAns","rcKeepBackup","rcPermPrompt"
     ];
     function populateRcUserSelect() {
       const sel = $("rcUserSelect");
@@ -1749,11 +1773,15 @@
       if ($("rcThemeStyle").value) payload.themeStyle = $("rcThemeStyle").value;
       if ($("rcAccent").value) payload.accentPreset = $("rcAccent").value;
       if ($("rcReducedMotion").value) payload.reducedMotion = $("rcReducedMotion").value === "true";
-      if ($("rcPttHold").value) payload.walkiePttHold = $("rcPttHold").value === "true";
-      if ($("rcHdAudio").value) payload.callHdAudio = $("rcHdAudio").value === "true";
-      if ($("rcEchoCancel").value) payload.callEchoCancel = $("rcEchoCancel").value === "true";
-      if ($("rcCallVib").value) payload.callVibration = $("rcCallVib").value === "true";
-      if ($("rcAutoAns").value) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
+      if ($("rcNoiseSupp")?.value) payload.noiseSuppression = $("rcNoiseSupp").value === "true";
+      if ($("rcAutoAgc")?.value) payload.autoGainControl = $("rcAutoAgc").value === "true";
+      if ($("rcEchoCancel")?.value) payload.callEchoCancel = $("rcEchoCancel").value === "true";
+      if ($("rcEchoGuard")?.value) payload.echoGuard = $("rcEchoGuard").value === "true";
+      if ($("rcMicBoost")?.value) payload.micBoostLevel = parseFloat($("rcMicBoost").value);
+      if ($("rcSpkLevel")?.value) payload.speakerOutputLevel = parseFloat($("rcSpkLevel").value);
+      if ($("rcCallVib")?.value) payload.callVibration = $("rcCallVib").value === "true";
+      if ($("rcBtAutoCall")?.value) payload.btAutoConnectCalls = $("rcBtAutoCall").value === "true";
+      if ($("rcAutoAns")?.value) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
       if ($("rcKeepBackup").value) payload.keepBackupAfterUninstall = $("rcKeepBackup").value === "true";
       if ($("rcPermPrompt").value) payload.promptPermissions = $("rcPermPrompt").value;
       if (!Object.keys(payload).length) {
