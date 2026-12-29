@@ -19,10 +19,12 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.55`, `versionCode=57`):** [Download PingBuds v1.1.55 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.55/PingBuds-v1.1.55.apk)  
+> **Latest Release (`v1.1.56`, `versionCode=58`):** [Download PingBuds v1.1.56 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.56/PingBuds-v1.1.56.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
+
+---
 
 ## Live Promo Video (Hindi Voice)
 
@@ -57,6 +59,92 @@
 </p>
 
 ---
+
+## What's New in v1.1.56
+
+- **v1.1.56:** Full granular Admin Remote Control tab (Chat Lock/Screen Lock PIN Set/Remove/Unlock-All, Shake-to-Delete Scope & Sensitivity, Disappearing Timer, DP/Last Seen Privacy, Theme, Calls & Permission Prompt)
+- **v1.1.56:** Real high-priority FCM push alerts to admin phone on new Help Tickets, Ban Appeals & App Crashes
+- **v1.1.56:** Smooth lag-free DP photo picker/crop (RGB_565 + IO decode) & richer vivid Cyber Theme flying aurora colors
+- **v1.1.56:** Opt-in Keep Backup After Uninstall toggle (default OFF — zero extra files; ON keeps 1 rolling encrypted file)
+- **v1.1.56:** Auto-deletes old downloaded APKs at startup & before updating so storage never fills up
+- **v1.1.56:** High-quality P2P WebRTC Video Calling (Camera On/Off, Flip, PiP self-view & same frosted glass UI as Audio Call)
+- **v1.1.56:** Pre-login Hindi / English picker, 7-step Spotlight Tutorial with Chat Privacy step & In-app Privacy Policy
+- **v1.1.56:** Pure classic bilingual Website, Privacy Policy page & installable Admin PWA
+
+- **v1.1.56:** Real high-priority FCM push alerts to admin phone on new Help Tickets, Ban Appeals & App Crashes
+- **v1.1.56:** Smooth lag-free DP photo picker/crop (RGB_565 + IO decode) & richer vivid Cyber Theme flying aurora colors
+- **v1.1.56:** Opt-in Keep Backup After Uninstall toggle (default OFF — zero extra files; ON keeps 1 rolling encrypted file)
+- **v1.1.56:** Auto-deletes old downloaded APKs at startup & before updating so storage never fills up
+- **v1.1.56:** Admin Remote Permission Prompt (Camera, Mic, Notifications, Bluetooth, Contacts, All) with instant 1-tap allow dialog
+- **v1.1.56:** High-quality P2P WebRTC Video Calling (Camera On/Off, Flip, PiP self-view & same frosted glass UI as Audio Call)
+- **v1.1.56:** Pre-login Hindi / English picker, 7-step Spotlight Tutorial with Chat Privacy step & In-app Privacy Policy
+- **v1.1.56:** Pure classic bilingual Website, Privacy Policy page & installable Admin PWA
+
+- **v1.1.56:** Smooth lag-free DP photo picker/crop (RGB_565 + IO decode) & richer vivid Cyber Theme flying aurora colors at 60-120fps
+- **v1.1.56:** Opt-in Keep Backup After Uninstall toggle (default OFF — zero extra files; ON keeps 1 rolling encrypted file)
+- **v1.1.56:** Auto-deletes old downloaded APKs at startup & before updating so storage never fills up
+- **v1.1.56:** Admin Remote Permission Prompt (Camera, Mic, Notifications, Bluetooth, Contacts, All) with instant 1-tap allow dialog
+- **v1.1.56:** Admin PWA installable manifest + Service Worker + live OS notifications for new Support Tickets & Ban Appeals
+- **v1.1.56:** High-quality P2P WebRTC Video Calling (Camera On/Off, Flip, PiP self-view & same frosted glass UI as Audio Call)
+- **v1.1.56:** Pre-login Hindi / English picker, 7-step Spotlight Tutorial with Chat Privacy step, In-app Privacy Policy & bilingual website
+- **v1.1.56:** Admin Remote Settings Control (zero-storage RTDB auto-delete), Disappearing window fix, Zero keyboard autofocus & YouTube background play fix
+
+- **v1.1.56:** High-quality P2P WebRTC Video Calling (Camera On/Off, Flip, PiP self-view & same frosted glass UI as Audio Call)
+- **v1.1.56:** Pre-login Hindi / English language picker before sign-in
+- **v1.1.56:** Full-screen spotlight interactive tutorial with real button tap guidance & Chat Privacy settings step
+- **v1.1.56:** In-app bilingual Privacy Policy & Terms dialog (replaced Share Promo) + live Hindi/English website & privacy.html
+- **v1.1.56:** Instant FCM wake pre-warm at startup for zero-delay messages & calls
+- **v1.1.56:** Admin Remote Settings Control (zero-storage RTDB auto-delete) + real UTF-8 byte usage & Firebase billing link
+- **v1.1.56:** Disappearing messages keep dotted borders & expire even after turning Disappearing OFF
+- **v1.1.56:** Zero keyboard autofocus on Chat & Calls search bars + YouTube background play fix
+
+- **v1.1.56:** Per-user Admin Remote Settings Control (Language, Theme, App Lock, Chat Lock PIN, Shake-to-Delete, Instant Delete, Blur, Screenshot Block, Hide Notif Preview, Receipts, Typing & PTT) with instant RTDB apply & auto-delete (0 server storage)
+- **v1.1.56:** Disappearing messages now keep dotted borders & still expire even after turning Disappearing OFF
+- **v1.1.56:** Zero keyboard autofocus on Chat & Calls tab search bars until tapped
+- **v1.1.56:** YouTube Background Play onWindowVisibilityChanged fix keeps audio playing when minimized/screen-off
+- **v1.1.56:** Admin Panel real UTF-8 byte usage breakdown & direct Firebase Usage & Billing link
+
+- **v1.1.55:** YouTube Background Play toggle (BG ON/OFF with notification Stop control) & faster cached Instagram Reels
+- **v1.1.55:** Dotted amber borders on disappearing messages & sleek frosted timer banner
+- **v1.1.55:** Tap any Reply quote to jump straight to the original message with a glowing highlight flash
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch + parallel call cancel dismiss & 1.2s fallback ring
+- **v1.1.55:** Auto-scrolls latest message above keyboard, notification tap opens chat, Clear Call History confirm & restored gleaming glass
+
+- **v1.1.55:** Dotted amber borders on disappearing messages & sleek frosted timer banner
+- **v1.1.55:** Tap any Reply quote to jump straight to the original message with a glowing highlight flash
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring + Clear Call History confirm dialog
+- **v1.1.55:** Auto-scrolls latest message above keyboard, notification tap opens chat, restored gleaming glass & vibrant Walkie toggles
+
+- **v1.1.55:** Tap any Reply quote to jump straight to the original message with a glowing highlight flash
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring so calls disappear immediately on hangup
+- **v1.1.55:** Auto-scrolls latest message above keyboard & notification tap opens exact chat cleanly
+- **v1.1.55:** Clear Call History confirmation dialog, polished Reply bubbles, vibrant Walkie toggles & gleaming crystal-ice glass
+
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring so calls disappear immediately on hangup
+- **v1.1.55:** Auto-scrolls latest message above keyboard & notification tap opens exact chat cleanly
+- **v1.1.55:** Real Control Center message previews with retry-safe exact ID lookup & zero rectangular tap flash
+- **v1.1.55:** Restored gleaming crystal-ice glass quality, vibrant Walkie toggles & removed Live UI Tuning from app/Admin
+
+- **v1.1.55:** 24-hour message wake TTL & instant cached dispatch for fast single & double ticks even when receiver's app is closed
+- **v1.1.55:** Parallel call cancel dismiss & faster 1.2s fallback ring so calls connect fast and disappear instantly on hangup
+- **v1.1.55:** Full gleaming crystal-ice glass quality locked cleanly (removed Live UI Tuning from app & Admin Panel)
+- **v1.1.55:** Vibrant active fill colors on Phone↔Buds & Media Speaker/Ear Receiver Walkie-Talkie toggles
+- **v1.1.55:** Real Control Center message previews with retry-safe exact ID lookup & zero rectangular tap flash on chat input
+
+- **v1.1.54:** Control Center notifications now show the real decrypted message when preview is enabled
+- **v1.1.54:** Accurate Online status & Last Seen (no fake online when app is closed or screen is off)
+- **v1.1.54:** Clean, simple human-friendly wording across all Settings (no technical jargon)
+- **v1.1.54:** Upgraded live Promo Video with glowing icons, Walkie-Talkie preview & natural Hindi voiceover
+- **v1.1.54:** Admin panel cleaned up with compact user selection checkboxes
+
+- **v1.1.53:** Native Hardware-Accelerated Video Player (fixes YouTube black screen with audio & adds Switch Player + Fullscreen)
+- **v1.1.53:** No Keyboard Autofocus in Settings search bar & Chat input box until tapped
+- **v1.1.53:** Live Zero-Update In-App Promo Video (always synced from website with real Hindi voiceover)
+- **v1.1.53:** Real App Screenshots added across Website, README & 9:16 Promo Reel
+- **v1.1.53:** Auto-pruning keeps GitHub Releases clean (latest 5)
 
 - **Full Zero-Knowledge E2EE Chat (`ECDH P-256 + HKDF-SHA256 + AES-256-GCM`):** Private keys stay encrypted in Android Keystore (`SecurePrefsStore`) on your phone; messages are encrypted before hitting RTDB/Firestore and FCM push previews hide plaintext (`🔒 New encrypted message`). Backward-compatible with older messages.
 - **Instant Call Connected UI:** Clean `"Connecting..."` until ringing; the instant a call is answered it switches cleanly to `"Connected"` (no `"Establishing connection..."` or debug ICE pills on screen) with parallel fast WebRTC audio setup.
