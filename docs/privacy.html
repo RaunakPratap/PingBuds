@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PingBuds Privacy Policy &amp; Terms of Service</title>
+  <meta name="description" content="Official Privacy Policy and Terms &amp; Conditions for PingBuds Android App by Raunak Pratap." />
+  <style>
+    :root {
+      --bg: #040914;
+      --glass: rgba(14, 23, 42, 0.48);
+      --rim: rgba(255, 255, 255, 0.22);
+      --rim-hi: rgba(125, 211, 252, 0.46);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22d3ee;
+      --accent2: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .aurora {
+      position: fixed;
+      inset: -18%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.30), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.24), transparent 34%),
+        radial-gradient(circle at 30% 85%, rgba(168, 85, 247, 0.24), transparent 36%);
+      filter: blur(56px);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 20px 16px 56px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--glass); border: 1px solid var(--rim);
+      backdrop-filter: blur(18px); margin-bottom: 24px;
+    }
+    .brand { color: var(--text); text-decoration: none; font-weight: 900; font-size: 18px; }
+    .lang-toggle { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08); color: #e2e8f0; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .lang-btn.active { background: linear-gradient(100deg, #06b6d4, #10b981); color: #03151a; border-color: transparent; }
+    .card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.10), var(--glass) 35%, rgba(15,23,42,0.40));
+      border: 1px solid var(--rim); border-top-color: var(--rim-hi);
+      border-radius: 26px; padding: 28px 24px; backdrop-filter: blur(18px); margin-bottom: 18px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.42);
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 4.5vw, 38px); background: linear-gradient(110deg,#fff,#a5f3fc,#6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { color: #7dd3fc; font-size: 18px; margin: 22px 0 8px; }
+    p, li { color: var(--muted); font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    a { color: #67e8f9; text-decoration: none; }
+    .hi { display: none; }
+    body.lang-hi .en { display: none; }
+    body.lang-hi .hi { display: block; }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./index.html">← PingBuds</a>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </nav>
+
+    <article class="card">
+      <div class="en">
+        <h1>Privacy Policy &amp; Terms of Service</h1>
+        <p><strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>App:</strong> PingBuds &nbsp;|&nbsp; <strong>Developer:</strong> Raunak Pratap</p>
+
+        <h2>1. Local-First Storage</h2>
+        <p>PingBuds is designed around privacy. Delivered messages, call history, and local call recordings are stored directly on your own Android device. Temporary relay records are automatically deleted from our Firebase servers right after delivery.</p>
+
+        <h2>2. End-to-End Encryption (E2EE)</h2>
+        <p>One-to-one chat messages use on-device encryption (<code>ECDH P-256 + HKDF-SHA256 + AES-256-GCM</code>). Private keys remain locked inside Android Keystore on your phone. Neither PingBuds nor Firebase can read your private messages.</p>
+
+        <h2>3. Minimal Account &amp; Signaling Info</h2>
+        <ul>
+          <li><strong>Profile ID / Name / Optional Photo:</strong> Used so your contacts can recognize and reach you.</li>
+          <li><strong>Optional Phone Number:</strong> Stored only as a one-way SHA-256 hash for friend discovery (never exposed in plain text).</li>
+          <li><strong>Call Signaling:</strong> WebRTC P2P audio and video calls pass through STUN/TURN solely to connect devices and are wiped immediately after hangup.</li>
+        </ul>
+
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Microphone &amp; Bluetooth:</strong> For Walkie-Talkie, voice notes, and HD voice/video calls.</li>
+          <li><strong>Camera:</strong> Strictly for QR code scanning, profile photo, and P2P video calls.</li>
+          <li><strong>Contacts:</strong> Optional matching of friends already using PingBuds (phone numbers hashed on-device).</li>
+          <li><strong>Notifications:</strong> For instant incoming calls, chat replies, and official update notices.</li>
+        </ul>
+
+        <h2>5. Zero Ads &amp; Zero Data Selling</h2>
+        <p>PingBuds contains <strong>no advertisements</strong>, no ad SDKs, and no third-party analytics trackers. We never sell, rent, or trade your personal information.</p>
+
+        <h2>6. User Privacy Controls</h2>
+        <p>Inside the app, you control DP &amp; Last Seen visibility, App Lock, Chat Lock PIN &amp; Fingerprint, Screenshot Block, Blur Messages, Shake-to-Delete, Disappearing Messages, and one-tap Clear Local Media / Support Tickets.</p>
+
+        <h2>7. Terms of Service</h2>
+        <p>By using PingBuds, you agree not to use the app for spam, harassment, unlawful communication, or unauthorized access. Violating accounts may be suspended to keep the community safe. The service is provided "as is" without warranties.</p>
+
+        <h2>8. Contact &amp; Data Deletion</h2>
+        <p>You can delete local chats/media anytime from Settings or reach support directly inside PingBuds → <em>Help &amp; Guide → Contact Support</em>, or via GitHub: <a href="https://github.com/RaunakPratap/PingBuds" rel="noopener">github.com/RaunakPratap/PingBuds</a>.</p>
+      </div>
+
+      <div class="hi">
+        <h1>गोपनीयता नीति व नियम और शर्तें</h1>
+        <p><strong>प्रभावी तिथि:</strong> दिसंबर 2026 &nbsp;|&nbsp; <strong>ऐप:</strong> PingBuds &nbsp;|&nbsp; <strong>डेवलपर:</strong> Raunak Pratap</p>
+
+        <h2>1. लोकल-फ़र्स्ट स्टोरेज</h2>
+        <p>PingBuds को आपकी गोपनीयता को ध्यान में रखकर बनाया गया है। आपके मैसेज, कॉल इतिहास और कॉल रिकॉर्डिंग सीधे आपके अपने फ़ोन में सेव रहते हैं। डिलीवर होते ही अस्थायी डेटा सर्वर से अपने-आप हट जाता है।</p>
+
+        <h2>2. एंड-टू-एंड एन्क्रिप्शन (E2EE)</h2>
+        <p>चैट मैसेज आपके फ़ोन में ही सुरक्षित रूप से एन्क्रिप्ट होते हैं (<code>ECDH P-256 + HKDF-SHA256 + AES-256-GCM</code>)। प्राइवेट कुंजी सिर्फ़ आपके फ़ोन के Android Keystore में रहती है। कोई भी आपके निजी संदेश नहीं पढ़ सकता।</p>
+
+        <h2>3. न्यूनतम जानकारी व सुरक्षित कॉलिंग</h2>
+        <ul>
+          <li><strong>नाम / PingBuds ID / फोटो (वैकल्पिक):</strong> ताकि आपके दोस्त आपको पहचान कर संपर्क कर सकें।</li>
+          <li><strong>मोबाइल नंबर (वैकल्पिक):</strong> केवल एक-तरफ़ा SHA-256 हैश के रूप में सुरक्षित रहता है।</li>
+          <li><strong>कॉल सिग्नलिंग:</strong> P2P ऑडियो और वीडियो कॉल केवल कनेक्ट होने तक उपयोग होती हैं और कॉल कटते ही हटा दी जाती हैं।</li>
+        </ul>
+
+        <h2>4. फ़ोन अनुमतियाँ (Permissions)</h2>
+        <ul>
+          <li><strong>माइक व ब्लूटूथ:</strong> वॉकी-टॉकी, वॉइस नोट और HD ऑडियो/वीडियो कॉल के लिए।</li>
+          <li><strong>कैमरा:</strong> केवल QR स्कैन, प्रोफ़ाइल फोटो और वीडियो कॉल के लिए।</li>
+          <li><strong>कॉन्टैक्ट्स:</strong> वैकल्पिक रूप से दोस्तों को खोजने के लिए (नंबर फ़ोन में ही हैश होते हैं)।</li>
+          <li><strong>नोटिफिकेशन:</strong> तुरंत कॉल रिंग, मैसेज रिप्लाई और ऐप अपडेट सूचना के लिए।</li>
+        </ul>
+
+        <h2>5. कोई विज्ञापन नहीं • डेटा बिक्री नहीं</h2>
+        <p>PingBuds में <strong>कोई विज्ञापन नहीं है</strong> और कोई थर्ड-पार्टी ट्रैकर नहीं है। हम आपका कोई भी डेटा बेचते या साझा नहीं करते।</p>
+
+        <h2>6. आपके प्राइवेसी कंट्रोल</h2>
+        <p>ऐप में आपको DP व Last Seen प्राइवेसी, ऐप लॉक, चैट लॉक PIN व फ़िंगरप्रिंट, स्क्रीनशॉट रोकना, मैसेज धुंधला करना, फ़ोन हिलाकर चैट मिटाना, गायब होने वाले मैसेज और मीडिया साफ़ करने की पूरी छूट मिलती है।</p>
+
+        <h2>7. नियम और शर्तें</h2>
+        <p>PingBuds का उपयोग स्पैम, अवैध गतिविधियों या किसी को परेशान करने के लिए न करें। सुरक्षित अनुभव के लिए नियम तोड़ने वाले अकाउंट बंद किए जा सकते हैं।</p>
+
+        <h2>8. संपर्क व डेटा हटाना</h2>
+        <p>आप सेटिंग्स से कभी भी अपना लोकल डेटा साफ़ कर सकते हैं। मदद के लिए ऐप के <em>सहायता व गाइड → सपोर्ट / शिकायत</em> का उपयोग करें या GitHub पर संपर्क करें: <a href="https://github.com/RaunakPratap/PingBuds" rel="noopener">github.com/RaunakPratap/PingBuds</a>.</p>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('lang-hi', lang === 'hi');
+      document.getElementById('btnEn').classList.toggle('active', lang !== 'hi');
+      document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
+      try { localStorage.setItem('pb_site_lang', lang); } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem('pb_site_lang');
+      if (saved === 'hi') setLang('hi');
+    } catch (e) {}
+  </script>
+</body>
+</html>
