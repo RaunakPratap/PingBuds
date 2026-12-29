@@ -728,10 +728,10 @@
           <div style="display:grid; gap:10px; max-width:740px;">
             <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
             <div class="input-grid-2">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="60" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.58" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="61" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.59" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.58.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.58/PingBuds-v1.1.58.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.59.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.59/PingBuds-v1.1.59.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -951,6 +951,17 @@
             <button class="btn" id="rcResetBtn" type="button">Reset Fields</button>
             <button class="btn btn-primary" id="rcApplyBtn" type="button">⚡ Apply Live to User</button>
           </div>
+        </section>
+
+        <section class="glass panel" style="margin-top:14px;">
+          <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 class="panel-title">🔒 Locked Users & Recent Remote Actions</h2>
+              <div class="sub">Saved locally on this admin device (0 Firebase bytes). Use <b>Quick Unlock</b> anytime if a lock was applied by mistake.</div>
+            </div>
+            <button class="btn" id="rcClearHistoryBtn" type="button" style="font-size:11px;padding:5px 10px;">Clear Log</button>
+          </div>
+          <div id="rcLockHistoryBox" class="sub mono" style="margin-top:8px;display:grid;gap:8px;">No remote actions sent from this device yet.</div>
         </section>
       </div>
 
@@ -1787,13 +1798,76 @@
       payload.sentAtMs = Date.now();
       try {
         await set(ref(rtdb, `admin_user_settings/${uid}`), payload);
-        $("rcStatus").textContent = `✅ Sent live to ${uid}! Auto-deletes from Firebase once applied.`;
-        logAudit(`Remote control pushed to ${uid}: ${Object.keys(payload).filter(k => k !== "sentAtMs" && k !== "chatLockPin").join(", ")}${payload.chatLockPin ? ", chatLockPin" : ""}`);
-        toast(`Applied live to ${uid}!`);
+        const actionKeys = Object.keys(payload).filter(k => k !== "sentAtMs" && k !== "chatLockPin");
+        if (payload.chatLockPin) actionKeys.push("chatLockPin");
+        const matchedUser = allUsers.find(x => String(x.id || "").toUpperCase() === uid);
+        const uLabel = matchedUser?.name ? `${matchedUser.name} (${uid})` : uid;
+        saveRcHistoryEntry({ uid, label: uLabel, ts: Date.now(), actions: actionKeys, lockedApp: payload.appLockEnabled === true, unlockedApp: payload.appLockEnabled === false, setPin: !!payload.chatLockPin, clearedPin: !!payload.clearChatLockPin, lockedAllChats: !!payload.lockAllChats, unlockedAllChats: !!payload.unlockAllChats });
+        $("rcStatus").textContent = `✅ Sent live to ${uLabel}! Auto-deletes from Firebase once applied.`;
+        logAudit(`Remote control pushed to ${uLabel}: ${actionKeys.join(", ")}`);
+        toast(`Applied live to ${uLabel}!`);
       } catch (e) {
         $("rcStatus").textContent = "Error: " + (e.message || e.code);
       }
     });
+
+    const RC_HIST_KEY = "pingbuds_admin_rc_history_v1";
+    function loadRcHistory() {
+      try { return JSON.parse(localStorage.getItem(RC_HIST_KEY) || "[]"); } catch { return []; }
+    }
+    function saveRcHistoryEntry(entry) {
+      const list = [entry, ...loadRcHistory()].slice(0, 50);
+      try { localStorage.setItem(RC_HIST_KEY, JSON.stringify(list)); } catch {}
+      renderRcHistory();
+    }
+    function renderRcHistory() {
+      const box = $("rcLockHistoryBox");
+      if (!box) return;
+      const list = loadRcHistory();
+      if (!list.length) {
+        box.innerHTML = `<div class="sub">No remote actions sent from this device yet.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((item) => {
+        const dt = new Date(item.ts || Date.now()).toLocaleString();
+        const isLockOp = item.lockedApp || item.setPin || item.lockedAllChats;
+        const badge = item.lockedApp ? `<span style="color:#ff5c7c;font-weight:800;">🔒 APP LOCKED</span>`
+          : item.setPin ? `<span style="color:#fbbf24;font-weight:800;">🔐 CHAT PIN SET</span>`
+          : (item.unlockedApp || item.clearedPin || item.unlockedAllChats) ? `<span style="color:#10b981;font-weight:800;">🔓 UNLOCKED</span>`
+          : `<span style="color:#38bdf8;font-weight:700;">⚙️ UPDATED</span>`;
+        const quickBtn = isLockOp
+          ? `<button class="btn" type="button" style="font-size:11px;padding:4px 9px;border-color:rgba(16,185,129,0.55);color:#10b981;" onclick="window.__quickUnlockUser('${item.uid}')">🔓 Quick Unlock</button>`
+          : "";
+        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);">
+          <div>
+            <div>${badge} <b style="color:#fff;">${item.label || item.uid}</b></div>
+            <div style="font-size:11px;opacity:0.75;">${dt} • ${(item.actions || []).join(", ")}</div>
+          </div>
+          ${quickBtn}
+        </div>`;
+      }).join("");
+    }
+    window.__quickUnlockUser = async (uid) => {
+      if (!uid) return;
+      if (!confirm(`Unlock App & remove Chat Lock PIN for ${uid}?`)) return;
+      const payload = { appLockEnabled: false, clearChatLockPin: true, unlockAllChats: true, sentAtMs: Date.now() };
+      try {
+        await set(ref(rtdb, `admin_user_settings/${uid}`), payload);
+        const matchedUser = allUsers.find(x => String(x.id || "").toUpperCase() === uid);
+        const uLabel = matchedUser?.name ? `${matchedUser.name} (${uid})` : uid;
+        saveRcHistoryEntry({ uid, label: uLabel, ts: Date.now(), actions: ["appLockEnabled=false", "clearChatLockPin", "unlockAllChats"], unlockedApp: true, clearedPin: true, unlockedAllChats: true });
+        logAudit(`Quick unlocked ${uLabel}`);
+        toast(`🔓 Quick unlocked ${uLabel}!`);
+      } catch (e) {
+        toast("Unlock failed: " + (e.message || e.code));
+      }
+    };
+    $("rcClearHistoryBtn")?.addEventListener("click", () => {
+      if (!confirm("Clear local remote action history?")) return;
+      try { localStorage.removeItem(RC_HIST_KEY); } catch {}
+      renderRcHistory();
+    });
+    renderRcHistory();
     $("userModalBg").addEventListener("click", (e) => { if (e.target === $("userModalBg")) $("userModalBg").classList.remove("open"); });
 
     window.__toggleBan = async (id, nextBan) => {
