@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.59`, `versionCode=61`):** [Download PingBuds v1.1.59 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.59/PingBuds-v1.1.59.apk)  
+> **Latest Release (`v1.1.60`, `versionCode=62`):** [Download PingBuds v1.1.60 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.60/PingBuds-v1.1.60.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,13 @@
 
 ---
 
-## What's New in v1.1.59
+## What's New in v1.1.60
+
+- **v1.1.60:** Compact crystal-clear frosted glass chat bubbles (Dark emerald/smoked glass & Light mint/white ice)
+- **v1.1.60:** Slim compact glass Audio & Video Call log pills in Chat (tap to redial exact call type)
+- **v1.1.60:** Enhanced Polls: tap 'View votes' to see exact voter names with avatars & clean reply preview
+- **v1.1.60:** Tuned swipe-to-reply threshold (135px) & removed duplicate Video tile from Attachments
+- **v1.1.60:** Circular removable Recent Search contact avatars (no raw typed words saved)
 
 - **v1.1.59:** Clear Incoming Video Call UI with glowing Video badge, camera avatar badge & Video accept button
 - **v1.1.59:** Tap PiP camera box during Video Call to swap Local/Remote full-screen views
