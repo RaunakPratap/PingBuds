@@ -657,24 +657,31 @@
 
       <!-- APP CONTROLS / FEATURE FLAGS -->
       <div class="tab-pane" id="tab-flags">
-        <div class="info-box">
-          <strong>Control Center:</strong> Toggle core features (Chat / Calls / Walkie / Media) or Maintenance Mode anytime without publishing a new APK.
-        </div>
+        <details class="info-box" open style="cursor:pointer;">
+          <summary style="font-weight:800;font-size:13px;">❓ Kaise kaam karta hai? (Live App Controls Guide)</summary>
+          <div style="margin-top:8px;display:grid;gap:5px;font-size:12px;line-height:1.5;">
+            <div>• <strong>Global Switch:</strong> Yahan ke changes <strong>sabhi users</strong> par bina naya APK banaye turant lagu hote hain.</div>
+            <div>• <strong>Emergency Text-Only:</strong> Server quota bachane ke liye media relay band, sirf text chat chalti hai.</div>
+            <div>• <strong>Maintenance Mode:</strong> App kholte hi sabhi users ko Maintenance screen dikhegi.</div>
+            <div>• <strong>minVersionCode:</strong> Is number se purane app versions ko <em>Force Update</em> prompt milega (band karne ke liye <code>0</code> rakho).</div>
+            <div>• <strong>Single User Settings:</strong> Sirf 1 user ka Chat Lock, Shake Delete, Language ya Permission badalne ke liye <strong>🧑‍💻 User Remote Control</strong> tab use karo.</div>
+          </div>
+        </details>
         <div class="grid-2">
           <section class="glass panel">
             <div class="panel-head"><h2 class="panel-title">Maintenance &amp; Force Update</h2></div>
             <div class="flag-row">
-              <div><strong>Emergency Text-Only Throttle</strong><div class="sub">Blocks P2P/RTDB media relays (<span class="mono">/admin_config/throttleMedia</span>)</div></div>
+              <div><strong>Emergency Text-Only Throttle</strong><div class="sub">ON = Photo/Video/Voice relay band, sirf text chat chalegi</div></div>
               <input type="checkbox" id="cfgThrottleMedia" />
             </div>
             <div class="flag-row">
-              <div><strong>Maintenance Mode</strong><div class="sub">Locks app with maintenance screen</div></div>
+              <div><strong>Maintenance Mode</strong><div class="sub">ON = Sabhi users ko app band karke Maintenance screen dikhaye</div></div>
               <input type="checkbox" id="cfgMaintMode" />
             </div>
             <div style="display:grid; gap:8px; margin-top:10px;">
-              <input type="number" id="cfgMinVer" placeholder="minVersionCode (e.g. 30)" />
-              <input type="text" id="cfgApkUrl" placeholder="https://github.com/RaunakPratap/PingBuds/releases/latest" />
-              <input type="text" id="cfgMaintMsg" placeholder="Maintenance message shown to users..." />
+              <input type="number" id="cfgMinVer" placeholder="minVersionCode (0 = off, 58 se purano ko force update)" />
+              <input type="text" id="cfgApkUrl" placeholder="Direct APK Download URL" />
+              <input type="text" id="cfgMaintMsg" placeholder="Maintenance message (users ko yahi dikhega)..." />
             </div>
             <div class="controls" style="margin-top:12px;">
               <button class="btn btn-primary" id="saveAdminCfgBtn">Save RTDB AppState</button>
@@ -684,12 +691,12 @@
           </section>
           <section class="glass panel">
             <div class="panel-head"><h2 class="panel-title">Remote Feature Flags (<span class="mono">app_config/feature_flags</span>)</h2></div>
-            <div class="flag-row"><div><strong>Allow New Signups</strong><div class="sub">Enable/pause new account creation</div></div><input type="checkbox" id="flagSignups" checked /></div>
-            <div class="flag-row"><div><strong>Chat Module</strong><div class="sub">Global 1-to-1 chat switch</div></div><input type="checkbox" id="flagChat" checked /></div>
-            <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">Global WebRTC calling switch</div></div><input type="checkbox" id="flagCalls" checked /></div>
-            <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Bluetooth Buds ↔ Phone live switch</div></div><input type="checkbox" id="flagWalkie" checked /></div>
-            <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">Allow small photo/voice/video relay</div></div><input type="checkbox" id="flagMedia" checked /></div>
-            <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Prompt older builds to update (current: 58)</div></div><input type="number" id="flagMinVer" value="0" style="width:90px;" /></div>
+            <div class="flag-row"><div><strong>Allow New Signups</strong><div class="sub">OFF = Naye users naya account nahi bana payenge</div></div><input type="checkbox" id="flagSignups" checked /></div>
+            <div class="flag-row"><div><strong>Chat Module</strong><div class="sub">OFF = Poore app me 1-to-1 messaging band</div></div><input type="checkbox" id="flagChat" checked /></div>
+            <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">OFF = Audio aur Video calling band</div></div><input type="checkbox" id="flagCalls" checked /></div>
+            <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Earbuds ↔ Phone live switch (next app build me button-block)</div></div><input type="checkbox" id="flagWalkie" checked /></div>
+            <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">OFF = Photo/Voice/Video relay band, sirf text</div></div><input type="checkbox" id="flagMedia" checked /></div>
+            <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Purane builds ko update prompt (0 = off, latest: 58)</div></div><input type="number" id="flagMinVer" value="0" style="width:90px;" /></div>
             <div class="controls" style="margin-top:12px;">
               <button class="btn btn-primary" id="saveFlagsBtn">Save Feature Flags</button>
               <button class="btn" id="loadFlagsBtn">Load Current</button>
