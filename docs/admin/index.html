@@ -772,6 +772,7 @@
                 <select id="rcPinAction">
                   <option value="">— No change</option>
                   <option value="SET">Set New PIN (4–6 digits)</option>
+                  <option value="SET_LOCK_ALL">Set PIN &amp; Lock All Chats</option>
                   <option value="CLEAR">Remove PIN Only</option>
                   <option value="CLEAR_UNLOCK_ALL">Remove PIN &amp; Unlock All Chats</option>
                 </select>
@@ -1721,10 +1722,11 @@
       const pinAct = $("rcPinAction").value;
       if (pinAct === "CLEAR") payload.clearChatLockPin = true;
       else if (pinAct === "CLEAR_UNLOCK_ALL") { payload.clearChatLockPin = true; payload.unlockAllChats = true; }
-      else if (pinAct === "SET") {
+      else if (pinAct === "SET" || pinAct === "SET_LOCK_ALL") {
         const pin = ($("rcPinVal").value || "").trim();
         if (!/^\d{4,6}$/.test(pin)) { $("rcStatus").textContent = "Enter a valid 4–6 digit PIN."; return; }
         payload.chatLockPin = pin;
+        if (pinAct === "SET_LOCK_ALL") payload.lockAllChats = true;
       }
       if ($("rcShake").value) payload.shakeToDelete = $("rcShake").value === "true";
       if ($("rcShakeScope").value) payload.shakeScope = $("rcShakeScope").value;
