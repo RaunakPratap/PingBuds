@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.57`, `versionCode=59`):** [Download PingBuds v1.1.57 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.57/PingBuds-v1.1.57.apk)  
+> **Latest Release (`v1.1.58`, `versionCode=60`):** [Download PingBuds v1.1.58 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.58/PingBuds-v1.1.58.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,27 @@
 
 ---
 
-## What's New in v1.1.57
+## What's New in v1.1.58
+
+- **v1.1.58:** Default WhatsApp-style clean chat bubbles & compact borderless Video Call controls
+- **v1.1.58:** WhatsApp-style Polls in Chat attachments (Single & Multiple choice, live E2EE votes)
+- **v1.1.58:** 1000+ emojis across 11 scrollable categories including Home, Temples, Festivals, Travel & Flags
+- **v1.1.58:** Highlighted glass input boxes everywhere & direct directory search from Chat bar (removed Start New Chat box)
+- **v1.1.58:** Tap any in-chat Call log bubble to redial exact Audio or Video call + instant missed call logs on receiver
+- **v1.1.58:** Unbypassable Admin Remote App/Chat Lock, Walkie Audio Filters, Admin PWA alerts & low-battery/GPU optimizations
+
+- **v1.1.58:** New Chat (+) contacts picker is now full-screen with active theme & LiquidGlassBackdrop
+- **v1.1.58:** Rebuilt LiquidGlassBackdrop with 3 GPU-light radial glow orbs + cached static Matrix HUD grid (zero hang, locked 60-120fps)
+- **v1.1.58:** Fixed Admin Remote Control listener to wait for Firebase Auth + auto-reattach + one-shot fetch on startup/resume (100% instant delivery & auto-delete)
+- **v1.1.58:** Removed 'Internet HD Call & Chat' subtitle under PingBuds on Chat & Calls tabs (kept Bluetooth status on Walkie-Talkie tab)
+- **v1.1.58:** Simplified Settings by collapsing Audio & Walkie-Talkie Filters card by default
+- **v1.1.58:** Safe runCatching guard around App Lock credential launcher
+
+- **v1.1.58:** Rebuilt LiquidGlassBackdrop with 3 GPU-light radial glow orbs + cached static Matrix HUD grid (zero hang, locked 60-120fps)
+- **v1.1.58:** Fixed Admin Remote Control listener to wait for Firebase Auth + auto-reattach + one-shot fetch on startup/resume (100% instant delivery & auto-delete)
+- **v1.1.58:** Removed 'Internet HD Call & Chat' subtitle under PingBuds on Chat & Calls tabs (kept Bluetooth status on Walkie-Talkie tab)
+- **v1.1.58:** Simplified Settings by collapsing Audio & Walkie-Talkie Filters card by default
+- **v1.1.58:** Safe runCatching guard around App Lock credential launcher
 
 - **v1.1.57:** Fixed Video Call crash on answer (process-safe shared EglBase, safe video codec factories, 480x640 universal capture & reads true doc.isVideo flag)
 - **v1.1.57:** Live Audio-to-Video upgrade button inside active Audio Call UI (seamlessly switches both phones)
