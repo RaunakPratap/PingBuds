@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#050816" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>PingBuds Ultra Admin — Control Center</title>
   <style>
     :root {
@@ -251,21 +255,31 @@
     body.theme-light .tuning-field { background: rgba(255,255,255,0.62); border-color: rgba(15,23,42,0.10); }
     .tuning-field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.35px; }
     .tuning-field input { width: 100%; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .panel, .kpi, .card, .main, .shell, .topbar, .topbar-left, .controls { min-width: 0; max-width: 100%; }
+    #authStatus { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     @media (max-width: 720px) {
       .shell { grid-template-columns: 1fr; }
-      .main { padding: 10px 10px 36px; }
-      .topbar { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
-      .topbar .controls { width: 100%; justify-content: flex-start; gap: 6px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
-      .topbar .controls .btn { white-space: nowrap; flex-shrink: 0; }
-      .page-title { font-size: 15px; }
-      .grid-2, .input-grid-2 { grid-template-columns: 1fr !important; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .main { padding: 8px 8px 34px; width: 100%; }
+      .topbar { display: flex; flex-direction: column; align-items: stretch; padding: 10px; gap: 8px; }
+      .topbar-left { width: 100%; display: flex; align-items: center; gap: 10px; }
+      .topbar .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; overflow: visible; }
+      .topbar .controls .btn { width: 100%; min-width: 0; padding: 7px 6px; font-size: 11.5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .page-title { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #authStatus { font-size: 11px; }
+      .grid-2, .input-grid-2 { grid-template-columns: 1fr !important; gap: 10px !important; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi { padding: 10px 11px; }
+      .kpi-val { font-size: 20px; }
+      .kpi-sub { font-size: 10.5px; }
       .dl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .panel { padding: 13px !important; }
-      .btn { min-height: 38px; padding: 8px 12px; font-size: 12.5px; }
-      input[type="text"], input[type="search"], input[type="number"], select, textarea { min-height: 40px; font-size: 14px; }
+      .panel { padding: 12px !important; border-radius: 16px; }
+      .panel-title { font-size: 14.5px; }
+      .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
+      input[type="text"], input[type="search"], input[type="number"], select, textarea { min-height: 39px; font-size: 13.5px; width: 100%; }
       .modal { padding: 14px; max-height: 94vh; border-radius: 18px; }
-      .kv { grid-template-columns: 100px 1fr; }
+      .kv { grid-template-columns: 92px 1fr; }
       #tab-remotecontrol section > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
     }
     .table-wrap { overflow-x: auto; }
@@ -382,9 +396,9 @@
         </div>
         <div class="controls">
           <button class="btn btn-sm" id="pwaAlertBtn" title="Enable live notifications for new Support Tickets &amp; Appeals">🔔 Alerts</button>
-          <button class="btn btn-sm" id="deepCleanBtn" title="Purge expired relays, ended calls, resolved tickets &amp; trim audit logs">🧹 Clean Firebase</button>
+          <button class="btn btn-sm" id="deepCleanBtn" title="Purge expired relays, ended calls, resolved tickets &amp; trim audit logs">🧹 Clean</button>
           <button class="btn btn-sm" id="quickThemeBtn" title="Toggle Light / Dark theme">🌗 Theme</button>
-          <button class="btn btn-sm" id="refreshBtn">↻ Refresh</button>
+          <button class="btn btn-sm" id="refreshBtn">↻ Sync</button>
           <button class="btn btn-primary btn-sm" id="signInBtn">Sign In</button>
           <button class="btn btn-danger btn-sm hidden" id="signOutBtn">Sign Out</button>
         </div>
@@ -424,8 +438,10 @@
               <button class="btn btn-sm" onclick="window.__goTab('flags')">App Feature Flags</button>
               <button class="btn btn-sm" onclick="window.__goTab('chats')">Inspect Queue</button>
             </div>
-            <h3 class="panel-title" style="margin-bottom:8px;">Top Releases</h3>
-            <div id="overviewReleases" class="sub">Loading...</div>
+            <details style="margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);">
+              <summary style="cursor:pointer;font-weight:800;font-size:13px;color:var(--cyan);">📦 Top Releases (tap to view)</summary>
+              <div id="overviewReleases" class="sub" style="margin-top:10px;">Loading...</div>
+            </details>
           </section>
         </div>
         <section class="glass panel">
