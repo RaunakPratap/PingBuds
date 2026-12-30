@@ -728,10 +728,10 @@
           <div style="display:grid; gap:10px; max-width:740px;">
             <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
             <div class="input-grid-2">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="62" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.60" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="63" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.61" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.60.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.60/PingBuds-v1.1.60.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.61.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.61/PingBuds-v1.1.61.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -951,8 +951,25 @@
             <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none;">
               <input type="checkbox" id="rcAutoClear" checked /> Auto-clear
             </label>
+            <button class="btn" id="rcFetchCurrentBtn" type="button">📡 Fetch Current Settings</button>
             <button class="btn" id="rcResetBtn" type="button">Reset Fields</button>
             <button class="btn btn-primary" id="rcApplyBtn" type="button">⚡ Apply Live to User</button>
+          </div>
+        </section>
+
+        <section class="glass panel" style="margin-top:14px;">
+          <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 class="panel-title">☁️ Cloudflare Worker + D1 + Backblaze B2 Hub</h2>
+              <div class="sub">Single place to view D1 users, offline queues, 24h statuses, B2 encrypted media usage &amp; Worker secrets health.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input type="text" id="edgeWorkerUrlInput" placeholder="https://pingbuds-backend.xxx.workers.dev" style="min-width:240px;font-size:12px;" />
+              <button class="btn btn-primary" id="edgeRefreshBtn" type="button">↻ Refresh Edge Stats</button>
+            </div>
+          </div>
+          <div id="edgeStatsGrid" class="sub mono" style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;">
+            Set your deployed Cloudflare Worker URL above to inspect D1 + Backblaze B2 live.
           </div>
         </section>
 
@@ -1753,6 +1770,54 @@
       updateRcSelectedInfo();
     };
     $("rcResetBtn")?.addEventListener("click", () => resetRemoteControlFields(false));
+    $("rcFetchCurrentBtn")?.addEventListener("click", async () => {
+      const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
+      if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
+      const workerBase = (localStorage.getItem("pingbuds_worker_url") || "").trim().replace(/\/$/, "");
+      if (!workerBase) {
+        const entered = (prompt("Enter deployed Cloudflare Worker URL (e.g. https://pingbuds-backend.xxx.workers.dev):") || "").trim().replace(/\/$/, "");
+        if (!entered) return;
+        localStorage.setItem("pingbuds_worker_url", entered);
+      }
+      const base = (localStorage.getItem("pingbuds_worker_url") || "").trim().replace(/\/$/, "");
+      try {
+        const tok = await auth.currentUser?.getIdToken?.();
+        const res = await fetch(`${base}/api/admin/settings/${encodeURIComponent(uid)}`, {
+          headers: { Authorization: `Bearer ${tok || ""}` }
+        });
+        const data = await res.json();
+        if (!data.ok || !data.settings) {
+          $("rcStatus").textContent = `No live snapshot yet for ${uid} (user app may be offline or older version).`;
+          return;
+        }
+        const s = data.settings;
+        const setSel = (id, v) => { if ($(id) && v !== undefined && v !== null) $(id).value = String(v); };
+        setSel("rcAppLock", s.appLockEnabled);
+        setSel("rcShake", s.shakeToDelete);
+        setSel("rcShakeScope", s.shakeScope);
+        setSel("rcBlur", s.blurMessages);
+        setSel("rcScreenshot", s.preventScreenshot);
+        setSel("rcHideNotif", s.hideNotifPreview);
+        setSel("rcReceipts", s.readReceipts);
+        setSel("rcTyping", s.typingIndicator);
+        setSel("rcSaveMedia", s.saveMediaToGallery);
+        setSel("rcKeepBackup", s.keepBackupAfterUninstall);
+        setSel("rcReducedMotion", s.reducedMotion);
+        setSel("rcEchoCancel", s.callEchoCancel);
+        setSel("rcCallVib", s.callVibration);
+        setSel("rcAutoAns", s.callAutoAnswerEarbuds);
+        if ($("rcLang") && s.lang) $("rcLang").value = s.lang === "ENGLISH" ? "EN" : "HI";
+        if ($("rcTheme") && s.themeMode) $("rcTheme").value = s.themeMode;
+        if ($("rcThemeStyle") && s.themeStyle) $("rcThemeStyle").value = s.themeStyle;
+        if ($("rcAccent") && s.accentPreset) $("rcAccent").value = s.accentPreset;
+        if ($("rcDpPriv") && s.dpPrivacy) $("rcDpPriv").value = s.dpPrivacy;
+        if ($("rcLsPriv") && s.lastSeenPrivacy) $("rcLsPriv").value = s.lastSeenPrivacy;
+        $("rcStatus").textContent = `✅ Fetched current settings for ${uid} (${new Date(data.updatedAtMs || Date.now()).toLocaleTimeString()}).`;
+        toast(`Loaded current settings for ${uid}`);
+      } catch (e) {
+        $("rcStatus").textContent = "Fetch failed: " + (e.message || e);
+      }
+    });
     $("rcApplyBtn")?.addEventListener("click", async () => {
       const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
       if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
@@ -1818,6 +1883,35 @@
         toast(`Applied live to ${uLabel}!`);
       } catch (e) {
         $("rcStatus").textContent = "Error: " + (e.message || e.code);
+      }
+    });
+
+    const EDGE_URL_KEY = "pingbuds_worker_url";
+    if ($("edgeWorkerUrlInput")) $("edgeWorkerUrlInput").value = localStorage.getItem(EDGE_URL_KEY) || "";
+    $("edgeRefreshBtn")?.addEventListener("click", async () => {
+      const base = (($("edgeWorkerUrlInput")?.value || "").trim()).replace(/\/$/, "");
+      if (!base) { toast("Enter Worker URL first."); return; }
+      localStorage.setItem(EDGE_URL_KEY, base);
+      const box = $("edgeStatsGrid");
+      if (box) box.innerHTML = `<div class="sub">Loading Worker + D1 + B2 stats...</div>`;
+      try {
+        const tok = await auth.currentUser?.getIdToken?.();
+        const res = await fetch(`${base}/api/admin/overview`, { headers: { Authorization: `Bearer ${tok || ""}` } });
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || "Failed");
+        const mb = ((d.mediaBytes || 0) / (1024 * 1024)).toFixed(2);
+        const card = (label, val, col = "#38bdf8") => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);"><div style="font-size:10px;opacity:0.7;">${label}</div><div style="font-size:17px;font-weight:800;color:${col};margin-top:2px;">${val}</div></div>`;
+        if (box) box.innerHTML = [
+          card("D1 Users", d.users, "#10b981"),
+          card("Offline Msg Queue", d.offlineMessages, "#38bdf8"),
+          card("Active 24h Status", d.activeStatuses, "#a855f7"),
+          card("B2 Media Files", `${d.mediaCount} (${mb} MB)`, "#f59e0b"),
+          card("Remote Queue", d.remoteQueue, "#fb7185"),
+          card("B2 / FCM Secrets", `${d.b2Configured ? "B2 ✅" : "B2 ⚠️"} • ${d.fcmConfigured ? "FCM ✅" : "FCM ⚠️"}`, d.b2Configured ? "#10b981" : "#fbbf24")
+        ].join("");
+        toast("Edge stats refreshed!");
+      } catch (e) {
+        if (box) box.innerHTML = `<div style="color:#fb7185;">Failed: ${e.message || e}</div>`;
       }
     });
 
