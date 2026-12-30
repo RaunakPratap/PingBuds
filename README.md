@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.63`, `versionCode=65`):** [Download PingBuds v1.1.63 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.63/PingBuds-v1.1.63.apk)  
+> **Latest Release (`v1.1.64`, `versionCode=66`):** [Download PingBuds v1.1.64 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.64/PingBuds-v1.1.64.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,12 @@
 
 ---
 
-## What's New in v1.1.63
+## What's New in v1.1.64
+
+- **v1.1.64:** All 8 users & block lists migrated to Cloudflare D1 (20ms edge speed, 5M reads/day free)
+- **v1.1.64:** Live 2-way Block List sync between phone Room DB & Cloudflare D1 (Admin unblock/block updates phone instantly via WebSocket)
+- **v1.1.64:** Support tickets & app_config D1 backend endpoints live on Cloudflare Worker
+- **v1.1.64:** Includes all v1.1.63 features: Direct Share + Add to Status, Offline Call Ringing v4, Offline Msg fix, 0ms deduplicated search, Hidden blocked users, Clean Long-Press, My Profile QR/Share/Phone/Logout, Classic Theme & Settings Search
 
 - **v1.1.63:** Direct share photos, videos, PDF, ZIP, APK, audio & links into PingBuds with new top Add to Status card & multi-select contacts
 - **v1.1.63:** Offline call ringing fix (new high-priority v4 ringtone/vibration channel for closed/backgrounded phones)
