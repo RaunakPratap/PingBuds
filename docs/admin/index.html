@@ -961,15 +961,20 @@
             </div>
           </section>
 
-          <!-- Card 7: User Block List Manager (Live Firestore users/{uid}/blocked) -->
+          <!-- Card 7: User Block List Manager (Live Firestore users/{uid}/blockedUsers) -->
           <section class="glass panel">
             <h3 style="margin:0 0 6px;font-size:15px;color:var(--red);">🚫 Block List Manager</h3>
-            <div class="sub" style="margin-bottom:10px;">View &amp; unblock users blocked by the selected user — or inspect all blocks across the app.</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <input type="text" id="rcBlockPeerInput" placeholder="Peer ID (e.g. VIKAS-2450)" style="flex:1;min-width:130px;text-transform:uppercase;" />
-              <button class="btn btn-danger btn-sm" id="rcAddBlockBtn" type="button">+ Block</button>
-              <button class="btn btn-sm" id="rcReloadBlockBtn" type="button" title="Reload selected user's blocks">↻</button>
-              <button class="btn btn-sm" id="rcLoadAllBlocksBtn" type="button">All Blocks</button>
+            <div class="sub" style="margin-bottom:10px;">Shows users blocked by the selected user. Search &amp; pick from dropdown to block or click Unblock.</div>
+            <div style="display:grid;gap:8px;margin-bottom:10px;">
+              <input type="search" id="rcBlockPeerSearch" placeholder="🔍 Search user to block by name, ID, email..." />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="rcBlockPeerSelect" style="flex:1;min-width:160px;">
+                  <option value="">— Select user to block —</option>
+                </select>
+                <button class="btn btn-danger btn-sm" id="rcAddBlockBtn" type="button">+ Block</button>
+                <button class="btn btn-sm" id="rcReloadBlockBtn" type="button" title="Reload selected user's blocks">↻</button>
+                <button class="btn btn-sm" id="rcLoadAllBlocksBtn" type="button">All Blocks</button>
+              </div>
             </div>
             <div id="rcBlockListWrap" class="sub">Select a user above or click "All Blocks" to view blocked contacts.</div>
           </section>
@@ -1789,7 +1794,25 @@
         }).join("");
       if (prevVal && filtered.some((u) => u.id === prevVal)) sel.value = prevVal;
       updateRcSelectedInfo();
+      populateRcBlockPeerSelect();
     }
+    function populateRcBlockPeerSelect() {
+      const bSel = $("rcBlockPeerSelect");
+      if (!bSel) return;
+      const q = String($("rcBlockPeerSearch")?.value || "").trim().toLowerCase();
+      const targetUid = String($("rcUserSelect")?.value || window.__activeSettingsUid || "").trim().toUpperCase();
+      const prev = bSel.value;
+      const list = (allUsers || []).filter((u) => {
+        if (!u?.id || u.id === targetUid) return false;
+        if (!q) return true;
+        return [u.name, u.id, u.email, u.username, u.phoneDisplay, u.phone]
+          .some((f) => String(f || "").toLowerCase().includes(q));
+      });
+      bSel.innerHTML = `<option value="">— Select user to block (${list.length}) —</option>` +
+        list.map((u) => `<option value="${esc(u.id)}">${esc(u.name || u.id)} (@${esc(u.id)})</option>`).join("");
+      if (prev && list.some((u) => u.id === prev)) bSel.value = prev;
+    }
+    $("rcBlockPeerSearch")?.addEventListener("input", populateRcBlockPeerSelect);
     function updateRcSelectedInfo() {
       const uid = $("rcUserSelect")?.value || "";
       const info = $("rcSelectedInfo");
@@ -1827,7 +1850,7 @@
       if (!auth.currentUser) { wrap.innerHTML = '<div class="sub">Sign in first to load block list.</div>'; return; }
       wrap.innerHTML = '<div class="sub">Loading block list...</div>';
       try {
-        const snap = await getDocs(collection(db, "users", uid, "blocked"));
+        const snap = await getDocs(collection(db, "users", uid, "blockedUsers"));
         if (snap.empty) {
           wrap.innerHTML = '<div class="sub">No blocked users for ' + esc(uid) + '.</div>';
           return;
@@ -1853,7 +1876,7 @@
     window.__adminUnblockPeer = async (uid, peer) => {
       if (!auth.currentUser || !uid || !peer) return;
       try {
-        await deleteDoc(doc(db, "users", uid, "blocked", peer));
+        await deleteDoc(doc(db, "users", uid, "blockedUsers", peer));
         toast("Unblocked " + peer + " for " + uid);
         window.__loadRcBlockList(uid);
       } catch (e) { toast("Unblock error: " + (e.message || e), true); }
@@ -1871,7 +1894,7 @@
         const rows = [];
         await Promise.all(usersToScan.map(async (u) => {
           try {
-            const snap = await getDocs(collection(db, "users", u.id, "blocked"));
+            const snap = await getDocs(collection(db, "users", u.id, "blockedUsers"));
             snap.docs.forEach((dc) => {
               const d = dc.data() || {};
               const peer = String(d.uniqueId || dc.id).toUpperCase();
@@ -1938,18 +1961,19 @@
     });
     $("rcAddBlockBtn")?.addEventListener("click", async () => {
       const uid = String($("rcUserSelect")?.value || window.__activeSettingsUid || "").trim().toUpperCase();
-      const peer = String($("rcBlockPeerInput")?.value || "").trim().toUpperCase();
-      if (!uid) return toast("Select a user first", true);
-      if (!peer) return toast("Enter Peer ID to block", true);
+      const peer = String($("rcBlockPeerSelect")?.value || "").trim().toUpperCase();
+      if (!uid) return toast("Select target user above first", true);
+      if (!peer) return toast("Select a user from dropdown to block", true);
       if (uid === peer) return toast("Cannot block self", true);
       if (!auth.currentUser) return toast("Sign in first", true);
       try {
-        await setDoc(doc(db, "users", uid, "blocked", peer), {
+        const pm = (allUsers || []).find((x) => x.id === peer);
+        await setDoc(doc(db, "users", uid, "blockedUsers", peer), {
           uniqueId: peer,
+          name: pm?.name || peer,
           blockedAtMs: Date.now(),
           addedByAdmin: true
         });
-        if ($("rcBlockPeerInput")) $("rcBlockPeerInput").value = "";
         toast("Blocked " + peer + " for " + uid);
         window.__loadRcBlockList(uid);
       } catch (e) { toast("Block error: " + (e.message || e), true); }
