@@ -2007,7 +2007,15 @@
           if ($(id)) window.__rcBaseline[id] = String($(id).value || "");
         });
         const tsTxt = updatedAtMs ? new Date(updatedAtMs).toLocaleString() : "latest";
-        $("rcStatus").textContent = `✅ Loaded current settings for ${uid} (${sourceLabel} • ${tsTxt}).${s.hasChatPin ? " • Chat PIN: SET 🔐" : ""}`;
+        const verTxt = s.appVersionName ? `v${s.appVersionName} (${s.appVersionCode || "?"})` : (s.appVersion || "older APK");
+        const devTxt = s.deviceModel ? ` • ${s.deviceModel}` : "";
+        const infoEl = $("rcSelectedInfo");
+        if (infoEl) {
+          const u = allUsers.find((x) => x.id === uid);
+          const onTxt = isReallyOnline(uid) ? "Online now — applies instantly!" : "Offline — applies on next open";
+          infoEl.textContent = `Target: ${u?.name || uid} (${uid}) • App: ${verTxt}${devTxt} • ${onTxt}`;
+        }
+        $("rcStatus").textContent = `✅ Loaded ${uid} • App ${verTxt}${devTxt} (${sourceLabel} • ${tsTxt}).${s.hasChatPin ? " • Chat PIN: SET 🔐" : ""}`;
         toast(`Loaded settings for ${uid}`);
       };
       const base = (localStorage.getItem("pingbuds_worker_url") || "https://pingbuds-backend.raunakpratap428.workers.dev").trim().replace(/\/$/, "");
