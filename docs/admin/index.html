@@ -1825,6 +1825,7 @@
     }
     function resetRemoteControlFields(silent = false) {
       RC_SELECT_IDS.forEach((k) => { if ($(k)) $(k).value = ""; });
+      window.__rcBaseline = {};
       if ($("rcPinVal")) $("rcPinVal").value = "";
       if ($("rcPinRow")) $("rcPinRow").style.display = "none";
       if (!silent && $("rcStatus")) $("rcStatus").textContent = "All fields reset.";
@@ -1841,7 +1842,12 @@
         window.__loadRcBlockList(window.__activeSettingsUid);
       }
     });
-    document.querySelector('[data-tab="remotecontrol"]')?.addEventListener("click", populateRcUserSelect);
+    document.querySelector('[data-tab="remotecontrol"]')?.addEventListener("click", () => {
+      populateRcUserSelect();
+      if (typeof window.__loadRcBlockList === "function") {
+        window.__loadRcBlockList($("rcUserSelect")?.value || window.__activeSettingsUid || "");
+      }
+    });
     window.__loadRcBlockList = async (uid) => {
       uid = String(uid || "").trim().toUpperCase();
       const wrap = $("rcBlockListWrap");
@@ -1988,6 +1994,11 @@
         if ($("rcDpPriv") && s.dpPrivacy) $("rcDpPriv").value = s.dpPrivacy;
         if ($("rcLsPriv") && s.lastSeenPrivacy) $("rcLsPriv").value = s.lastSeenPrivacy;
         if ($("rcStatusPriv") && s.statusPrivacy) $("rcStatusPriv").value = s.statusPrivacy;
+        // Save exact baseline snapshot so Apply Live sends ONLY fields the Admin ACTUALLY CHANGED!
+        window.__rcBaseline = {};
+        RC_SELECT_IDS.forEach((id) => {
+          if ($(id)) window.__rcBaseline[id] = String($(id).value || "");
+        });
         const tsTxt = updatedAtMs ? new Date(updatedAtMs).toLocaleString() : "latest";
         $("rcStatus").textContent = `✅ Loaded current settings for ${uid} (${sourceLabel} • ${tsTxt}).${s.hasChatPin ? " • Chat PIN: SET 🔐" : ""}`;
         toast(`Loaded settings for ${uid}`);
@@ -2016,8 +2027,14 @@
     $("rcApplyBtn")?.addEventListener("click", async () => {
       const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
       if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
+      const base = window.__rcBaseline || {};
+      const changed = (id) => {
+        const el = $(id);
+        if (!el || el.value === "") return false;
+        return String(el.value) !== String(base[id] ?? "");
+      };
       const payload = {};
-      if ($("rcAppLock").value) payload.appLockEnabled = $("rcAppLock").value === "true";
+      if (changed("rcAppLock")) payload.appLockEnabled = $("rcAppLock").value === "true";
       const pinAct = $("rcPinAction").value;
       if (pinAct === "CLEAR") payload.clearChatLockPin = true;
       else if (pinAct === "CLEAR_UNLOCK_ALL") { payload.clearChatLockPin = true; payload.unlockAllChats = true; }
@@ -2027,43 +2044,46 @@
         payload.chatLockPin = pin;
         if (pinAct === "SET_LOCK_ALL") payload.lockAllChats = true;
       }
-      if ($("rcShake").value) payload.shakeToDelete = $("rcShake").value === "true";
-      if ($("rcShakeScope").value) payload.shakeScope = $("rcShakeScope").value;
-      if ($("rcShakeSens").value) payload.shakeSensitivity = parseFloat($("rcShakeSens").value);
-      if ($("rcDisappear").value !== "") {
+      if (changed("rcShake")) payload.shakeToDelete = $("rcShake").value === "true";
+      if (changed("rcShakeScope")) payload.shakeScope = $("rcShakeScope").value;
+      if (changed("rcShakeSens")) payload.shakeSensitivity = parseFloat($("rcShakeSens").value);
+      if (changed("rcDisappear")) {
         const mins = parseInt($("rcDisappear").value, 10);
         payload.disappearMinutes = mins;
         payload.instantDeleteAfterSeen = mins === -1;
       }
-      if ($("rcBlur").value) payload.blurMessages = $("rcBlur").value === "true";
-      if ($("rcScreenshot").value) payload.preventScreenshot = $("rcScreenshot").value === "true";
-      if ($("rcHideNotif").value) payload.hideNotifPreview = $("rcHideNotif").value === "true";
-      if ($("rcReceipts").value) payload.readReceipts = $("rcReceipts").value === "true";
-      if ($("rcTyping").value) payload.typingIndicator = $("rcTyping").value === "true";
-      if ($("rcSaveMedia").value) payload.saveMediaToGallery = $("rcSaveMedia").value === "true";
-      if ($("rcDpPriv").value) payload.dpPrivacy = $("rcDpPriv").value;
-      if ($("rcLsPriv").value) payload.lastSeenPrivacy = $("rcLsPriv").value;
-      if ($("rcStatusPriv")?.value) payload.statusPrivacy = $("rcStatusPriv").value;
-      if ($("rcUnhideStatuses")?.value === "true") payload.unhideAllStatuses = true;
-      if ($("rcLang").value) payload.lang = $("rcLang").value;
-      if ($("rcTheme").value) payload.themeMode = $("rcTheme").value;
-      if ($("rcThemeStyle").value) payload.themeStyle = $("rcThemeStyle").value;
-      if ($("rcAccent").value) payload.accentPreset = $("rcAccent").value;
-      if ($("rcReducedMotion").value) payload.reducedMotion = $("rcReducedMotion").value === "true";
-      if ($("rcNoiseSupp")?.value) payload.noiseSuppression = $("rcNoiseSupp").value === "true";
-      if ($("rcAutoAgc")?.value) payload.autoGainControl = $("rcAutoAgc").value === "true";
-      if ($("rcEchoCancel")?.value) payload.callEchoCancel = $("rcEchoCancel").value === "true";
-      if ($("rcEchoGuard")?.value) payload.echoGuard = $("rcEchoGuard").value === "true";
-      if ($("rcMicBoost")?.value) payload.micBoostLevel = parseFloat($("rcMicBoost").value);
-      if ($("rcSpkLevel")?.value) payload.speakerOutputLevel = parseFloat($("rcSpkLevel").value);
-      if ($("rcCallVib")?.value) payload.callVibration = $("rcCallVib").value === "true";
-      if ($("rcAutoAns")?.value) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
-      if ($("rcKeepBackup").value) payload.keepBackupAfterUninstall = $("rcKeepBackup").value === "true";
-      if ($("rcPermPrompt").value) payload.promptPermissions = $("rcPermPrompt").value;
+      if (changed("rcBlur")) payload.blurMessages = $("rcBlur").value === "true";
+      if (changed("rcScreenshot")) payload.preventScreenshot = $("rcScreenshot").value === "true";
+      if (changed("rcHideNotif")) payload.hideNotifPreview = $("rcHideNotif").value === "true";
+      if (changed("rcReceipts")) payload.readReceipts = $("rcReceipts").value === "true";
+      if (changed("rcTyping")) payload.typingIndicator = $("rcTyping").value === "true";
+      if (changed("rcSaveMedia")) payload.saveMediaToGallery = $("rcSaveMedia").value === "true";
+      if (changed("rcDpPriv")) payload.dpPrivacy = $("rcDpPriv").value;
+      if (changed("rcLsPriv")) payload.lastSeenPrivacy = $("rcLsPriv").value;
+      if (changed("rcStatusPriv")) payload.statusPrivacy = $("rcStatusPriv").value;
+      if (changed("rcUnhideStatuses") && $("rcUnhideStatuses").value === "true") payload.unhideAllStatuses = true;
+      if (changed("rcLang")) payload.lang = $("rcLang").value;
+      if (changed("rcTheme")) payload.themeMode = $("rcTheme").value;
+      if (changed("rcThemeStyle")) payload.themeStyle = $("rcThemeStyle").value;
+      if (changed("rcAccent")) payload.accentPreset = $("rcAccent").value;
+      if (changed("rcReducedMotion")) payload.reducedMotion = $("rcReducedMotion").value === "true";
+      if (changed("rcNoiseSupp")) payload.noiseSuppression = $("rcNoiseSupp").value === "true";
+      if (changed("rcAutoAgc")) payload.autoGainControl = $("rcAutoAgc").value === "true";
+      if (changed("rcEchoCancel")) payload.callEchoCancel = $("rcEchoCancel").value === "true";
+      if (changed("rcEchoGuard")) payload.echoGuard = $("rcEchoGuard").value === "true";
+      if (changed("rcMicBoost")) payload.micBoostLevel = parseFloat($("rcMicBoost").value);
+      if (changed("rcSpkLevel")) payload.speakerOutputLevel = parseFloat($("rcSpkLevel").value);
+      if (changed("rcCallVib")) payload.callVibration = $("rcCallVib").value === "true";
+      if (changed("rcAutoAns")) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
+      if (changed("rcKeepBackup")) payload.keepBackupAfterUninstall = $("rcKeepBackup").value === "true";
+      if (changed("rcPermPrompt")) payload.promptPermissions = $("rcPermPrompt").value;
       if (!Object.keys(payload).length) {
-        $("rcStatus").textContent = "Choose at least one control to change.";
+        $("rcStatus").textContent = "No changes detected — modify at least one setting first.";
         return;
       }
+      // Update baseline immediately after snapshot so duplicate clicks send 0 extra writes
+      RC_SELECT_IDS.forEach((id) => { if ($(id)) base[id] = String($(id).value || ""); });
+      window.__rcBaseline = base;
       payload.sentAtMs = Date.now();
       try {
         await set(ref(rtdb, `admin_user_settings/${uid}`), payload);
