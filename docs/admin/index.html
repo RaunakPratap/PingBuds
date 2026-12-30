@@ -951,7 +951,6 @@
             <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none;">
               <input type="checkbox" id="rcAutoClear" checked /> Auto-clear
             </label>
-            <button class="btn" id="rcFetchCurrentBtn" type="button">📡 Fetch Current Settings</button>
             <button class="btn" id="rcResetBtn" type="button">Reset Fields</button>
             <button class="btn btn-primary" id="rcApplyBtn" type="button">⚡ Apply Live to User</button>
           </div>
@@ -1757,6 +1756,9 @@
       window.__activeSettingsUid = ($("rcUserSelect").value || "").trim().toUpperCase();
       resetRemoteControlFields(true);
       updateRcSelectedInfo();
+      if (window.__activeSettingsUid && typeof window.__autoFetchRcSettings === "function") {
+        window.__autoFetchRcSettings(window.__activeSettingsUid);
+      }
     });
     document.querySelector('[data-tab="remotecontrol"]')?.addEventListener("click", populateRcUserSelect);
     window.__jumpToRemoteControl = (id) => {
@@ -1768,11 +1770,15 @@
       if ($("rcUserSelect")) $("rcUserSelect").value = window.__activeSettingsUid;
       resetRemoteControlFields(true);
       updateRcSelectedInfo();
+      if (window.__activeSettingsUid && typeof window.__autoFetchRcSettings === "function") {
+        window.__autoFetchRcSettings(window.__activeSettingsUid);
+      }
     };
     $("rcResetBtn")?.addEventListener("click", () => resetRemoteControlFields(false));
-    $("rcFetchCurrentBtn")?.addEventListener("click", async () => {
-      const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
-      if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
+    window.__autoFetchRcSettings = async (uid) => {
+      uid = String(uid || "").trim().toUpperCase();
+      if (!uid) return;
+      if ($("rcStatus")) $("rcStatus").textContent = `Loading current settings for ${uid}...`;
       const applyToUi = (s, updatedAtMs, sourceLabel) => {
         const setSel = (id, v) => { if ($(id) && v !== undefined && v !== null) $(id).value = String(v); };
         setSel("rcAppLock", s.appLockEnabled);
@@ -1819,7 +1825,7 @@
       } catch (e) {
         $("rcStatus").textContent = "Fetch failed: " + (e.message || e);
       }
-    });
+    };
     $("rcApplyBtn")?.addEventListener("click", async () => {
       const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
       if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
