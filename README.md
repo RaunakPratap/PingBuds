@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.62`, `versionCode=64`):** [Download PingBuds v1.1.62 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.62/PingBuds-v1.1.62.apk)  
+> **Latest Release (`v1.1.63`, `versionCode=65`):** [Download PingBuds v1.1.63 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.63/PingBuds-v1.1.63.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,17 @@
 
 ---
 
-## What's New in v1.1.62
+## What's New in v1.1.63
+
+- **v1.1.63:** Direct share photos, videos, PDF, ZIP, APK, audio & links into PingBuds with new top Add to Status card & multi-select contacts
+- **v1.1.63:** Offline call ringing fix (new high-priority v4 ringtone/vibration channel for closed/backgrounded phones)
+- **v1.1.63:** Offline message single-tick fix (zero-loss RTDB mirror + instant Cloudflare DO WS delivery)
+- **v1.1.63:** Instant 0ms partial search from 1st letter/digit across Chat & Calls (D1 + Firestore merged cache)
+- **v1.1.63:** Crisp redesigned Chat long-press card with vivid circular badges, subtitles & frosted blur
+- **v1.1.63:** Logout moved inside My Profile alongside My QR, Share, Edit & visible editable Phone Number (auto-restored from login)
+- **v1.1.63:** Classic Light/Dark theme fix (flat clean minimal look across all 4 accent presets)
+- **v1.1.63:** Settings search now auto-expands & scrolls straight to matching section (including Blocked Users)
+- **v1.1.63:** Admin Panel: clickable Overview cards, zero-flicker live realtime, Block List Manager & hourly auto-delete cron
 
 - **v1.1.62:** Instagram-style 24h Stories right inside Chat with Privacy, Hide/Unhide circle, 60fps progress bars & instant Swipe-Up Viewers carousel + Likes
 - **v1.1.62:** 10x faster HTTP/2 Backblaze B2 single-shot uploads (no P2P media) with cancelable inline progress bar & 0ms pre-synced D1 directory search
