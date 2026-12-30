@@ -426,6 +426,22 @@
 
       <!-- OVERVIEW -->
       <div class="tab-pane active" id="tab-overview">
+        <section class="glass panel" style="margin-bottom:14px;">
+          <div class="panel-head">
+            <h2 class="panel-title">☁️ Cloudflare Worker + D1 + Backblaze B2 (Live Quotas &amp; Queues)</h2>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="tag tag-ok" id="ovCfStatusTag">Auto-Syncing...</span>
+              <button class="btn btn-sm" type="button" onclick="window.__goTab('cloudhub')">Manage All ›</button>
+            </div>
+          </div>
+          <div id="ovCfQuotaGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:10px;">
+            <div class="sub">Loading live Cloudflare &amp; B2 metrics...</div>
+          </div>
+          <div class="rel-row" style="margin-bottom:0;">
+            <div class="rel-meta"><span>Backblaze B2 Private Storage (Free 10 GB)</span><strong id="ovB2BarTxt" class="mono">0.00 MB / 10240 MB</strong></div>
+            <div class="bar-bg"><div class="bar-fill" id="ovB2Bar" style="width:1%;background:linear-gradient(90deg,#10b981,#38bdf8);"></div></div>
+          </div>
+        </section>
         <div class="grid-2">
           <section class="glass panel">
             <div class="panel-head"><h2 class="panel-title">Live Online Devices (RTDB Presence)</h2><span class="tag tag-ok">Live Stream</span></div>
@@ -2028,7 +2044,39 @@
       });
       const combinedSt = [...d1StRows, ...fbStRows];
       if (stBox) stBox.innerHTML = combinedSt.length ? combinedSt.join("") : `<div class="sub">No active 24h statuses on D1 or RTDB.</div>`;
+
+      // Mirror live CF + D1 + B2 quotas & queues straight onto the Overview dashboard (no tab switch or manual refresh!)
+      const ovGrid = $("ovCfQuotaGrid");
+      const ovTag = $("ovCfStatusTag");
+      const ovB2Txt = $("ovB2BarTxt");
+      const ovB2Bar = $("ovB2Bar");
+      if (ovTag) {
+        ovTag.textContent = cfData?.ok ? `LIVE • ${new Date().toLocaleTimeString()}` : "Offline / Err";
+        ovTag.className = cfData?.ok ? "tag tag-ok" : "tag tag-warn";
+      }
+      if (ovGrid) {
+        ovGrid.innerHTML = [
+          card("D1 Users", cfData?.ok ? `${cfData.users}` : "—", "#10b981"),
+          card("D1 Offline Queue", cfData?.ok ? `${cfData.offlineMessages}` : "—", cfData?.offlineMessages > 0 ? "#f59e0b" : "#38bdf8"),
+          card("D1 Remote Queue", cfData?.ok ? `${cfData.remoteQueue}` : "—", cfData?.remoteQueue > 0 ? "#fb7185" : "#10b981"),
+          card("24h Status (D1)", cfData?.ok ? `${cfData.activeStatuses}` : "—", "#a855f7"),
+          card("B2 Media Objects", cfData?.ok ? `${cfData.mediaCount}` : "—", "#f59e0b"),
+          card("B2 Used / 10 GB", cfData?.ok ? `${mb} MB` : "—", "#10b981"),
+          card("D1 Free Quota", "5 GB / 5M reads", "#38bdf8"),
+          card("Worker Secrets", cfData?.ok ? `${cfData.b2Configured ? "B2 ✅" : "B2 ❌"} ${cfData.fcmConfigured ? "FCM ✅" : "FCM ❌"}` : "—", "#10b981")
+        ].join("");
+      }
+      if (ovB2Txt && cfData?.ok) {
+        const mbNum = (cfData.mediaBytes || 0) / (1024 * 1024);
+        ovB2Txt.textContent = `${mbNum.toFixed(2)} MB / 10240 MB (${((mbNum / 10240) * 100).toFixed(2)}%)`;
+        if (ovB2Bar) ovB2Bar.style.width = `${Math.max(1, Math.min(100, (mbNum / 10240) * 100))}%`;
+      }
     }
+    // Auto-refresh Overview CF/B2 quotas silently every 15s (zero manual Refresh needed!)
+    setInterval(() => {
+      if (document.visibilityState === "visible" && auth.currentUser) loadCloudHub();
+    }, 15000);
+    setTimeout(() => { if (auth.currentUser) loadCloudHub(); }, 1800);
     document.querySelector('[data-tab="cloudhub"]')?.addEventListener("click", loadCloudHub);
     $("chRefreshAllBtn")?.addEventListener("click", loadCloudHub);
     $("chRunCronBtn")?.addEventListener("click", async () => {
