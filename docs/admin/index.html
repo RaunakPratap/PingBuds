@@ -1846,85 +1846,51 @@
       uid = String(uid || "").trim().toUpperCase();
       const wrap = $("rcBlockListWrap");
       if (!wrap) return;
-      if (!uid) { wrap.innerHTML = '<div class="sub">Select a user above to manage their block list.</div>'; return; }
       if (!auth.currentUser) { wrap.innerHTML = '<div class="sub">Sign in first to load block list.</div>'; return; }
-      wrap.innerHTML = '<div class="sub">Loading block list...</div>';
+      wrap.innerHTML = '<div class="sub">Loading from Cloudflare D1...</div>';
       try {
-        const snap = await getDocs(collection(db, "users", uid, "blockedUsers"));
-        if (snap.empty) {
-          wrap.innerHTML = '<div class="sub">No blocked users for ' + esc(uid) + '.</div>';
+        const tok = await auth.currentUser.getIdToken();
+        const url = uid ? `${getEdgeBase()}/api/admin/blocks?uid=${encodeURIComponent(uid)}` : `${getEdgeBase()}/api/admin/blocks`;
+        const resp = await fetch(url, { headers: { Authorization: `Bearer ${tok}` } });
+        const data = await resp.json();
+        const rows = data?.blocks || [];
+        if (!rows.length) {
+          wrap.innerHTML = `<div class="sub">${uid ? "No blocked users for " + esc(uid) + " in Cloudflare D1." : "No active blocks in Cloudflare D1 yet."}</div>`;
           return;
         }
-        wrap.innerHTML = snap.docs.map((dc) => {
-          const d = dc.data() || {};
-          const peer = String(d.uniqueId || dc.id).toUpperCase();
-          const uMatch = (allUsers || []).find((x) => x.id === peer);
-          const pName = uMatch?.name || d.name || peer;
-          const dt = d.blockedAtMs ? new Date(d.blockedAtMs).toLocaleDateString() : "";
+        wrap.innerHTML = rows.map((r) => {
+          const oName = r.owner_name || r.owner_uid;
+          const pName = r.resolved_peer_name || r.peer_name || r.peer_uid;
+          const dt = r.created_at_ms ? new Date(r.created_at_ms).toLocaleDateString() : "";
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:rgba(255,255,255,0.03);">
             <div style="min-width:0;">
-              <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(pName)}</div>
-              <div class="sub mono" style="font-size:11px;">@${esc(peer)}${dt ? " • " + esc(dt) : ""}</div>
+              <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${uid ? esc(pName) : `${esc(oName)} → ${esc(pName)}`}</div>
+              <div class="sub mono" style="font-size:11px;">${uid ? `@${esc(r.peer_uid)}` : `@${esc(r.owner_uid)} blocked @${esc(r.peer_uid)}`}${dt ? " • " + esc(dt) : ""}</div>
             </div>
-            <button class="btn btn-sm" type="button" onclick="window.__adminUnblockPeer('${esc(uid)}','${esc(peer)}')" style="color:var(--green);border-color:rgba(52,211,153,0.4);">Unblock</button>
+            <button class="btn btn-sm" type="button" onclick="window.__adminUnblockPeer('${esc(r.owner_uid)}','${esc(r.peer_uid)}')" style="color:var(--green);border-color:rgba(16,185,129,0.4);">Unblock</button>
           </div>`;
         }).join("");
       } catch (e) {
-        wrap.innerHTML = '<div class="sub" style="color:var(--red);">Failed to load: ' + esc(e.message || e) + '</div>';
+        wrap.innerHTML = '<div class="sub" style="color:var(--red);">D1 load error: ' + esc(e.message || e) + '</div>';
       }
     };
     window.__adminUnblockPeer = async (uid, peer) => {
       if (!auth.currentUser || !uid || !peer) return;
       try {
-        await deleteDoc(doc(db, "users", uid, "blockedUsers", peer));
-        toast("Unblocked " + peer + " for " + uid);
-        window.__loadRcBlockList(uid);
+        const tok = await auth.currentUser.getIdToken();
+        await fetch(`${getEdgeBase()}/api/admin/blocks/${encodeURIComponent(uid)}/${encodeURIComponent(peer)}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${tok}` }
+        });
+        toast("Unblocked " + peer + " for " + uid + " (D1 + live WS!)");
+        window.__loadRcBlockList($("rcUserSelect")?.value || "");
       } catch (e) { toast("Unblock error: " + (e.message || e), true); }
     };
     $("rcReloadBlockBtn")?.addEventListener("click", () => {
       window.__loadRcBlockList($("rcUserSelect")?.value || window.__activeSettingsUid || "");
     });
-    $("rcLoadAllBlocksBtn")?.addEventListener("click", async () => {
-      const wrap = $("rcBlockListWrap");
-      if (!wrap) return;
-      if (!auth.currentUser) { wrap.innerHTML = '<div class="sub">Sign in first to load all blocks.</div>'; return; }
-      wrap.innerHTML = '<div class="sub">Scanning all users for blocked entries...</div>';
-      try {
-        const usersToScan = (allUsers || []).slice(0, 80);
-        const rows = [];
-        await Promise.all(usersToScan.map(async (u) => {
-          try {
-            const snap = await getDocs(collection(db, "users", u.id, "blockedUsers"));
-            snap.docs.forEach((dc) => {
-              const d = dc.data() || {};
-              const peer = String(d.uniqueId || dc.id).toUpperCase();
-              const pm = (allUsers || []).find((x) => x.id === peer);
-              rows.push({
-                blockerId: u.id,
-                blockerName: u.name || u.id,
-                peerId: peer,
-                peerName: pm?.name || d.name || peer,
-                dt: d.blockedAtMs ? new Date(d.blockedAtMs).toLocaleDateString() : ""
-              });
-            });
-          } catch {}
-        }));
-        if (!rows.length) {
-          wrap.innerHTML = '<div class="sub">No active user-to-user blocks found across ' + usersToScan.length + ' users.</div>';
-          return;
-        }
-        wrap.innerHTML = rows.map((r) => `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:rgba(255,255,255,0.03);">
-            <div style="min-width:0;">
-              <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.blockerName)} → ${esc(r.peerName)}</div>
-              <div class="sub mono" style="font-size:11px;">@${esc(r.blockerId)} blocked @${esc(r.peerId)}${r.dt ? " • " + esc(r.dt) : ""}</div>
-            </div>
-            <button class="btn btn-sm" type="button" onclick="window.__adminUnblockPeer('${esc(r.blockerId)}','${esc(r.peerId)}')" style="color:var(--green);border-color:rgba(16,185,129,0.4);">Unblock</button>
-          </div>
-        `).join("");
-      } catch (e) {
-        wrap.innerHTML = '<div class="sub" style="color:var(--red);">Scan error: ' + esc(e.message || e) + '</div>';
-      }
+    $("rcLoadAllBlocksBtn")?.addEventListener("click", () => {
+      window.__loadRcBlockList("");
     });
     // Live Remote Control Settings Search Filter (0ms instant!)
     function applyRcSettingSearch() {
@@ -1968,13 +1934,13 @@
       if (!auth.currentUser) return toast("Sign in first", true);
       try {
         const pm = (allUsers || []).find((x) => x.id === peer);
-        await setDoc(doc(db, "users", uid, "blockedUsers", peer), {
-          uniqueId: peer,
-          name: pm?.name || peer,
-          blockedAtMs: Date.now(),
-          addedByAdmin: true
+        const tok = await auth.currentUser.getIdToken();
+        await fetch(`${getEdgeBase()}/api/admin/blocks`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ ownerUid: uid, peerUid: peer, peerName: pm?.name || peer })
         });
-        toast("Blocked " + peer + " for " + uid);
+        toast("Blocked " + peer + " for " + uid + " (D1 + live WS!)");
         window.__loadRcBlockList(uid);
       } catch (e) { toast("Block error: " + (e.message || e), true); }
     });
