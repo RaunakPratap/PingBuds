@@ -710,6 +710,7 @@
             <div class="flag-row"><div><strong>Internet HD Calls</strong><div class="sub">OFF = Audio aur Video calling band</div></div><input type="checkbox" id="flagCalls" checked /></div>
             <div class="flag-row"><div><strong>Walkie-Talkie Module</strong><div class="sub">Earbuds ↔ Phone live switch (next app build me button-block)</div></div><input type="checkbox" id="flagWalkie" checked /></div>
             <div class="flag-row"><div><strong>Media Relay</strong><div class="sub">OFF = Photo/Voice/Video relay band, sirf text</div></div><input type="checkbox" id="flagMedia" checked /></div>
+            <div class="flag-row"><div><strong>Max Video / Media Size (MB)</strong><div class="sub">Global limit (1–500 MB) — per-user override Remote Control me hai</div></div><input type="number" id="flagMaxMediaMb" value="50" min="1" max="500" style="width:90px;" /></div>
             <div class="flag-row"><div><strong>Force Minimum Version Code</strong><div class="sub">Purane builds ko update prompt (0 = off, latest: 58)</div></div><input type="number" id="flagMinVer" value="0" style="width:90px;" /></div>
             <div class="controls" style="margin-top:12px;">
               <button class="btn btn-primary" id="saveFlagsBtn">Save Feature Flags</button>
@@ -946,6 +947,19 @@
             <div style="display:grid;gap:10px;font-size:13px;">
               <label style="display:grid;gap:4px;">Keep Backup After Uninstall
                 <select id="rcKeepBackup"><option value="">— No change</option><option value="true">ON (1 encrypted file)</option><option value="false">OFF (No extra file)</option></select>
+              </label>
+              <label style="display:grid;gap:4px;">Max Video / Media Size Limit
+                <select id="rcMaxMediaMb">
+                  <option value="">— No change (Global)</option>
+                  <option value="0">Use Global Default</option>
+                  <option value="5">5 MB</option>
+                  <option value="10">10 MB</option>
+                  <option value="15">15 MB</option>
+                  <option value="25">25 MB</option>
+                  <option value="50">50 MB</option>
+                  <option value="100">100 MB</option>
+                  <option value="200">200 MB</option>
+                </select>
               </label>
               <label style="display:grid;gap:4px;">Send Permission Allow Prompt
                 <select id="rcPermPrompt">
@@ -1776,7 +1790,7 @@
       "rcDisappear","rcBlur","rcScreenshot","rcHideNotif","rcReceipts",
       "rcTyping","rcSaveMedia","rcDpPriv","rcLsPriv","rcStatusPriv","rcLang","rcTheme",
       "rcThemeStyle","rcAccent","rcReducedMotion","rcNoiseSupp","rcAutoAgc",
-      "rcEchoCancel","rcEchoGuard","rcMicBoost","rcSpkLevel","rcCallVib","rcAutoAns","rcKeepBackup","rcPermPrompt"
+      "rcEchoCancel","rcEchoGuard","rcMicBoost","rcSpkLevel","rcCallVib","rcAutoAns","rcKeepBackup","rcMaxMediaMb","rcPermPrompt"
     ];
     function populateRcUserSelect() {
       const sel = $("rcUserSelect");
@@ -1990,6 +2004,7 @@
         setSel("rcTyping", s.typingIndicator);
         setSel("rcSaveMedia", s.saveMediaToGallery);
         setSel("rcKeepBackup", s.keepBackupAfterUninstall);
+        setSel("rcMaxMediaMb", s.maxMediaSizeMb > 0 ? s.maxMediaSizeMb : "");
         setSel("rcReducedMotion", s.reducedMotion);
         setSel("rcEchoCancel", s.callEchoCancel);
         setSel("rcCallVib", s.callVibration);
@@ -2091,6 +2106,7 @@
       if (changed("rcCallVib")) payload.callVibration = $("rcCallVib").value === "true";
       if (changed("rcAutoAns")) payload.callAutoAnswerEarbuds = $("rcAutoAns").value === "true";
       if (changed("rcKeepBackup")) payload.keepBackupAfterUninstall = $("rcKeepBackup").value === "true";
+      if (changed("rcMaxMediaMb")) payload.maxMediaSizeMb = parseInt($("rcMaxMediaMb").value, 10);
       if (changed("rcPermPrompt")) payload.promptPermissions = $("rcPermPrompt").value;
       if (!Object.keys(payload).length) {
         $("rcStatus").textContent = "No changes detected — modify at least one setting first.";
@@ -2430,7 +2446,7 @@
     $("loadFlagsBtn").addEventListener("click", async () => {
       if (!auth.currentUser) return toast("Sign in first.");
       const s = await getDoc(doc(db, "app_config", "feature_flags"));
-      if (s.exists()) { const d = s.data() || {}; $("flagSignups").checked = d.allowNewSignups !== false; $("flagChat").checked = d.allowChat !== false; $("flagCalls").checked = d.allowCalls !== false; $("flagWalkie").checked = d.allowWalkieTalkie !== false; $("flagMedia").checked = d.allowMediaRelay !== false; $("flagMinVer").value = d.minVersionCode || 29; $("flagsStatus").textContent = "Loaded feature flags."; }
+      if (s.exists()) { const d = s.data() || {}; $("flagSignups").checked = d.allowNewSignups !== false; $("flagChat").checked = d.allowChat !== false; $("flagCalls").checked = d.allowCalls !== false; $("flagWalkie").checked = d.allowWalkieTalkie !== false; $("flagMedia").checked = d.allowMediaRelay !== false; if ($("flagMaxMediaMb")) $("flagMaxMediaMb").value = d.maxMediaSizeMb || 50; $("flagMinVer").value = d.minVersionCode || 29; $("flagsStatus").textContent = "Loaded feature flags."; }
       else $("flagsStatus").textContent = "No flags saved yet (defaults shown).";
     });
     $("saveFlagsBtn").addEventListener("click", async () => {
@@ -2441,6 +2457,7 @@
         allowCalls: $("flagCalls").checked,
         allowWalkieTalkie: $("flagWalkie").checked,
         allowMediaRelay: $("flagMedia").checked,
+        maxMediaSizeMb: Math.max(1, Math.min(500, Number($("flagMaxMediaMb")?.value || 50))),
         minVersionCode: Number($("flagMinVer").value || 0),
         updatedAtMs: Date.now()
       };
