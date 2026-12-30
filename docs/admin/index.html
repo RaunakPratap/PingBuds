@@ -359,6 +359,7 @@
       <button class="nav-item" data-tab="users" data-label="Users — Search, Ban & Notice"><span>👥 Users (Ban/Notice)</span><span class="nav-badge" id="bdgUsers">0</span></button>
       <button class="nav-item" data-tab="chats" data-label="Pending Messages (Waiting for Offline Users)"><span>💬 Pending Messages</span><span class="nav-badge" id="bdgQueue">0</span></button>
       <button class="nav-item" data-tab="relay" data-label="Clean Old Firebase Storage"><span>🧹 Storage Cleanup</span><span class="nav-badge" id="bdgRelay">0</span></button>
+      <button class="nav-item" data-tab="cloudhub" data-label="Cloudflare + B2 + D1 + Firebase Hub"><span>☁️ Cloud &amp; Storage</span></button>
 
       <div class="cat-label">Controls (Live — No APK Update)</div>
       <button class="nav-item" data-tab="flags" data-label="App ON/OFF, Glass & Call Tuning"><span>🎛️ Live App Controls</span></button>
@@ -984,6 +985,41 @@
         </section>
       </div>
 
+      <!-- DEDICATED CLOUDFLARE + D1 + B2 + FIREBASE HUB -->
+      <div class="tab-pane" id="tab-cloudhub">
+        <section class="glass panel">
+          <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 class="panel-title">☁️ Cloudflare Worker + D1 + Backblaze B2 + Firebase</h2>
+              <div class="sub">Live overview of pending messages, 24h statuses, B2 encrypted media, Firebase queues &amp; 1-tap cleanup.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="chRefreshAllBtn" type="button">↻ Refresh All Cloud Stats</button>
+              <button class="btn" id="chRunCronBtn" type="button">🧹 Run Cleanup Cron</button>
+              <button class="btn btn-danger" id="chPurgeOfflineBtn" type="button">Delete All D1 Offline Msgs</button>
+            </div>
+          </div>
+          <div id="chSummaryGrid" class="sub mono" style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+            Open this tab or click Refresh to load live Cloudflare, B2, D1 &amp; Firebase details.
+          </div>
+        </section>
+
+        <section class="glass panel" style="margin-top:14px;">
+          <h3 class="panel-title" style="font-size:14px;">📦 Backblaze B2 Encrypted Media (D1 Index)</h3>
+          <div id="chMediaTable" class="sub mono" style="margin-top:8px;display:grid;gap:6px;">No data loaded yet.</div>
+        </section>
+
+        <section class="glass panel" style="margin-top:14px;">
+          <h3 class="panel-title" style="font-size:14px;">💬 D1 Pending Offline Messages</h3>
+          <div id="chOfflineTable" class="sub mono" style="margin-top:8px;display:grid;gap:6px;">No data loaded yet.</div>
+        </section>
+
+        <section class="glass panel" style="margin-top:14px;">
+          <h3 class="panel-title" style="font-size:14px;">✨ Active 24h Statuses (D1 + Firebase RTDB)</h3>
+          <div id="chStatusTable" class="sub mono" style="margin-top:8px;display:grid;gap:6px;">No data loaded yet.</div>
+        </section>
+      </div>
+
       <!-- GLOBAL NOTICE -->
       <div class="tab-pane" id="tab-notice">
         <section class="glass panel" style="max-width:680px;">
@@ -1316,6 +1352,7 @@
       $("kpiUsers").textContent = allUsers.length; $("bdgUsers").textContent = allUsers.length;
       if ($("dlTabUsers")) $("dlTabUsers").textContent = allUsers.length.toLocaleString();
       $("kpiBannedSub").textContent = "Banned: " + banned + " • FCM: " + fcm;
+      if (typeof populateRcUserSelect === "function") populateRcUserSelect();
 
       $("livePresenceList").innerHTML = onlineIds.length
         ? onlineIds.map((id) => {
@@ -1893,6 +1930,113 @@
         $("rcStatus").textContent = "Error: " + (e.message || e.code);
       }
     });
+
+    const DEFAULT_EDGE_WORKER = "https://pingbuds-backend.raunakpratap428.workers.dev";
+    function getEdgeBase() {
+      return (localStorage.getItem("pingbuds_worker_url") || DEFAULT_EDGE_WORKER).trim().replace(/\/$/, "");
+    }
+    async function loadCloudHub() {
+      const sumBox = $("chSummaryGrid");
+      const mediaBox = $("chMediaTable");
+      const offBox = $("chOfflineTable");
+      const stBox = $("chStatusTable");
+      if (sumBox) sumBox.innerHTML = `<div class="sub">Loading live Cloudflare + D1 + B2 + Firebase stats...</div>`;
+      const base = getEdgeBase();
+      const card = (l, v, c = "#38bdf8") => `<div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);"><div style="font-size:10px;opacity:0.7;">${l}</div><div style="font-size:16px;font-weight:800;color:${c};margin-top:2px;">${v}</div></div>`;
+      let cfData = null, rtdbStatuses = {}, rtdbSnaps = {};
+      try {
+        const tok = await auth.currentUser?.getIdToken?.();
+        const r = await fetch(`${base}/api/admin/overview`, { headers: { Authorization: `Bearer ${tok || ""}` } });
+        cfData = await r.json();
+      } catch (e) { cfData = { ok: false, error: e.message || String(e) }; }
+      try {
+        const [s1, s2] = await Promise.all([get(ref(rtdb, "statuses")), get(ref(rtdb, "user_current_settings"))]);
+        rtdbStatuses = s1.val() || {};
+        rtdbSnaps = s2.val() || {};
+      } catch {}
+      const rtdbStKeys = Object.keys(rtdbStatuses);
+      const mb = cfData?.ok ? ((cfData.mediaBytes || 0) / (1024 * 1024)).toFixed(2) : "—";
+      if (sumBox) sumBox.innerHTML = [
+        card("CF Worker", cfData?.ok ? "LIVE ✅" : "ERR ⚠️", cfData?.ok ? "#10b981" : "#fb7185"),
+        card("D1 Users", cfData?.ok ? cfData.users : "—", "#10b981"),
+        card("D1 Offline Msgs", cfData?.ok ? cfData.offlineMessages : "—", "#38bdf8"),
+        card("B2 Media", cfData?.ok ? `${cfData.mediaCount} (${mb} MB)` : "—", "#f59e0b"),
+        card("D1 Status (24h)", cfData?.ok ? cfData.activeStatuses : "—", "#a855f7"),
+        card("D1 Remote Queue", cfData?.ok ? cfData.remoteQueue : "—", "#fb7185"),
+        card("Secrets", cfData?.ok ? `${cfData.b2Configured ? "B2 ✅" : "B2 ❌"} • ${cfData.fcmConfigured ? "FCM ✅" : "FCM ❌"}` : "—", "#10b981"),
+        card("FB Users / Relay", `${allUsers.length} / ${pendingDocs.length}`, "#38bdf8"),
+        card("FB Active Calls", `${callDocs.length}`, "#a855f7"),
+        card("RTDB Statuses", `${rtdbStKeys.length}`, "#10b981"),
+        card("Settings Snaps", `${Object.keys(rtdbSnaps).length}`, "#f59e0b")
+      ].join("");
+
+      const mList = cfData?.mediaList || [];
+      if (mediaBox) mediaBox.innerHTML = mList.length ? mList.map((m) =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <span><b>${m.kind}</b> ${m.media_id} • ${((m.total_size || 0)/1024).toFixed(1)} KB • ${m.status}</span>
+          <button class="btn" style="font-size:10px;padding:3px 8px;color:#fb7185;" onclick="window.__chDeleteMedia('${m.media_id}')">Delete</button>
+        </div>`
+      ).join("") : `<div class="sub">No B2 media objects stored (0 bytes used).</div>`;
+
+      const oList = cfData?.offlineList || [];
+      if (offBox) offBox.innerHTML = oList.length ? oList.map((m) =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <span><b>${m.type}</b> ${m.from_uid} → ${m.to_uid} • ${new Date(m.timestamp_ms || 0).toLocaleString()}</span>
+          <button class="btn" style="font-size:10px;padding:3px 8px;color:#fb7185;" onclick="window.__chDeleteOffline('${m.msg_id}')">Delete</button>
+        </div>`
+      ).join("") : `<div class="sub">No pending D1 offline messages.</div>`;
+
+      const d1StRows = (cfData?.statusList || []).map((s) =>
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <span>[D1] <b>${s.type}</b> ${escapeHtml(s.owner_name || s.owner_uid)} • ${s.privacy_mode}</span>
+          <button class="btn" style="font-size:10px;padding:3px 8px;color:#fb7185;" onclick="window.__chDeleteD1Status('${s.status_id}')">Delete</button>
+        </div>`
+      );
+      const fbStRows = rtdbStKeys.map((k) => {
+        const s = rtdbStatuses[k] || {};
+        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <span>[RTDB] <b>${escapeHtml(s.type || "TEXT")}</b> ${escapeHtml(s.ownerName || s.ownerUid || k)}</span>
+          <button class="btn" style="font-size:10px;padding:3px 8px;color:#fb7185;" onclick="window.__chDeleteRtdbStatus('${k}')">Delete</button>
+        </div>`;
+      });
+      const combinedSt = [...d1StRows, ...fbStRows];
+      if (stBox) stBox.innerHTML = combinedSt.length ? combinedSt.join("") : `<div class="sub">No active 24h statuses on D1 or RTDB.</div>`;
+    }
+    document.querySelector('[data-tab="cloudhub"]')?.addEventListener("click", loadCloudHub);
+    $("chRefreshAllBtn")?.addEventListener("click", loadCloudHub);
+    $("chRunCronBtn")?.addEventListener("click", async () => {
+      const tok = await auth.currentUser?.getIdToken?.();
+      const r = await fetch(`${getEdgeBase()}/api/admin/cleanup`, { method: "POST", headers: { Authorization: `Bearer ${tok || ""}`, "Content-Type": "application/json" }, body: "{}" });
+      const d = await r.json();
+      toast(`Cleanup done: ${d.deletedStatuses || 0} status, ${d.deletedMedia || 0} media, ${d.deletedOffline || 0} msgs`);
+      loadCloudHub();
+    });
+    $("chPurgeOfflineBtn")?.addEventListener("click", async () => {
+      if (!confirm("Delete ALL pending D1 offline messages?")) return;
+      const tok = await auth.currentUser?.getIdToken?.();
+      await fetch(`${getEdgeBase()}/api/admin/cleanup`, { method: "POST", headers: { Authorization: `Bearer ${tok || ""}`, "Content-Type": "application/json" }, body: JSON.stringify({ purgeAllOffline: true }) });
+      toast("All D1 offline messages cleared!");
+      loadCloudHub();
+    });
+    window.__chDeleteMedia = async (id) => {
+      const tok = await auth.currentUser?.getIdToken?.();
+      await fetch(`${getEdgeBase()}/api/admin/media/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: `Bearer ${tok || ""}` } });
+      toast("Deleted B2 media " + id); loadCloudHub();
+    };
+    window.__chDeleteOffline = async (id) => {
+      const tok = await auth.currentUser?.getIdToken?.();
+      await fetch(`${getEdgeBase()}/api/admin/offline/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: `Bearer ${tok || ""}` } });
+      toast("Deleted offline msg " + id); loadCloudHub();
+    };
+    window.__chDeleteD1Status = async (id) => {
+      const tok = await auth.currentUser?.getIdToken?.();
+      await fetch(`${getEdgeBase()}/api/status/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: `Bearer ${tok || ""}` } });
+      toast("Deleted D1 status " + id); loadCloudHub();
+    };
+    window.__chDeleteRtdbStatus = async (id) => {
+      await set(ref(rtdb, `statuses/${id}`), null);
+      toast("Deleted RTDB status " + id); loadCloudHub();
+    };
 
     const EDGE_URL_KEY = "pingbuds_worker_url";
     const DEFAULT_EDGE_URL = "https://pingbuds-backend.raunakpratap428.workers.dev";
