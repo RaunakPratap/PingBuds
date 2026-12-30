@@ -839,13 +839,19 @@
               <label style="display:grid;gap:4px;">Last Seen Privacy
                 <select id="rcLsPriv"><option value="">— No change</option><option value="EVERYONE">Everyone</option><option value="CONTACTS">Contacts</option><option value="NOBODY">Nobody</option></select>
               </label>
-              <label style="display:grid;gap:4px;grid-column:span 2;">Status Privacy (Default)
+              <label style="display:grid;gap:4px;">Status Privacy (Default)
                 <select id="rcStatusPriv">
                   <option value="">— No change</option>
                   <option value="ALL">Everyone (All Users)</option>
                   <option value="CONTACTS">My Contacts Only</option>
                   <option value="EXCLUDE">Hide From Selected</option>
                   <option value="ONLY_SHARE_WITH">Only Share With Selected</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:4px;">Hidden Statuses
+                <select id="rcUnhideStatuses">
+                  <option value="">— Keep as-is</option>
+                  <option value="true">Unhide All Hidden Statuses</option>
                 </select>
               </label>
             </div>
@@ -1882,6 +1888,7 @@
       if ($("rcDpPriv").value) payload.dpPrivacy = $("rcDpPriv").value;
       if ($("rcLsPriv").value) payload.lastSeenPrivacy = $("rcLsPriv").value;
       if ($("rcStatusPriv")?.value) payload.statusPrivacy = $("rcStatusPriv").value;
+      if ($("rcUnhideStatuses")?.value === "true") payload.unhideAllStatuses = true;
       if ($("rcLang").value) payload.lang = $("rcLang").value;
       if ($("rcTheme").value) payload.themeMode = $("rcTheme").value;
       if ($("rcThemeStyle").value) payload.themeStyle = $("rcThemeStyle").value;
