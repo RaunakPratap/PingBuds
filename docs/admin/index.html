@@ -1809,7 +1809,7 @@
           .some((f) => String(f || "").toLowerCase().includes(q));
       });
       bSel.innerHTML = `<option value="">— Select user to block (${list.length}) —</option>` +
-        list.map((u) => `<option value="${esc(u.id)}">${esc(u.name || u.id)} (@${esc(u.id)})</option>`).join("");
+        list.map((u) => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name || u.id)} (@${escapeHtml(u.id)})</option>`).join("");
       if (prev && list.some((u) => u.id === prev)) bSel.value = prev;
     }
     $("rcBlockPeerSearch")?.addEventListener("input", populateRcBlockPeerSelect);
@@ -1861,7 +1861,7 @@
         const data = await resp.json();
         const rows = data?.blocks || [];
         if (!rows.length) {
-          wrap.innerHTML = `<div class="sub">${uid ? "No blocked users for " + esc(uid) + " in Cloudflare D1." : "No active blocks in Cloudflare D1 yet."}</div>`;
+          wrap.innerHTML = `<div class="sub">${uid ? "No blocked users for " + escapeHtml(uid) + " in Cloudflare D1." : "No active blocks in Cloudflare D1 yet."}</div>`;
           return;
         }
         wrap.innerHTML = rows.map((r) => {
@@ -1870,14 +1870,14 @@
           const dt = r.created_at_ms ? new Date(r.created_at_ms).toLocaleDateString() : "";
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:rgba(255,255,255,0.03);">
             <div style="min-width:0;">
-              <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${uid ? esc(pName) : `${esc(oName)} → ${esc(pName)}`}</div>
-              <div class="sub mono" style="font-size:11px;">${uid ? `@${esc(r.peer_uid)}` : `@${esc(r.owner_uid)} blocked @${esc(r.peer_uid)}`}${dt ? " • " + esc(dt) : ""}</div>
+              <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${uid ? escapeHtml(pName) : `${escapeHtml(oName)} → ${escapeHtml(pName)}`}</div>
+              <div class="sub mono" style="font-size:11px;">${uid ? `@${escapeHtml(r.peer_uid)}` : `@${escapeHtml(r.owner_uid)} blocked @${escapeHtml(r.peer_uid)}`}${dt ? " • " + escapeHtml(dt) : ""}</div>
             </div>
-            <button class="btn btn-sm" type="button" onclick="window.__adminUnblockPeer('${esc(r.owner_uid)}','${esc(r.peer_uid)}')" style="color:var(--green);border-color:rgba(16,185,129,0.4);">Unblock</button>
+            <button class="btn btn-sm" type="button" onclick="window.__adminUnblockPeer('${escapeHtml(r.owner_uid)}','${escapeHtml(r.peer_uid)}')" style="color:var(--green);border-color:rgba(16,185,129,0.4);">Unblock</button>
           </div>`;
         }).join("");
       } catch (e) {
-        wrap.innerHTML = '<div class="sub" style="color:var(--red);">D1 load error: ' + esc(e.message || e) + '</div>';
+        wrap.innerHTML = '<div class="sub" style="color:var(--red);">D1 load error: ' + escapeHtml(e.message || e) + '</div>';
       }
     };
     window.__adminUnblockPeer = async (uid, peer) => {
