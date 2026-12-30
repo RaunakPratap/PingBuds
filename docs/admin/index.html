@@ -963,20 +963,27 @@
 
           <!-- Card 7: User Block List Manager (Live Firestore users/{uid}/blockedUsers) -->
           <section class="glass panel">
-            <h3 style="margin:0 0 6px;font-size:15px;color:var(--red);">🚫 Block List Manager</h3>
-            <div class="sub" style="margin-bottom:10px;">Shows users blocked by the selected user. Search &amp; pick from dropdown to block or click Unblock.</div>
-            <div style="display:grid;gap:8px;margin-bottom:10px;">
-              <input type="search" id="rcBlockPeerSearch" placeholder="🔍 Search user to block by name, ID, email..." />
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <select id="rcBlockPeerSelect" style="flex:1;min-width:160px;">
-                  <option value="">— Select user to block —</option>
-                </select>
-                <button class="btn btn-danger btn-sm" id="rcAddBlockBtn" type="button">+ Block</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:15px;color:var(--red);">🚫 Block List Manager</h3>
+              <div style="display:flex;gap:6px;">
                 <button class="btn btn-sm" id="rcReloadBlockBtn" type="button" title="Reload selected user's blocks">↻</button>
                 <button class="btn btn-sm" id="rcLoadAllBlocksBtn" type="button">All Blocks</button>
               </div>
             </div>
-            <div id="rcBlockListWrap" class="sub">Select a user above or click "All Blocks" to view blocked contacts.</div>
+            <div class="sub" style="margin-bottom:8px;">Users currently blocked by the selected user (from Cloudflare D1):</div>
+            <div id="rcBlockListWrap" class="sub" style="margin-bottom:10px;">Select a user above or click "All Blocks" to view blocked contacts.</div>
+            <details style="border-top:1px solid var(--border);padding-top:8px;">
+              <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--cyan);">+ Block a user for this account (optional)</summary>
+              <div style="display:grid;gap:8px;margin-top:8px;">
+                <input type="search" id="rcBlockPeerSearch" placeholder="🔍 Search registered PingBuds user..." />
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <select id="rcBlockPeerSelect" style="flex:1;min-width:160px;">
+                    <option value="">— Select user to block —</option>
+                  </select>
+                  <button class="btn btn-danger btn-sm" id="rcAddBlockBtn" type="button">+ Block</button>
+                </div>
+              </div>
+            </details>
           </section>
         </div>
 
