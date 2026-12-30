@@ -850,6 +850,15 @@
               <label style="display:grid;gap:4px;">Last Seen Privacy
                 <select id="rcLsPriv"><option value="">— No change</option><option value="EVERYONE">Everyone</option><option value="CONTACTS">Contacts</option><option value="NOBODY">Nobody</option></select>
               </label>
+              <label style="display:grid;gap:4px;grid-column:span 2;">Status Privacy (Default)
+                <select id="rcStatusPriv">
+                  <option value="">— No change</option>
+                  <option value="ALL">Everyone (All Users)</option>
+                  <option value="CONTACTS">My Contacts Only</option>
+                  <option value="EXCLUDE">Hide From Selected</option>
+                  <option value="ONLY_SHARE_WITH">Only Share With Selected</option>
+                </select>
+              </label>
             </div>
           </section>
 
@@ -1744,7 +1753,7 @@
     const RC_SELECT_IDS = [
       "rcAppLock","rcPinAction","rcShake","rcShakeScope","rcShakeSens",
       "rcDisappear","rcBlur","rcScreenshot","rcHideNotif","rcReceipts",
-      "rcTyping","rcSaveMedia","rcDpPriv","rcLsPriv","rcLang","rcTheme",
+      "rcTyping","rcSaveMedia","rcDpPriv","rcLsPriv","rcStatusPriv","rcLang","rcTheme",
       "rcThemeStyle","rcAccent","rcReducedMotion","rcNoiseSupp","rcAutoAgc",
       "rcEchoCancel","rcEchoGuard","rcMicBoost","rcSpkLevel","rcCallVib","rcAutoAns","rcKeepBackup","rcPermPrompt"
     ];
@@ -1838,6 +1847,7 @@
         if ($("rcAccent") && s.accentPreset) $("rcAccent").value = s.accentPreset;
         if ($("rcDpPriv") && s.dpPrivacy) $("rcDpPriv").value = s.dpPrivacy;
         if ($("rcLsPriv") && s.lastSeenPrivacy) $("rcLsPriv").value = s.lastSeenPrivacy;
+        if ($("rcStatusPriv") && s.statusPrivacy) $("rcStatusPriv").value = s.statusPrivacy;
         const tsTxt = updatedAtMs ? new Date(updatedAtMs).toLocaleString() : "latest";
         $("rcStatus").textContent = `✅ Loaded current settings for ${uid} (${sourceLabel} • ${tsTxt}).${s.hasChatPin ? " • Chat PIN: SET 🔐" : ""}`;
         toast(`Loaded settings for ${uid}`);
@@ -1893,6 +1903,7 @@
       if ($("rcSaveMedia").value) payload.saveMediaToGallery = $("rcSaveMedia").value === "true";
       if ($("rcDpPriv").value) payload.dpPrivacy = $("rcDpPriv").value;
       if ($("rcLsPriv").value) payload.lastSeenPrivacy = $("rcLsPriv").value;
+      if ($("rcStatusPriv")?.value) payload.statusPrivacy = $("rcStatusPriv").value;
       if ($("rcLang").value) payload.lang = $("rcLang").value;
       if ($("rcTheme").value) payload.themeMode = $("rcTheme").value;
       if ($("rcThemeStyle").value) payload.themeStyle = $("rcThemeStyle").value;
