@@ -1773,24 +1773,7 @@
     $("rcFetchCurrentBtn")?.addEventListener("click", async () => {
       const uid = (($("rcUserSelect")?.value || window.__activeSettingsUid || "")).trim().toUpperCase();
       if (!uid) { $("rcStatus").textContent = "Please select a user first."; return; }
-      const workerBase = (localStorage.getItem("pingbuds_worker_url") || "").trim().replace(/\/$/, "");
-      if (!workerBase) {
-        const entered = (prompt("Enter deployed Cloudflare Worker URL (e.g. https://pingbuds-backend.xxx.workers.dev):") || "").trim().replace(/\/$/, "");
-        if (!entered) return;
-        localStorage.setItem("pingbuds_worker_url", entered);
-      }
-      const base = (localStorage.getItem("pingbuds_worker_url") || "").trim().replace(/\/$/, "");
-      try {
-        const tok = await auth.currentUser?.getIdToken?.();
-        const res = await fetch(`${base}/api/admin/settings/${encodeURIComponent(uid)}`, {
-          headers: { Authorization: `Bearer ${tok || ""}` }
-        });
-        const data = await res.json();
-        if (!data.ok || !data.settings) {
-          $("rcStatus").textContent = `No live snapshot yet for ${uid} (user app may be offline or older version).`;
-          return;
-        }
-        const s = data.settings;
+      const applyToUi = (s, updatedAtMs, sourceLabel) => {
         const setSel = (id, v) => { if ($(id) && v !== undefined && v !== null) $(id).value = String(v); };
         setSel("rcAppLock", s.appLockEnabled);
         setSel("rcShake", s.shakeToDelete);
@@ -1806,14 +1789,33 @@
         setSel("rcEchoCancel", s.callEchoCancel);
         setSel("rcCallVib", s.callVibration);
         setSel("rcAutoAns", s.callAutoAnswerEarbuds);
-        if ($("rcLang") && s.lang) $("rcLang").value = s.lang === "ENGLISH" ? "EN" : "HI";
+        if ($("rcLang") && s.lang) $("rcLang").value = (s.lang === "ENGLISH" || s.lang === "EN") ? "EN" : "HI";
         if ($("rcTheme") && s.themeMode) $("rcTheme").value = s.themeMode;
         if ($("rcThemeStyle") && s.themeStyle) $("rcThemeStyle").value = s.themeStyle;
         if ($("rcAccent") && s.accentPreset) $("rcAccent").value = s.accentPreset;
         if ($("rcDpPriv") && s.dpPrivacy) $("rcDpPriv").value = s.dpPrivacy;
         if ($("rcLsPriv") && s.lastSeenPrivacy) $("rcLsPriv").value = s.lastSeenPrivacy;
-        $("rcStatus").textContent = `✅ Fetched current settings for ${uid} (${new Date(data.updatedAtMs || Date.now()).toLocaleTimeString()}).`;
-        toast(`Loaded current settings for ${uid}`);
+        const tsTxt = updatedAtMs ? new Date(updatedAtMs).toLocaleString() : "latest";
+        $("rcStatus").textContent = `✅ Loaded current settings for ${uid} (${sourceLabel} • ${tsTxt}).${s.hasChatPin ? " • Chat PIN: SET 🔐" : ""}`;
+        toast(`Loaded settings for ${uid}`);
+      };
+      const base = (localStorage.getItem("pingbuds_worker_url") || "").trim().replace(/\/$/, "");
+      if (base) {
+        try {
+          const tok = await auth.currentUser?.getIdToken?.();
+          const res = await fetch(`${base}/api/admin/settings/${encodeURIComponent(uid)}`, { headers: { Authorization: `Bearer ${tok || ""}` } });
+          const data = await res.json();
+          if (data.ok && data.settings) { applyToUi(data.settings, data.updatedAtMs, "D1 Live"); return; }
+        } catch {}
+      }
+      try {
+        const snap = await get(ref(rtdb, `user_current_settings/${uid}`));
+        if (!snap.exists()) {
+          $("rcStatus").textContent = `No settings snapshot saved yet for ${uid} (user needs to open latest app once).`;
+          return;
+        }
+        const s = snap.val();
+        applyToUi(s, s.updatedAtMs, "RTDB Snapshot");
       } catch (e) {
         $("rcStatus").textContent = "Fetch failed: " + (e.message || e);
       }
