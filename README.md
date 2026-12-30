@@ -1,8 +1,8 @@
 # PingBuds — Bluetooth Walkie-Talkie, No-SIM HD Call & Private E2EE Chat (by Raunak Pratap)
 
 <p align="center">
-  <strong>Two-Way Bluetooth Walkie-Talkie • Unlimited No-SIM WebRTC HD Voice Calling • Zero-Knowledge E2EE Local-First Chat</strong><br />
-  Gleaming Cut Crystal-Ice Glass UI • Tinted Classic Fast Mode • Bilingual (<strong>English</strong> &amp; <strong>शुद्ध हिंदी</strong>) • Android 7.0 – 16
+  **Two-Way Bluetooth Walkie-Talkie • Unlimited No-SIM WebRTC HD 720p Video &amp; Voice Calls • Zero-Knowledge E2EE Chat + Instagram-Style 24h Stories**<br />
+  Cloudflare Worker + Durable Object WS + D1 (`0ms` Search) + Backblaze B2 Fast Encrypted Media • Classic Midnight-Navy Glass &amp; Crystal-Ice Modes • Bilingual (<strong>English</strong> &amp; <strong>शुद्ध हिंदी</strong>) • Android 7.0 – 16
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.61`, `versionCode=63`):** [Download PingBuds v1.1.61 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.61/PingBuds-v1.1.61.apk)  
+> **Latest Release (`v1.1.62`, `versionCode=64`):** [Download PingBuds v1.1.62 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.62/PingBuds-v1.1.62.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,13 @@
 
 ---
 
-## What's New in v1.1.61
+## What's New in v1.1.62
+
+- **v1.1.62:** Instagram-style 24h Stories right inside Chat with Privacy, Hide/Unhide circle, 60fps progress bars & instant Swipe-Up Viewers carousel + Likes
+- **v1.1.62:** 10x faster HTTP/2 Backblaze B2 single-shot uploads (no P2P media) with cancelable inline progress bar & 0ms pre-synced D1 directory search
+- **v1.1.62:** Classic Midnight-Navy Glass Dark theme (exact Login aesthetic) & airy Light Porcelain Glass + real GPU blurBehindRadius behind dialogs
+- **v1.1.62:** Labeled frosted top Chat action bar (Pin/Delete/Mute/Archive/More), pull-down Archived, silent Shake-to-Delete exit & frosted colorful Polls
+- **v1.1.62:** No-SIM HD 720p P2P Video/Audio calls (instant ring, 0ms hangup close), smooth zero-hang Emoji picker, full-screen interactive Tutorial & clean Admin Overview with CF/D1/B2 quotas
 
 - **v1.1.61:** New 24-hour Status Tab in Liquid Glass UI (Text, Photo & Video statuses with overlay text, drag, caption, Like, Reply & Viewers/Likers list)
 - **v1.1.61:** Full Status Privacy (Everyone, My Contacts, Hide from selected, Only share with selected) + Read Receipt stealth + Mute & Delete
