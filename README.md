@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.64`, `versionCode=66`):** [Download PingBuds v1.1.64 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.64/PingBuds-v1.1.64.apk)  
+> **Latest Release (`v1.1.1`, `versionCode=67`):** [Download PingBuds v1.1.1 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.1/PingBuds-v1.1.1.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,17 @@
 
 ---
 
-## What's New in v1.1.64
+## What's New in v1.1.1
+
+- **v1.1.1:** Video Mute toggle (lossless audio strip) on both Chat video send & Status video composer
+- **v1.1.1:** Exact Status view & like counts (zero double-counting for repeat viewers)
+- **v1.1.1:** Continuous smooth Emoji scroll across all 10 categories + auto-hide keyboard on open
+- **v1.1.1:** Photo, Video & Poll long-press fixed (Reply, Forward, Delete, Reaction work everywhere)
+- **v1.1.1:** Global & per-user Max Video/Media Size Limit controlled live from Admin Panel
+- **v1.1.1:** Startup 1-tap Battery Unrestricted prompt for reliable offline calls & messages
+- **v1.1.1:** Automatic temp cache hygiene (24h+ junk cleaned; chats/media/backups untouched)
+- **v1.1.1:** Admin Panel reports exact user App Version & Phone Model + D1 Block List Manager + Diff-only Remote Control writes
+- **v1.1.1:** Cloudflare Worker /api/fcm/send fallback for offline calls & messages across all OEMs
 
 - **v1.1.64:** All 8 users & block lists migrated to Cloudflare D1 (20ms edge speed, 5M reads/day free)
 - **v1.1.64:** Live 2-way Block List sync between phone Room DB & Cloudflare D1 (Admin unblock/block updates phone instantly via WebSocket)
