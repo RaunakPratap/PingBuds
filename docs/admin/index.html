@@ -1946,6 +1946,22 @@
     function getEdgeBase() {
       return (localStorage.getItem("pingbuds_worker_url") || DEFAULT_EDGE_WORKER).trim().replace(/\/$/, "");
     }
+    // Silent auto-refresh on tab focus & every 30s so Admin never has to spam Refresh manually!
+    setInterval(() => {
+      if (document.hidden || !auth.currentUser) return;
+      if (document.querySelector('[data-tab="cloudhub"]')?.classList.contains("active")) {
+        loadCloudHub();
+      }
+      if (typeof populateRcUserSelect === "function" && document.querySelector('[data-tab="remotecontrol"]')?.classList.contains("active")) {
+        populateRcUserSelect();
+      }
+    }, 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && auth.currentUser) {
+        if (document.querySelector('[data-tab="cloudhub"]')?.classList.contains("active")) loadCloudHub();
+        if (typeof loadFirebaseData === "function") loadFirebaseData();
+      }
+    });
     async function loadCloudHub() {
       const sumBox = $("chSummaryGrid");
       const mediaBox = $("chMediaTable");
