@@ -199,6 +199,8 @@
     .kpi-label { font-size: 10.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px; }
     .kpi-val { font-size: 24px; font-weight: 900; margin-top: 4px; }
     .kpi-sub { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+    .kpi-click, .ov-card-click { cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
+    .kpi-click:hover, .ov-card-click:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.55) !important; box-shadow: 0 8px 22px rgba(0,0,0,0.22); }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -396,12 +398,12 @@
           </div>
         </div>
         <div class="controls">
-          <button class="btn btn-sm" id="pwaAlertBtn" title="Enable live notifications for new Support Tickets &amp; Appeals">🔔 Alerts</button>
-          <button class="btn btn-sm" id="deepCleanBtn" title="Purge expired relays, ended calls, resolved tickets &amp; trim audit logs">🧹 Clean</button>
+          <button class="btn btn-sm" id="pwaAlertBtn" title="Enable live notifications for Support Tickets">🔔 Alerts</button>
           <button class="btn btn-sm" id="quickThemeBtn" title="Toggle Light / Dark theme">🌗 Theme</button>
           <button class="btn btn-sm" id="refreshBtn">↻ Sync</button>
           <button class="btn btn-primary btn-sm" id="signInBtn">Sign In</button>
           <button class="btn btn-danger btn-sm hidden" id="signOutBtn">Sign Out</button>
+          <button id="deepCleanBtn" style="display:none;" aria-hidden="true"></button>
         </div>
       </header>
 
@@ -417,11 +419,11 @@
       </div>
 
       <div class="kpis">
-        <div class="glass kpi"><div class="kpi-label">Online Now</div><div class="kpi-val" id="kpiOnline" style="color:var(--green)">—</div><div class="kpi-sub">RTDB heartbeat ≤ 2m</div></div>
-        <div class="glass kpi"><div class="kpi-label">Total Users</div><div class="kpi-val" id="kpiUsers" style="color:var(--cyan)">—</div><div class="kpi-sub" id="kpiBannedSub">Banned: — • FCM: —</div></div>
-        <div class="glass kpi"><div class="kpi-label">APK Downloads</div><div class="kpi-val" id="kpiDownloads" style="color:var(--pink)">—</div><div class="kpi-sub" id="kpiLatestVer">Loading...</div></div>
-        <div class="glass kpi"><div class="kpi-label">In-Flight Queue</div><div class="kpi-val" id="kpiQueue" style="color:var(--amber)">0</div><div class="kpi-sub" id="kpiQueueSub">Msgs: 0 • Sigs: 0</div></div>
-        <div class="glass kpi"><div class="kpi-label">Firestore Relay</div><div class="kpi-val" id="kpiPending" style="color:var(--violet)">—</div><div class="kpi-sub" id="kpiCallsSub">Calls: —</div></div>
+        <div class="glass kpi kpi-click" onclick="window.__goTab('users')" title="View Online Users"><div class="kpi-label">Online Now</div><div class="kpi-val" id="kpiOnline" style="color:var(--green)">—</div><div class="kpi-sub">RTDB heartbeat ≤ 2m • Tap ›</div></div>
+        <div class="glass kpi kpi-click" onclick="window.__goTab('users')" title="Manage Users"><div class="kpi-label">Total Users</div><div class="kpi-val" id="kpiUsers" style="color:var(--cyan)">—</div><div class="kpi-sub" id="kpiBannedSub">Banned: — • FCM: —</div></div>
+        <div class="glass kpi kpi-click" onclick="window.__goTab('releases')" title="View Releases & Downloads"><div class="kpi-label">APK Downloads</div><div class="kpi-val" id="kpiDownloads" style="color:var(--pink)">—</div><div class="kpi-sub" id="kpiLatestVer">Loading...</div></div>
+        <div class="glass kpi kpi-click" onclick="window.__goTab('cloudhub')" title="Manage & Clean Queues"><div class="kpi-label">In-Flight Queue</div><div class="kpi-val" id="kpiQueue" style="color:var(--amber)">0</div><div class="kpi-sub" id="kpiQueueSub">Msgs: 0 • Sigs: 0</div></div>
+        <div class="glass kpi kpi-click" onclick="window.__goTab('cloudhub')" title="Manage Firestore & B2 Relay"><div class="kpi-label">Firestore Relay</div><div class="kpi-val" id="kpiPending" style="color:var(--violet)">—</div><div class="kpi-sub" id="kpiCallsSub">Calls: —</div></div>
       </div>
 
       <!-- OVERVIEW (Neat, Executive, Zero Duplication) -->
@@ -434,6 +436,7 @@
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span class="tag tag-ok" id="ovCfStatusTag">Syncing...</span>
+              <button class="btn btn-sm btn-danger" type="button" id="ovQuickCleanBtn" title="Auto-delete expired statuses, media, offline msgs & finished calls">🧹 Clean Expired</button>
               <button class="btn btn-sm" type="button" onclick="window.__goTab('cloudhub')">Manage Queues ›</button>
             </div>
           </div>
@@ -947,6 +950,18 @@
                 </select>
               </label>
             </div>
+          </section>
+
+          <!-- Card 7: User Block List Manager (Live Firestore users/{uid}/blocked) -->
+          <section class="glass panel">
+            <h3 style="margin:0 0 6px;font-size:15px;color:var(--red);">🚫 Block List Manager</h3>
+            <div class="sub" style="margin-bottom:10px;">View, add or unblock contacts in the selected user's block list.</div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input type="text" id="rcBlockPeerInput" placeholder="Peer ID (e.g. VIKAS-2450)" style="flex:1;min-width:140px;text-transform:uppercase;" />
+              <button class="btn btn-danger btn-sm" id="rcAddBlockBtn" type="button">+ Block</button>
+              <button class="btn btn-sm" id="rcReloadBlockBtn" type="button">↻</button>
+            </div>
+            <div id="rcBlockListWrap" class="sub">Select a user above to manage their block list.</div>
           </section>
         </div>
 
@@ -1789,8 +1804,71 @@
       if (window.__activeSettingsUid && typeof window.__autoFetchRcSettings === "function") {
         window.__autoFetchRcSettings(window.__activeSettingsUid);
       }
+      if (typeof window.__loadRcBlockList === "function") {
+        window.__loadRcBlockList(window.__activeSettingsUid);
+      }
     });
     document.querySelector('[data-tab="remotecontrol"]')?.addEventListener("click", populateRcUserSelect);
+    window.__loadRcBlockList = async (uid) => {
+      uid = String(uid || "").trim().toUpperCase();
+      const wrap = $("rcBlockListWrap");
+      if (!wrap) return;
+      if (!uid) { wrap.innerHTML = '<div class="sub">Select a user above to manage their block list.</div>'; return; }
+      if (!auth.currentUser) { wrap.innerHTML = '<div class="sub">Sign in first to load block list.</div>'; return; }
+      wrap.innerHTML = '<div class="sub">Loading block list...</div>';
+      try {
+        const snap = await getDocs(collection(db, "users", uid, "blocked"));
+        if (snap.empty) {
+          wrap.innerHTML = '<div class="sub">No blocked users for ' + esc(uid) + '.</div>';
+          return;
+        }
+        wrap.innerHTML = snap.docs.map((dc) => {
+          const d = dc.data() || {};
+          const peer = String(d.uniqueId || dc.id).toUpperCase();
+          const uMatch = (allUsers || []).find((x) => x.id === peer);
+          const pName = uMatch?.name || d.name || peer;
+          const dt = d.blockedAtMs ? new Date(d.blockedAtMs).toLocaleDateString() : "";
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:rgba(255,255,255,0.03);">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(pName)}</div>
+              <div class="sub mono" style="font-size:11px;">@${esc(peer)}${dt ? " • " + esc(dt) : ""}</div>
+            </div>
+            <button class="btn btn-sm" type="button" onclick="window.__adminUnblockPeer('${esc(uid)}','${esc(peer)}')" style="color:var(--green);border-color:rgba(52,211,153,0.4);">Unblock</button>
+          </div>`;
+        }).join("");
+      } catch (e) {
+        wrap.innerHTML = '<div class="sub" style="color:var(--red);">Failed to load: ' + esc(e.message || e) + '</div>';
+      }
+    };
+    window.__adminUnblockPeer = async (uid, peer) => {
+      if (!auth.currentUser || !uid || !peer) return;
+      try {
+        await deleteDoc(doc(db, "users", uid, "blocked", peer));
+        toast("Unblocked " + peer + " for " + uid);
+        window.__loadRcBlockList(uid);
+      } catch (e) { toast("Unblock error: " + (e.message || e), true); }
+    };
+    $("rcReloadBlockBtn")?.addEventListener("click", () => {
+      window.__loadRcBlockList($("rcUserSelect")?.value || window.__activeSettingsUid || "");
+    });
+    $("rcAddBlockBtn")?.addEventListener("click", async () => {
+      const uid = String($("rcUserSelect")?.value || window.__activeSettingsUid || "").trim().toUpperCase();
+      const peer = String($("rcBlockPeerInput")?.value || "").trim().toUpperCase();
+      if (!uid) return toast("Select a user first", true);
+      if (!peer) return toast("Enter Peer ID to block", true);
+      if (uid === peer) return toast("Cannot block self", true);
+      if (!auth.currentUser) return toast("Sign in first", true);
+      try {
+        await setDoc(doc(db, "users", uid, "blocked", peer), {
+          uniqueId: peer,
+          blockedAtMs: Date.now(),
+          addedByAdmin: true
+        });
+        if ($("rcBlockPeerInput")) $("rcBlockPeerInput").value = "";
+        toast("Blocked " + peer + " for " + uid);
+        window.__loadRcBlockList(uid);
+      } catch (e) { toast("Block error: " + (e.message || e), true); }
+    });
     window.__jumpToRemoteControl = (id) => {
       $("userModalBg").classList.remove("open");
       window.__activeSettingsUid = (id || "").trim().toUpperCase();
@@ -2024,15 +2102,16 @@
         ovTag.className = cfData?.ok ? "tag tag-ok" : "tag tag-warn";
       }
       if (ovGrid) {
+        const clickCard = (label, val, color, tab) => `<div class="ov-card-click" onclick="window.__goTab('${tab}')" style="padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);"><div class="kpi-label">${label}</div><div style="font-size:17px;font-weight:900;color:${color};margin-top:3px;">${val}</div></div>`;
         ovGrid.innerHTML = [
-          card("D1 Users", cfData?.ok ? `${cfData.users}` : "—", "#10b981"),
-          card("D1 Offline Queue", cfData?.ok ? `${cfData.offlineMessages}` : "—", cfData?.offlineMessages > 0 ? "#f59e0b" : "#38bdf8"),
-          card("D1 Remote Queue", cfData?.ok ? `${cfData.remoteQueue}` : "—", cfData?.remoteQueue > 0 ? "#fb7185" : "#10b981"),
-          card("24h Status (D1)", cfData?.ok ? `${cfData.activeStatuses}` : "—", "#a855f7"),
-          card("B2 Media Objects", cfData?.ok ? `${cfData.mediaCount}` : "—", "#f59e0b"),
-          card("B2 Used / 10 GB", cfData?.ok ? `${mb} MB` : "—", "#10b981"),
-          card("D1 Free Quota", "5 GB / 5M reads", "#38bdf8"),
-          card("Worker Secrets", cfData?.ok ? `${cfData.b2Configured ? "B2 ✅" : "B2 ❌"} ${cfData.fcmConfigured ? "FCM ✅" : "FCM ❌"}` : "—", "#10b981")
+          clickCard("D1 Users", cfData?.ok ? `${cfData.users}` : "—", "#10b981", "users"),
+          clickCard("D1 Offline Queue", cfData?.ok ? `${cfData.offlineMessages}` : "—", cfData?.offlineMessages > 0 ? "#f59e0b" : "#38bdf8", "cloudhub"),
+          clickCard("D1 Remote Queue", cfData?.ok ? `${cfData.remoteQueue}` : "—", cfData?.remoteQueue > 0 ? "#fb7185" : "#10b981", "remotecontrol"),
+          clickCard("24h Status (D1)", cfData?.ok ? `${cfData.activeStatuses}` : "—", "#a855f7", "cloudhub"),
+          clickCard("B2 Media Objects", cfData?.ok ? `${cfData.mediaCount}` : "—", "#f59e0b", "cloudhub"),
+          clickCard("B2 Used / 10 GB", cfData?.ok ? `${mb} MB` : "—", "#10b981", "cloudhub"),
+          clickCard("D1 Free Quota", "5 GB / 5M reads", "#38bdf8", "cloudhub"),
+          clickCard("Worker Secrets", cfData?.ok ? `${cfData.b2Configured ? "B2 ✅" : "B2 ❌"} ${cfData.fcmConfigured ? "FCM ✅" : "FCM ❌"}` : "—", "#10b981", "cloudhub")
         ].join("");
       }
       if (ovB2Txt && cfData?.ok) {
@@ -2041,6 +2120,17 @@
         if (ovB2Bar) ovB2Bar.style.width = `${Math.max(1, Math.min(100, (mbNum / 10240) * 100))}%`;
       }
     }
+    $("ovQuickCleanBtn")?.addEventListener("click", async () => {
+      if (!auth.currentUser) return toast("Sign in first", true);
+      try {
+        const tok = await auth.currentUser.getIdToken();
+        const r = await fetch(`${getEdgeBase()}/api/admin/cleanup`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" }, body: "{}" });
+        const d = await r.json();
+        toast(`Cleaned: ${d.deletedStatuses || 0} status, ${d.deletedMedia || 0} media, ${d.deletedOffline || 0} msgs`);
+        if ($("deepCleanBtn")) $("deepCleanBtn").click();
+        loadCloudHub();
+      } catch (e) { toast("Cleanup failed: " + (e.message || e), true); }
+    });
     // Auto-refresh Overview CF/B2 quotas silently every 15s (zero manual Refresh needed!)
     setInterval(() => {
       if (document.visibilityState === "visible" && auth.currentUser) loadCloudHub();
