@@ -1799,7 +1799,7 @@
         $("rcStatus").textContent = `✅ Loaded current settings for ${uid} (${sourceLabel} • ${tsTxt}).${s.hasChatPin ? " • Chat PIN: SET 🔐" : ""}`;
         toast(`Loaded settings for ${uid}`);
       };
-      const base = (localStorage.getItem("pingbuds_worker_url") || "").trim().replace(/\/$/, "");
+      const base = (localStorage.getItem("pingbuds_worker_url") || "https://pingbuds-backend.raunakpratap428.workers.dev").trim().replace(/\/$/, "");
       if (base) {
         try {
           const tok = await auth.currentUser?.getIdToken?.();
@@ -1889,7 +1889,8 @@
     });
 
     const EDGE_URL_KEY = "pingbuds_worker_url";
-    if ($("edgeWorkerUrlInput")) $("edgeWorkerUrlInput").value = localStorage.getItem(EDGE_URL_KEY) || "";
+    const DEFAULT_EDGE_URL = "https://pingbuds-backend.raunakpratap428.workers.dev";
+    if ($("edgeWorkerUrlInput")) $("edgeWorkerUrlInput").value = localStorage.getItem(EDGE_URL_KEY) || DEFAULT_EDGE_URL;
     $("edgeRefreshBtn")?.addEventListener("click", async () => {
       const base = (($("edgeWorkerUrlInput")?.value || "").trim()).replace(/\/$/, "");
       if (!base) { toast("Enter Worker URL first."); return; }
