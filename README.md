@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.60`, `versionCode=62`):** [Download PingBuds v1.1.60 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.60/PingBuds-v1.1.60.apk)  
+> **Latest Release (`v1.1.61`, `versionCode=63`):** [Download PingBuds v1.1.61 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.61/PingBuds-v1.1.61.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,13 @@
 
 ---
 
-## What's New in v1.1.60
+## What's New in v1.1.61
+
+- **v1.1.61:** New 24-hour Status Tab in Liquid Glass UI (Text, Photo & Video statuses with overlay text, drag, caption, Like, Reply & Viewers/Likers list)
+- **v1.1.61:** Full Status Privacy (Everyone, My Contacts, Hide from selected, Only share with selected) + Read Receipt stealth + Mute & Delete
+- **v1.1.61:** Green Status ring on DPs in Chat list & Search (tap DP to view status directly)
+- **v1.1.61:** Cloudflare Worker + Durable Object WS + D1 + Backblaze B2 backend scaffolded (3-day offline media TTL, lossless <=12MB photo transfer, Firebase fallback active)
+- **v1.1.61:** Updated Admin Panel (Cloudflare D1 + B2 Hub & Fetch Current Settings), Website & bilingual Privacy Policy/T&C
 
 - **v1.1.60:** Compact crystal-clear frosted glass chat bubbles (Dark emerald/smoked glass & Light mint/white ice)
 - **v1.1.60:** Slim compact glass Audio & Video Call log pills in Chat (tap to redial exact call type)
