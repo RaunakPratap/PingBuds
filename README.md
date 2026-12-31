@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.4`, `versionCode=70`):** [Download PingBuds v1.1.4 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.4/PingBuds-v1.1.4.apk)  
+> **Latest Release (`v1.1.5`, `versionCode=71`):** [Download PingBuds v1.1.5 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.5/PingBuds-v1.1.5.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,14 @@
 
 ---
 
-## What's New in v1.1.4
+## What's New in v1.1.5
+
+- **v1.1.5:** Pooled Backblaze B2 upload URLs + 2MB chunks (fixes HTTP 500 & boosts video/status speed)
+- **v1.1.5:** Single clean notification (fixes OriginOS 6 double & lower-Android missing alerts)
+- **v1.1.5:** Realtime online, last seen & live typing sync inside and outside chat
+- **v1.1.5:** Status video decrypt-wait playback with spinner & retry
+- **v1.1.5:** Crisp circular unread badge counter (99+ cap) & notifications-only first-launch prompt
+- **v1.1.5:** Mobile-friendly Admin PWA bottom nav & Remote Control settings retention
 
 - **v1.1.4:** Full Cloudflare Worker/DO/D1 + Backblaze B2 migration (zero RTDB/Firestore)
 - **v1.1.4:** Instant offline message notification with local decrypt update
