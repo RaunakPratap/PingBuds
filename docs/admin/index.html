@@ -26,6 +26,17 @@
       --amber: #f59e0b;
       --sidebar-w: 256px;
     }
+    /* Collapsible sleek Remote Control cards + Category Pills */
+    .rc-cat-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .rc-cat-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
+    .rc-cat-btn:hover { border-color: var(--cyan); color: var(--text); }
+    .rc-cat-btn.active { background: rgba(56,189,248,0.18); border-color: var(--cyan); color: var(--cyan); }
+    #rcCardsGrid > details.rc-acc { padding: 0 !important; overflow: hidden; }
+    #rcCardsGrid > details.rc-acc > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 14.5px; user-select: none; }
+    #rcCardsGrid > details.rc-acc > summary::-webkit-details-marker { display: none; }
+    #rcCardsGrid > details.rc-acc > summary::after { content: "▾"; opacity: 0.65; transition: transform 0.16s ease; }
+    #rcCardsGrid > details.rc-acc[open] > summary::after { transform: rotate(180deg); }
+    #rcCardsGrid > details.rc-acc > .rc-acc-body { padding: 12px 16px 15px; border-top: 1px solid var(--border); }
     .rc-search-hit { background: rgba(56,189,248,0.12) !important; border-radius: 10px; padding: 6px 8px; outline: 1px solid rgba(56,189,248,0.35); }
     .panel { backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--border) !important; box-shadow: 0 12px 32px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06); }
     .kpi { border: 1px solid var(--border) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.20); }
@@ -475,11 +486,11 @@
               <div class="rel-meta"><span>Daily Relayed Messages</span><strong id="qMsgTxt" class="mono">0</strong></div>
             </div>
             <div class="rel-row">
-              <div class="rel-meta"><span>RTDB Storage</span><strong id="qRtdbStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
+              <div class="rel-meta"><span>Firebase RTDB Storage <span style="opacity:.65;">(Legacy • 1 GB free)</span></span><strong id="qRtdbStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
               <div class="bar-bg"><div class="bar-fill" id="qRtdbStoreBar" style="width:1%"></div></div>
             </div>
             <div class="rel-row" style="margin-bottom:0;">
-              <div class="rel-meta"><span>Firestore Storage (Est.)</span><strong id="qFsStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
+              <div class="rel-meta"><span>Firestore Storage <span style="opacity:.65;">(Legacy • 1 GB free)</span></span><strong id="qFsStoreTxt" class="mono">~0 KB / 1024 MB</strong></div>
               <div class="bar-bg"><div class="bar-fill" id="qFsStoreBar" style="width:1%"></div></div>
             </div>
           </section>
@@ -763,11 +774,22 @@
           <div id="rcSelectedInfo" class="sub mono" style="margin-top:8px;color:var(--cyan);"></div>
         </section>
 
+        <div class="rc-cat-bar" id="rcCatBar">
+          <button type="button" class="rc-cat-btn active" data-rc-cat="all">All</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="security">🔐 Security</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="shake">📳 Shake</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="privacy">🛡️ Privacy</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="theme">🎨 Theme</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="audio">📞 Audio &amp; Call</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="backup">🧰 Limits &amp; Backup</button>
+          <button type="button" class="rc-cat-btn" data-rc-cat="blocks">🚫 Blocks</button>
+        </div>
+
         <div id="rcCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
           <!-- Card 1: Locks & Security -->
-          <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--cyan);">🔐 Screen Lock &amp; Chat Lock</h3>
-            <div style="display:grid;gap:10px;font-size:13px;">
+          <details class="glass panel rc-acc" data-rc-cat="security">
+            <summary style="color:var(--cyan);">🔐 Screen Lock &amp; Chat Lock</summary>
+            <div class="rc-acc-body" style="display:grid;gap:10px;font-size:13px;">
               <label style="display:grid;gap:4px;">Screen / App Lock
                 <select id="rcAppLock"><option value="">— No change</option><option value="true">Enable App Lock (ON)</option><option value="false">Disable App Lock (OFF)</option></select>
               </label>
@@ -784,12 +806,12 @@
                 <input type="text" id="rcPinVal" maxlength="6" inputmode="numeric" placeholder="e.g. 1234" />
               </label>
             </div>
-          </section>
+          </details>
 
           <!-- Card 2: Shake-to-Delete Granular Control -->
-          <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--pink);">📳 Shake to Delete (Advanced)</h3>
-            <div style="display:grid;gap:10px;font-size:13px;">
+          <details class="glass panel rc-acc" data-rc-cat="shake">
+            <summary style="color:var(--pink);">📳 Shake to Delete (Advanced)</summary>
+            <div class="rc-acc-body" style="display:grid;gap:10px;font-size:13px;">
               <label style="display:grid;gap:4px;">Shake to Delete
                 <select id="rcShake"><option value="">— No change</option><option value="true">ON (Enabled)</option><option value="false">OFF (Disabled)</option></select>
               </label>
@@ -812,12 +834,12 @@
                 </select>
               </label>
             </div>
-          </section>
+          </details>
 
           <!-- Card 3: Chat Privacy & Disappearing -->
-          <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--violet);">🛡️ Chat Privacy &amp; Disappearing</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
+          <details class="glass panel rc-acc" data-rc-cat="privacy">
+            <summary style="color:var(--violet);">🛡️ Chat Privacy &amp; Disappearing</summary>
+            <div class="rc-acc-body" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
               <label style="display:grid;gap:4px;grid-column:span 2;">Disappearing Messages Timer
                 <select id="rcDisappear">
                   <option value="">— No change</option>
@@ -868,12 +890,12 @@
                 </select>
               </label>
             </div>
-          </section>
+          </details>
 
           <!-- Card 4: Language, Theme & Appearance -->
-          <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--green);">🎨 Language &amp; Theme</h3>
-            <div style="display:grid;gap:10px;font-size:13px;">
+          <details class="glass panel rc-acc" data-rc-cat="theme">
+            <summary style="color:var(--green);">🎨 Language &amp; Theme</summary>
+            <div class="rc-acc-body" style="display:grid;gap:10px;font-size:13px;">
               <label style="display:grid;gap:4px;">Language
                 <select id="rcLang"><option value="">— No change</option><option value="HI">हिंदी (Hindi)</option><option value="EN">English</option></select>
               </label>
@@ -896,12 +918,12 @@
                 <select id="rcReducedMotion"><option value="">— No change</option><option value="true">ON (Smoother)</option><option value="false">OFF (Full FX)</option></select>
               </label>
             </div>
-          </section>
+          </details>
 
           <!-- Card 5: Calls & Walkie-Talkie Audio / Mic Filters -->
-          <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--amber);">📞 Calls &amp; Walkie Audio / Mic Filters</h3>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
+          <details class="glass panel rc-acc" data-rc-cat="audio">
+            <summary style="color:var(--amber);">📞 Calls &amp; Walkie Audio / Mic Filters</summary>
+            <div class="rc-acc-body" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12.5px;">
               <label style="display:grid;gap:4px;">Noise Suppression
                 <select id="rcNoiseSupp"><option value="">— No change</option><option value="true">ON (Clear Voice)</option><option value="false">OFF</option></select>
               </label>
@@ -939,12 +961,12 @@
                 <select id="rcAutoAns"><option value="">— No change</option><option value="true">ON</option><option value="false">OFF</option></select>
               </label>
             </div>
-          </section>
+          </details>
 
           <!-- Card 6: Backup & Permission Helper -->
-          <section class="glass panel">
-            <h3 style="margin:0 0 10px;font-size:15px;color:var(--cyan);">🧰 Backup &amp; Permission Prompt</h3>
-            <div style="display:grid;gap:10px;font-size:13px;">
+          <details class="glass panel rc-acc" data-rc-cat="backup">
+            <summary style="color:var(--cyan);">🧰 Limits, Backup &amp; Permission Prompt</summary>
+            <div class="rc-acc-body" style="display:grid;gap:10px;font-size:13px;">
               <label style="display:grid;gap:4px;">Keep Backup After Uninstall
                 <select id="rcKeepBackup"><option value="">— No change</option><option value="true">ON (1 encrypted file)</option><option value="false">OFF (No extra file)</option></select>
               </label>
@@ -973,17 +995,16 @@
                 </select>
               </label>
             </div>
-          </section>
+          </details>
 
-          <!-- Card 7: User Block List Manager (Live Firestore users/{uid}/blockedUsers) -->
-          <section class="glass panel">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <h3 style="margin:0;font-size:15px;color:var(--red);">🚫 Block List Manager</h3>
-              <div style="display:flex;gap:6px;">
+          <!-- Card 7: User Block List Manager (Live Cloudflare D1) -->
+          <details class="glass panel rc-acc" data-rc-cat="blocks">
+            <summary style="color:var(--red);">🚫 Block List Manager</summary>
+            <div class="rc-acc-body">
+              <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px;">
                 <button class="btn btn-sm" id="rcReloadBlockBtn" type="button" title="Reload selected user's blocks">↻</button>
                 <button class="btn btn-sm" id="rcLoadAllBlocksBtn" type="button">All Blocks</button>
               </div>
-            </div>
             <div class="sub" style="margin-bottom:8px;">Users currently blocked by the selected user (from Cloudflare D1):</div>
             <div id="rcBlockListWrap" class="sub" style="margin-bottom:10px;">Select a user above or click "All Blocks" to view blocked contacts.</div>
             <details style="border-top:1px solid var(--border);padding-top:8px;">
@@ -998,7 +1019,8 @@
                 </div>
               </div>
             </details>
-          </section>
+            </div>
+          </details>
         </div>
 
         <section class="glass panel" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
@@ -1924,8 +1946,8 @@
       const q = String($("rcSettingSearch")?.value || "").trim().toLowerCase();
       const grid = $("rcCardsGrid");
       if (!grid) return;
-      grid.querySelectorAll(":scope > section").forEach((card) => {
-        const title = (card.querySelector("h3")?.textContent || "").toLowerCase();
+      grid.querySelectorAll(":scope > details, :scope > section").forEach((card) => {
+        const title = (card.querySelector("summary, h3")?.textContent || "").toLowerCase();
         const labels = [...card.querySelectorAll("label")];
         if (!q) {
           card.style.display = "";
@@ -1935,6 +1957,7 @@
         const cardMatches = title.includes(q) || card.textContent.toLowerCase().includes(q);
         if (!labels.length) {
           card.style.display = cardMatches ? "" : "none";
+          if (cardMatches && card.tagName === "DETAILS") card.open = true;
           return;
         }
         let anyHit = false;
@@ -1945,8 +1968,22 @@
           if (hit) anyHit = true;
         });
         card.style.display = (anyHit || cardMatches) ? "" : "none";
+        if ((anyHit || cardMatches) && card.tagName === "DETAILS") card.open = true;
       });
     }
+    // Category pill filter buttons for clean organized Remote Control
+    $("rcCatBar")?.querySelectorAll(".rc-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-rc-cat") || "all";
+        $("rcCatBar").querySelectorAll(".rc-cat-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $("rcCardsGrid")?.querySelectorAll(":scope > details.rc-acc").forEach((card) => {
+          const match = cat === "all" || card.getAttribute("data-rc-cat") === cat;
+          card.style.display = match ? "" : "none";
+          if (match && cat !== "all") card.open = true;
+          if (cat === "all") card.open = false;
+        });
+      });
+    });
     $("rcSettingSearch")?.addEventListener("input", applyRcSettingSearch);
     $("rcSettingSearchClear")?.addEventListener("click", () => {
       if ($("rcSettingSearch")) $("rcSettingSearch").value = "";
@@ -2277,10 +2314,10 @@
         loadCloudHub();
       } catch (e) { toast("Cleanup failed: " + (e.message || e), true); }
     });
-    // Auto-refresh Overview CF/B2 quotas silently every 15s (zero manual Refresh needed!)
+    // Zero aggressive polling: Firebase listeners are live push; D1 overview syncs on open, tab switch, actions & gentle 2m visibility check!
     setInterval(() => {
       if (document.visibilityState === "visible" && auth.currentUser) loadCloudHub();
-    }, 15000);
+    }, 120000);
     setTimeout(() => { if (auth.currentUser) loadCloudHub(); }, 1800);
     document.querySelector('[data-tab="cloudhub"]')?.addEventListener("click", loadCloudHub);
     $("chRefreshAllBtn")?.addEventListener("click", loadCloudHub);
