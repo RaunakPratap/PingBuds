@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.1`, `versionCode=67`):** [Download PingBuds v1.1.1 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.1/PingBuds-v1.1.1.apk)  
+> **Latest Release (`v1.1.2`, `versionCode=68`):** [Download PingBuds v1.1.2 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.2/PingBuds-v1.1.2.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,9 @@
 
 ---
 
-## What's New in v1.1.1
+## What's New in v1.1.2
+
+- **v1.1.2:** • Instant media delivery with file size badge & tap-to-download\n• Full-screen video preview before sharing files or gallery media\n• Crisp Crystal glass effect on call & chat cards plus redesigned bottom attachment tray\n• User profile photos (DP) now shown in Recent Calls\n• Status ring right inside Chat header with live view & like updates\n• Cleaner Storage & Updates summary (auto-deletes old update APKs)\n• Single PingBuds card in Recent Apps\n• Walkie Auto Mic Switch now defaults to OFF\n• Clear file-size limit alerts & smoother incoming call handling
 
 - **v1.1.1:** Video Mute toggle (lossless audio strip) on both Chat video send & Status video composer
 - **v1.1.1:** Exact Status view & like counts (zero double-counting for repeat viewers)
