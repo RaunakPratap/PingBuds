@@ -31,13 +31,53 @@
     .rc-cat-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
     .rc-cat-btn:hover { border-color: var(--cyan); color: var(--text); }
     .rc-cat-btn.active { background: rgba(56,189,248,0.18); border-color: var(--cyan); color: var(--cyan); }
-    #rcCardsGrid { align-items: start; }
-    #rcCardsGrid > details.rc-acc { padding: 0 !important; overflow: hidden; align-self: start; }
-    #rcCardsGrid > details.rc-acc > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 14.5px; user-select: none; }
+    /* Calm, spacious Remote Control & Admin layout for BOTH phone and PC */
+    #tab-remotecontrol .rc-cat-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    #rcCardsGrid { align-items: start; gap: 14px; }
+    #rcCardsGrid > details.rc-acc {
+      padding: 0 !important; overflow: hidden; align-self: start;
+      border-radius: 16px;
+    }
+    #rcCardsGrid > details.rc-acc > summary {
+      list-style: none; cursor: pointer; padding: 15px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-weight: 800; font-size: 14.5px; user-select: none;
+    }
     #rcCardsGrid > details.rc-acc > summary::-webkit-details-marker { display: none; }
     #rcCardsGrid > details.rc-acc > summary::after { content: "▾"; opacity: 0.65; transition: transform 0.16s ease; }
     #rcCardsGrid > details.rc-acc[open] > summary::after { transform: rotate(180deg); }
-    #rcCardsGrid > details.rc-acc > .rc-acc-body { padding: 12px 16px 15px; border-top: 1px solid var(--border); }
+    #rcCardsGrid > details.rc-acc > .rc-acc-body {
+      padding: 14px 16px 16px; border-top: 1px solid var(--border);
+      display: grid; gap: 12px; font-size: 13px;
+    }
+    #rcCardsGrid > details.rc-acc > .rc-acc-body label {
+      display: grid; gap: 5px; font-weight: 600; color: var(--text);
+    }
+    @media (max-width: 768px) {
+      #rcCardsGrid { grid-template-columns: 1fr !important; gap: 12px !important; }
+      #rcCardsGrid > details.rc-acc > .rc-acc-body {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+        padding: 14px !important;
+      }
+      #rcCardsGrid > details.rc-acc > .rc-acc-body > label {
+        grid-column: 1 / -1 !important;
+      }
+      #tab-remotecontrol .rc-cat-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      #tab-remotecontrol .rc-cat-bar::-webkit-scrollbar { display: none; }
+      #tab-remotecontrol .rc-cat-btn {
+        flex: 0 0 auto; white-space: nowrap;
+        padding: 9px 14px; font-size: 12.5px;
+      }
+    }
     .rc-search-hit { background: rgba(56,189,248,0.12) !important; border-radius: 10px; padding: 6px 8px; outline: 1px solid rgba(56,189,248,0.35); }
     .panel { backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--border) !important; box-shadow: 0 12px 32px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06); }
     .kpi { border: 1px solid var(--border) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.20); }
@@ -358,6 +398,49 @@
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
       background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.38);
+    }
+    /* Mobile-friendly bottom navigation bar (phones & small tablets) */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 80;
+      padding: 6px;
+      border-radius: 18px;
+      background: rgba(9, 15, 29, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.48);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .mobile-bottom-nav button {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 12px; padding: 7px 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .mobile-bottom-nav button span.mb-ico { font-size: 16px; line-height: 1; }
+    .mobile-bottom-nav button:active { background: rgba(34,211,238,0.16); color: var(--cyan); }
+    @media (max-width: 999px) {
+      .mobile-bottom-nav { display: grid; }
+      .main { padding-bottom: 88px !important; }
+      .toast { bottom: 82px; left: 12px; right: 12px; text-align: center; }
+    }
+    @media (max-width: 720px) {
+      .btn { min-height: 42px; font-size: 12.5px; border-radius: 12px; }
+      input[type="text"], input[type="search"], input[type="number"], select, textarea {
+        min-height: 44px; font-size: 14px; border-radius: 12px;
+      }
+      .pills, #rcCatBar { flex-wrap: nowrap !important; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .pills > *, #rcCatBar > * { flex: 0 0 auto; white-space: nowrap; }
+      .panel-head { flex-direction: column; align-items: stretch; }
+      .panel-head > .controls, .panel-head > button { width: 100%; }
+      th, td { padding: 10px 8px; font-size: 12.5px; }
+      #rcApplyBtn { width: 100%; min-height: 46px; font-size: 14px; }
+      #tab-remotecontrol details.rc-acc > summary { padding: 12px 10px; font-size: 13.5px; }
+      .kv { grid-template-columns: 1fr; gap: 2px; }
+      .kv .k { margin-top: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
     }
   </style>
 </head>
@@ -745,10 +828,10 @@
           <div style="display:grid; gap:10px; max-width:740px;">
             <div class="sub">Save new APK version &amp; download link so the in-app updater stays synced.</div>
             <div class="input-grid-2">
-              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="70" />
-              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.4" />
+              <input type="number" id="updVersionCode" placeholder="Version Code (e.g. 56)" value="71" />
+              <input type="text" id="updVersionName" placeholder="Version Name (e.g. 1.1.54)" value="1.1.5" />
             </div>
-            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.4.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.4/PingBuds-v1.1.4.apk" />
+            <input type="text" id="updApkUrl" placeholder="Direct APK URL (https://github.com/.../PingBuds-v1.1.5.apk)" value="https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.5/PingBuds-v1.1.5.apk" />
             <textarea id="updChangelog" placeholder="Release notes / changelog shown to users..."></textarea>
             <div class="controls">
               <button class="btn btn-primary" id="saveUpdateManifestBtn">Publish Update Manifest</button>
@@ -767,7 +850,7 @@
             <h2 class="panel-title">🧑‍💻 User Remote Control</h2>
             <span class="badge" style="color:var(--green);border-color:rgba(52,211,153,0.4);">Live • Auto-Deleted (0 Server Storage)</span>
           </div>
-          <p class="sub" style="margin:0 0 12px;">Pick a user below and change any setting remotely. Only the fields you change are sent — everything auto-deletes from Firebase the instant the phone applies it.</p>
+          <p class="sub" style="margin:0 0 12px;">Pick a user below and change any setting remotely. Only changed fields are sent — delivered live via Cloudflare DO or queued in D1 if offline.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <input type="search" id="rcUserSearch" placeholder="Search user by name, ID, Gmail, @username or phone..." style="flex:1;min-width:200px;" />
             <select id="rcUserSelect" style="flex:1.4;min-width:240px;">
@@ -1202,6 +1285,14 @@
       <div class="controls" id="mActions"></div>
     </div>
   </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+    <button type="button" onclick="window.__goTab('overview')"><span class="mb-ico">📊</span><span>Home</span></button>
+    <button type="button" onclick="window.__goTab('users')"><span class="mb-ico">👥</span><span>Users</span></button>
+    <button type="button" onclick="window.__goTab('remotecontrol')"><span class="mb-ico">🎛️</span><span>Remote</span></button>
+    <button type="button" onclick="window.__goTab('cloudhub')"><span class="mb-ico">☁️</span><span>Storage</span></button>
+    <button type="button" onclick="window.__goTab('tickets')"><span class="mb-ico">🎫</span><span>Tickets</span></button>
+  </nav>
 
   <div class="toast" id="toast"></div>
 
