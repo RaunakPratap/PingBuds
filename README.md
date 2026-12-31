@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.6`, `versionCode=72`):** [Download PingBuds v1.1.6 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.6/PingBuds-v1.1.6.apk)  
+> **Latest Release (`v1.1.7`, `versionCode=73`):** [Download PingBuds v1.1.7 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.7/PingBuds-v1.1.7.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,13 @@
 
 ---
 
-## What's New in v1.1.6
+## What's New in v1.1.7
+
+- **v1.1.7:** 20x faster direct AES-GCM video/status decrypt (fixes 93% hang)
+- **v1.1.7:** Control Center message tap opens exact peer chat (TaskStackBuilder)
+- **v1.1.7:** Big Audio-to-Video upgrade permission dialog (Accept/Decline)
+- **v1.1.7:** Instant parallel call pick-up & 3.5s offline last-seen grace
+- **v1.1.7:** Exact download byte-count check before decryption
 
 - **v1.1.6:** Fixed infinite in-app update loop (D1 app_update & versioned APK cache)
 - **v1.1.6:** Fixed Android 8.1 (SDK 27) VerifyError crash on Tecno phones (clean DEX)
