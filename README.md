@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.3`, `versionCode=69`):** [Download PingBuds v1.1.3 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.3/PingBuds-v1.1.3.apk)  
+> **Latest Release (`v1.1.4`, `versionCode=70`):** [Download PingBuds v1.1.4 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.4/PingBuds-v1.1.4.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,15 @@
 
 ---
 
-## What's New in v1.1.3
+## What's New in v1.1.4
+
+- **v1.1.4:** Full Cloudflare Worker/DO/D1 + Backblaze B2 migration (zero RTDB/Firestore)
+- **v1.1.4:** Instant offline message notification with local decrypt update
+- **v1.1.4:** Atomic chunk uploads, strict media auth & exact 16-byte AES-GCM cap
+- **v1.1.4:** Preserved video container extensions & playback error UI
+- **v1.1.4:** Unified Cloudflare-only Admin PWA with full user pagination & WS-ticket auth
+
+- **v1.1.4:** Zero Firebase Firestore/RTDB/RemoteConfig, Zero secrets in APK, Sharded DO realtime chat/calls/status, Parallel video chunk upload, Streaming AES-GCM decrypt, Faster Cloudflare Admin PWA
 
 - **v1.1.3:** • Instant gallery & file picker (fixes 'Preparing your selected media' hang)\n• Real upload & download progress percentage with cancel cross (✕) on photos, videos, voice & files\n• Reliable media delivery with tap-to-download size badge, Retry on failure & smooth video playback\n• Dedicated File card bubble with tap-to-open support\n• Compact Search icon beside Stories & Calls header for more screen space\n• Media size limit enforced across both Chat & Status with clear alerts\n• Reliable offline notifications for Calls, Chats & Media\n• All previous fixes included (single Recents card, Crystal glass, DP in Recent Calls, clean Storage chips)
 
