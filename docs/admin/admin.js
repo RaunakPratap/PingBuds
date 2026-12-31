@@ -98,17 +98,18 @@ async function logAudit(msg) {
     try {
       const r = await apiFetch("/api/admin/audit", { method: "POST", body: JSON.stringify(entry) });
       if (Array.isArray(r.logs)) cloudAuditLogs = r.logs;
-    } catch {}
+    } catch (e) {
+      toast("Audit D1 sync failed: " + (e.message || "error"));
+    }
   }
   renderAudit();
 }
 async function loadCloudAuditLogs() {
-  if (!auth.currentUser) return;
-  try {
-    const r = await apiFetch("/api/admin/audit");
-    cloudAuditLogs = Array.isArray(r.logs) ? r.logs : [];
-    renderAudit();
-  } catch {}
+  if (!auth.currentUser) throw new Error("Not signed in");
+  const r = await apiFetch("/api/admin/audit");
+  cloudAuditLogs = Array.isArray(r.logs) ? r.logs : [];
+  renderAudit();
+  return cloudAuditLogs;
 }
 function renderAudit() {
   const logs = cloudAuditLogs.length ? cloudAuditLogs : JSON.parse(localStorage.getItem("pb_audit") || "[]");
@@ -119,13 +120,25 @@ function renderAudit() {
       : "No actions recorded yet.";
   }
 }
-$("syncAuditBtn")?.addEventListener("click", () => { loadCloudAuditLogs(); toast("Audit log synced from D1"); });
+$("syncAuditBtn")?.addEventListener("click", async () => {
+  try {
+    await loadCloudAuditLogs();
+    toast("Audit log synced from D1");
+  } catch (e) {
+    toast("Audit sync failed: " + (e.message || "error"));
+  }
+});
 $("clearAuditBtn")?.addEventListener("click", async () => {
-  localStorage.removeItem("pb_audit");
-  cloudAuditLogs = [];
-  if (auth.currentUser) { try { await apiFetch("/api/admin/audit", { method: "DELETE" }); } catch {} }
-  renderAudit();
-  toast("Audit log cleared");
+  if (!auth.currentUser) return toast("Sign in first.");
+  try {
+    await apiFetch("/api/admin/audit", { method: "DELETE" });
+    localStorage.removeItem("pb_audit");
+    cloudAuditLogs = [];
+    renderAudit();
+    toast("Audit log cleared from D1");
+  } catch (e) {
+    toast("Failed to clear audit log: " + (e.message || "error"));
+  }
 });
 renderAudit();
 
@@ -334,8 +347,20 @@ function renderRelayTables() {
 async function loadAllAdminData() {
   if (!auth.currentUser) return;
   try {
-    const d = await apiFetch("/api/admin/dashboard");
-    allUsers = (d.users || []).map(normalizeUser);
+    const d = await apiFetch("/api/admin/dashboard?usersLimit=500&usersOffset=0");
+    let loadedUsers = (d.users || []).map(normalizeUser);
+    const totalUsers = Number(d.totalUsers || loadedUsers.length);
+    if (d.usersTruncated && loadedUsers.length < totalUsers) {
+      let offset = loadedUsers.length;
+      while (offset < totalUsers) {
+        const page = await apiFetch(`/api/admin/users?limit=500&offset=${offset}`);
+        const batch = (page.users || []).map(normalizeUser);
+        if (!batch.length) break;
+        loadedUsers = loadedUsers.concat(batch);
+        offset += batch.length;
+      }
+    }
+    allUsers = loadedUsers;
     const ovR = d.overview || {};
     pendingDocs = ovR.offlineList || [];
     callDocs = d.calls || [];
@@ -984,9 +1009,11 @@ function scheduleAdminRefresh() {
 async function connectAdminWebSocket() {
   if (!auth.currentUser || (__adminWs && (__adminWs.readyState === WebSocket.OPEN || __adminWs.readyState === WebSocket.CONNECTING))) return;
   try {
-    const tok = await auth.currentUser.getIdToken();
+    // Request a 60s single-purpose HMAC ticket so the Firebase ID token never appears in WebSocket URLs
+    const ticketRes = await apiFetch("/api/ws-ticket", { method: "POST", body: JSON.stringify({ uid: "ADMIN_MONITOR" }) });
+    if (!ticketRes.ticket) throw new Error("Missing WS ticket");
     const wsBase = getEdgeBase().replace(/^https:/, "wss:").replace(/^http:/, "ws:");
-    const ws = new WebSocket(`${wsBase}/api/ws?token=${encodeURIComponent(tok)}&uid=ADMIN_MONITOR`);
+    const ws = new WebSocket(`${wsBase}/api/ws?ticket=${encodeURIComponent(ticketRes.ticket)}&uid=ADMIN_MONITOR`);
     __adminWs = ws;
     ws.onopen = () => {
       __adminWsRetry = 1500;
