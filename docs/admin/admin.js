@@ -787,6 +787,8 @@ window.__autoFetchRcSettings = async (uid) => {
     setSel("rcKeepBackup", s.keepBackupAfterUninstall); setSel("rcMaxMediaMb", s.maxMediaSizeMb > 0 ? s.maxMediaSizeMb : "");
     setSel("rcReducedMotion", s.reducedMotion); setSel("rcEchoCancel", s.callEchoCancel); setSel("rcCallVib", s.callVibration);
     setSel("rcAutoAns", s.callAutoAnswerEarbuds);
+    setSel("rcDpPriv", s.dpPrivacy); setSel("rcLsPriv", s.lastSeenPrivacy); setSel("rcStatusPriv", s.statusPrivacy);
+    setSel("rcThemeStyle", s.themeStyle); setSel("rcAccent", s.accentPreset); setSel("rcShakeSens", s.shakeSensitivity);
     if ($("rcLang") && s.lang) $("rcLang").value = (s.lang === "ENGLISH" || s.lang === "EN") ? "EN" : "HI";
     if ($("rcTheme") && s.themeMode) $("rcTheme").value = s.themeMode;
     window.__rcBaseline = {}; RC_SELECT_IDS.forEach((id) => { if ($(id)) window.__rcBaseline[id] = String($(id).value || ""); });
@@ -840,7 +842,16 @@ $("rcApplyBtn")?.addEventListener("click", async () => {
   saveRcHistoryEntry({ uid, label: uid, ts: Date.now(), actions: Object.keys(payload) });
   if ($("rcStatus")) $("rcStatus").textContent = r.deliveredLive ? `✅ Applied LIVE via DO to ${uid}!` : `⏳ Queued in D1 for ${uid} (applies on next open).`;
   logAudit(`Remote control -> ${uid}: ${Object.keys(payload).join(", ")}`); toast(`Sent to ${uid}!`);
-  resetRemoteControlFields(true);
+  // Keep applied current values visible! Only advance baseline & clear one-shot action fields.
+  window.__rcBaseline = {};
+  RC_SELECT_IDS.forEach((id) => { if ($(id)) window.__rcBaseline[id] = String($(id).value || ""); });
+  if ($("rcPinAction")) $("rcPinAction").value = "";
+  if ($("rcPinVal")) $("rcPinVal").value = "";
+  if ($("rcPermPrompt")) $("rcPermPrompt").value = "";
+  if ($("rcPinRow")) $("rcPinRow").style.display = "none";
+  if (r.deliveredLive) {
+    setTimeout(() => { if (window.__activeSettingsUid === uid) window.__autoFetchRcSettings(uid); }, 1200);
+  }
 });
 
 function loadRcHistory() { try { return JSON.parse(localStorage.getItem(RC_HIST_KEY) || "[]"); } catch { return []; } }
