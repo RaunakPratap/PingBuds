@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.5`, `versionCode=71`):** [Download PingBuds v1.1.5 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.5/PingBuds-v1.1.5.apk)  
+> **Latest Release (`v1.1.6`, `versionCode=72`):** [Download PingBuds v1.1.6 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.6/PingBuds-v1.1.6.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,11 @@
 
 ---
 
-## What's New in v1.1.5
+## What's New in v1.1.6
+
+- **v1.1.6:** Fixed infinite in-app update loop (D1 app_update & versioned APK cache)
+- **v1.1.6:** Fixed Android 8.1 (SDK 27) VerifyError crash on Tecno phones (clean DEX)
+- **v1.1.6:** Much faster cold start across old & new Android devices (7.0–16)
 
 - **v1.1.5:** Pooled Backblaze B2 upload URLs + 2MB chunks (fixes HTTP 500 & boosts video/status speed)
 - **v1.1.5:** Single clean notification (fixes OriginOS 6 double & lower-Android missing alerts)
