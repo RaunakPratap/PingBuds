@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.2`, `versionCode=68`):** [Download PingBuds v1.1.2 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.2/PingBuds-v1.1.2.apk)  
+> **Latest Release (`v1.1.3`, `versionCode=69`):** [Download PingBuds v1.1.3 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.3/PingBuds-v1.1.3.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,9 @@
 
 ---
 
-## What's New in v1.1.2
+## What's New in v1.1.3
+
+- **v1.1.3:** • Instant gallery & file picker (fixes 'Preparing your selected media' hang)\n• Real upload & download progress percentage with cancel cross (✕) on photos, videos, voice & files\n• Reliable media delivery with tap-to-download size badge, Retry on failure & smooth video playback\n• Dedicated File card bubble with tap-to-open support\n• Compact Search icon beside Stories & Calls header for more screen space\n• Media size limit enforced across both Chat & Status with clear alerts\n• Reliable offline notifications for Calls, Chats & Media\n• All previous fixes included (single Recents card, Crystal glass, DP in Recent Calls, clean Storage chips)
 
 - **v1.1.2:** • Instant media delivery with file size badge & tap-to-download\n• Full-screen video preview before sharing files or gallery media\n• Crisp Crystal glass effect on call & chat cards plus redesigned bottom attachment tray\n• User profile photos (DP) now shown in Recent Calls\n• Status ring right inside Chat header with live view & like updates\n• Cleaner Storage & Updates summary (auto-deletes old update APKs)\n• Single PingBuds card in Recent Apps\n• Walkie Auto Mic Switch now defaults to OFF\n• Clear file-size limit alerts & smoother incoming call handling
 
