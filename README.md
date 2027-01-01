@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.7`, `versionCode=73`):** [Download PingBuds v1.1.7 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.7/PingBuds-v1.1.7.apk)  
+> **Latest Release (`v1.1.8`, `versionCode=74`):** [Download PingBuds v1.1.8 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.8/PingBuds-v1.1.8.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,11 @@
 
 ---
 
-## What's New in v1.1.7
+## What's New in v1.1.8
+
+- **v1.1.8:** Fixed 16B AES-GCM incomplete download error
+- **v1.1.8:** Fixed Audio-to-Video upgrade camera track & live renegotiation
+- **v1.1.8:** Instant server-side INCOMING_CALL FCM ring
 
 - **v1.1.7:** 20x faster direct AES-GCM video/status decrypt (fixes 93% hang)
 - **v1.1.7:** Control Center message tap opens exact peer chat (TaskStackBuilder)
