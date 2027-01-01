@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/E2EE-ECDH%20%2B%20AES--256--GCM-10b981?style=for-the-badge" alt="E2EE" />
 </p>
 
-> **Latest Release (`v1.1.9`, `versionCode=75`):** [Download PingBuds v1.1.9 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.9/PingBuds-v1.1.9.apk)  
+> **Latest Release (`v1.1.10`, `versionCode=76`):** [Download PingBuds v1.1.10 APK](https://github.com/RaunakPratap/PingBuds/releases/download/v1.1.10/PingBuds-v1.1.10.apk)  
 > **Always Latest:** [https://github.com/RaunakPratap/PingBuds/releases/latest](https://github.com/RaunakPratap/PingBuds/releases/latest)  
 > **Official Website:** [https://raunakpratap.github.io/PingBuds/](https://raunakpratap.github.io/PingBuds/)  
 > **Live Animated Promo (9:16 Reels/Shorts Card):** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
@@ -60,7 +60,12 @@
 
 ---
 
-## What's New in v1.1.9
+## What's New in v1.1.10
+
+- **v1.1.10:** Fixed HTTP 500 D1 SQL variable limit error
+- **v1.1.10:** Faster calls, chats & media via OkHttp HTTP/2 pooling
+- **v1.1.10:** Simplified Settings sections (theme untouched)
+- **v1.1.10:** Automated Worker safety check before every release
 
 - **v1.1.9:** No Cloudflare 1101 error pages (clean JSON error guard)
 - **v1.1.9:** Full-height Chat + new contact picker
