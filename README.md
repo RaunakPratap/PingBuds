@@ -116,5 +116,4 @@
 - **Live 9:16 Animated Promo Showcase:** [https://raunakpratap.github.io/PingBuds/promo.html](https://raunakpratap.github.io/PingBuds/promo.html)
 - **Promotion Kit (Captions &amp; Strategy):** [docs/PROMOTION_KIT.md](https://github.com/RaunakPratap/PingBuds/blob/main/docs/PROMOTION_KIT.md)
 - **All Releases:** [https://github.com/RaunakPratap/PingBuds/releases](https://github.com/RaunakPratap/PingBuds/releases)
-- **Admin Panel (Firebase Hosting):** [https://mychat-fdd41.web.app/admin/](https://mychat-fdd41.web.app/admin/)
 - **Creator:** **Raunak Pratap**
